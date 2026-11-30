@@ -1,68 +1,82 @@
-# Semana 4 · 30 de noviembre – 6 de diciembre · Lo que no se ve
+# Semana 4 · 30 de noviembre – 6 de diciembre · Lo que de verdad hace la web
 
-**Foco:** mostrar lo que hay detrás de una web que funciona (el código, la facturación, el idioma) con proyectos que todavía no salieron, y llevar a la gente a hablar con Champi o a la calculadora.
-**Estado:** aprobado por el dueño el 18 de noviembre; se produce más adelante.
+**Foco:** el resultado se ve en el segundo 0 y todo sale de algo real que se puede ir a tocar: una línea de código de la web, la factura de Archivum, el kiosco en dos idiomas y a Champi colgando de la cabeza.
+**Estado:** aprobado por el dueño el lunes 30 de nov. Plan nuevo del lunes 30 (2:45 p. m.), reemplaza al del 18 de nov. (nunca se produjo ni se programó). Metricool no tiene nada programado del 30 de nov. al 6 de dic. (revisado hoy, solo lectura).
 
-Base: el informe `semanas/2026-11-16/informe.md` (cuenta nueva, alcance de 2–5 personas por pieza, sin datos de TikTok ni de la web). Con eso, el plan mantiene la mezcla de la guía, mejora los ganchos y mide mejor; no cambia de estrategia sobre números que no existen.
+**Lunes 30:** sin pieza. A las 6:00 p. m. no llega a producirse un video con capturas reales; no se fuerza. La semana arranca el martes 1.
+
+## Base (informe de hoy)
+- Medias de los 7 videos de las semanas 2 y 3: 12,6 de alcance en Instagram y 189 vistas en TikTok.
+- Código en pantalla es lo que más alcanza, pero se van a los ~3 s: el resultado va en el segundo 0.
+- Demo del TPV: `s2-cocina` 448 vistas en TikTok.
+- Champi solo en sketch: 3 seguidas por debajo de la media. Se cambia: Champi sale dentro de la web real, con cursor y pantalla.
+- Carruseles: 6 de 6 con alcance 2. Pasan a reel de pantalla real; el carrusel queda solo para LinkedIn.
 
 ## Reglas de variedad
-- TPV: 1 pieza (máximo 2). Proyectos distintos: Archivum, Amieva y California (ninguno estuvo en la semana 3). Código en pantalla: 1 pieza. Champi: 2 piezas.
-- Althaya no se usa: salió en la semana 3 (publicación de Google).
-- Antes y después: sin pieza esta semana, porque necesita permiso por escrito del negocio (ver «Lo que necesito de ti»).
+- TPV: 1 pieza (máximo 2). Proyectos distintos: Archivum y Amieva (o Althaya si no hay permiso; ver riesgo en la tabla). Código en pantalla: 1 pieza. Champi: 1 pieza protagonista.
+- Nada repite tema, gancho ni efecto de las semanas 1–3 (ni el farol, ni el modo claro, ni el kebab/cocina, ni la calculadora, ni el origen de Champi en Fendaria).
+- Antes y después: ninguna (necesita permiso por escrito).
+- Lumen Travels no se usa (prototipo «Pronto», bloqueado en robots.txt).
 
-| id | Red | Formato | Pilar | Gancho (2 primeros segundos) | Llamada a la acción | Día |
-| --- | --- | --- | --- | --- | --- | --- |
-| s4-codigo-scroll | TikTok + Reels | Video de código 18 s | Código en pantalla | «Así aparecen las secciones al hacer scroll» (se ve una sección entrar a la pantalla) | inicio (hacer scroll) | lun 30 |
-| s4-archivum | Instagram + LinkedIn | Carrusel 6 láminas | Casos | «¿Tu facturación cumple Veri*Factu?» | #proyectos (Archivum) | mar 1 |
-| s4-champi-paseo | TikTok + Reels | Video 15 s | Champi | «Champi pasea por la web… ¡Uff, me cansé!» | inicio | mié 2 |
-| s4-tpv-caja | TikTok + Reels | Video 15 s | Demos que se tocan | «Cobra una cuenta en segundos» (pantalla de pago del TPV) | #tpv | jue 3 |
-| s4-google | Perfil de Google | Publicación con foto | Casos | Captura de la web de Archivum | #proyectos | jue 3 |
-| s4-amieva | Instagram + LinkedIn | Carrusel 5 láminas | Casos | «Una web en dos idiomas para el suroeste de Florida» | #proyectos (Amieva) | vie 4 |
-| s4-champi-chat | TikTok + Reels | Video 15 s | Champi | «Le pregunté a Champi cuánto tarda una web» | #contacto (Champi) | sáb 5 |
+## Tabla de piezas
 
-Mezcla: Champi 2 de 6 (33 %), casos 2 (33 %), demo 1 (17 %), código 1 (17 %); más la publicación de Google. Antes y después: 0 esta semana.
+| id | Red | Formato | Pilar | Gancho: texto en pantalla del segundo 0 | Llamada a la acción | Día | Cómo se produce y con qué |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| s4-codigo-reveal | TikTok + Reels (+ LinkedIn a mano) | Video de código 18 s | Código en pantalla | Se ve la lista «Qué hacemos» entrando línea por línea y arriba, grande: **«75 milisegundos entre línea y línea.»** | «Pruébalo en nuestra web» (inicio: haz scroll) | mar 1 | `lumen-video` (HyperFrames). Playwright graba www.lumenestudio.tech haciendo scroll a `#servicios` / «Qué hacemos» (los `data-reveal`); abajo el editor con `js/main.js`, sección «3. entradas e inclinación»: la línea `el.style.setProperty('--d', Math.min(n, 6) * 75 + 'ms');` resaltada; luego `rootMargin: '0px 0px -8% 0px'`. 75 ms a velocidad normal casi no se nota: mostrar la entrada una vez normal y otra a cámara lenta (0,25×, rotulada «a cámara lenta»). Segunda mitad opcional: la misma lista con `--d` en 0 rotulada «sin retraso» (editado en vivo en Playwright, se dice en el rótulo). Texto: «la primera línea espera 75 ms; la sexta, 450» (así sale en «Qué hacemos»: el título cuenta como 0 y el retraso máximo es `Math.min(n, 6) * 75`). Cierra con «Pruébalo en nuestra web». Código tal cual, sin `api/`. Guion: `lumen-guionista`. |
+| s4-archivum-factura | TikTok + Reels (+ carrusel solo en LinkedIn) | Reel 16 s, pantalla real navegando | Casos | Captura `archivum-verifactu` a pantalla completa, con zoom al QR, y: **«Una factura con huella encadenada y QR de la AEAT.»** (la web no dice «cada factura»; se rotula solo lo que se ve) | #proyectos (Archivum) | mié 2 | `lumen-video`. Playwright en www.lumenestudio.tech: scroll a `#proyectos`, clic en las miniaturas de Archivum (portada, panel, factura con huella y QR, planes, celular) y zoom GSAP a cada pantalla; usar las capturas de `assets/img/archivum-*.webp`. Texto solo de la web: «Facturar y archivar, preparado para Veri*Factu», «huella encadenada», «planes desde 0 €», «Producto propio». LinkedIn: `lumen-disenador`, carrusel de 6 láminas con las mismas capturas (solo LinkedIn). Antes, confirmar con el dueño que `archivum-panel` y `archivum-verifactu` no muestran datos de personas. |
+| s4-tpv-idioma | TikTok + Reels | Video 15 s, bilingüe ES/EN | Demos que se tocan (TPV) | Pantalla del kiosco «Elige tu idioma · Choose your language» y un dedo (cursor) tocando **EN**; rótulo: **«Toca para pedir · Tap to order.»** (el texto real del salvapantallas, un segundo antes) y el kiosco pasa a inglés | #tpv | jue 3 | `lumen-video`. Playwright graba `demos/tpv/` (o el TPV embebido en `#tpv`, botón «Encender el TPV»): el orden real es salvapantallas «Toca para pedir · Tap to order» → «Elige tu idioma / Choose your language» (botones ESPAÑOL / ENGLISH; el idioma se guarda en `localStorage`, así que grabar cada versión en un contexto de Playwright limpio) → pedido → comanda enviada con el número `#A-118` (sale en el primer pedido de una sesión limpia: el demo suma 100 + pedidos + 18) y el aviso «¿Te avisamos por WhatsApp cuando esté listo?». El cambio de idioma se enseña al principio, no en la pantalla final: montar lado a lado la comanda en ES y en EN. Ojo: el carrusel `s2-california` ya decía «en dos idiomas»; aquí lo nuevo es verlo cambiar. Pantallas nunca usadas: `tpv-salvapantallas` y `tpv-pago`. Subtítulos en español y en inglés (copy EN con `lumen-guionista`; sin traducir palabra por palabra). Sin repetir lo del pedido de kebab ni la pantalla de cocina. |
+| s4-champi-agarrar | TikTok + Reels | Video 14 s, grabación real de la web | Champi | Champi colgando de la cabeza, balanceándose bajo el cursor y rótulo: **«Agarra a Champi por la cabeza.»** | Inicio: búscalo y agárralo | vie 4 | `lumen-video`. Playwright con el mouse arrastrando a Champi en www.lumenestudio.tech (sprites reales `idle`, `walk`; nunca otro dibujo). Se suelta tres veces y se ven sus frases reales al caer (salen al azar con `Math.random()`: en la grabación se fija la semilla o se repite hasta que salgan tres distintas): «¡Uf, qué vértigo!», «Avisa antes de volar, ¿eh?», «Me gustan las alturas… desde abajo.». Rótulo final: «Dice una de 4 frases distintas.» (son 4 en `DROPS`). Efecto de balanceo con el cursor visible, sin sketch ni voz. |
+| s4-amieva-bilingue | TikTok + Reels | Reel 15 s, pantalla real navegando | Casos | Portada de la web de Amieva y **«Una web, dos idiomas, para el suroeste de Florida.»** | #proyectos (Amieva) | sáb 5 | `lumen-video`. Playwright en www.lumenestudio.tech `#proyectos` (miniaturas `amieva-*.webp`: portada, galería de trabajos, formulario de presupuesto, celular) y, solo con permiso, scroll real en amievacleaning.com. **Depende del permiso del dueño para nombrarlo.** Si no llega el viernes 4: se cambia por `s4-althaya-opinion` (reel con captura de Althaya y la opinión de Laura Mora tal cual: «La web transmite exactamente lo que es Althaya: calma y cuidado. Y reservar desde el móvil es facilísimo, en inglés o en español.»), y se avisa que Althaya salió en Google la semana pasada (es un repaso, no algo nuevo: mejor mover Amieva al lunes 7 que repetir proyecto). |
+| s4-google | Perfil de Google | Publicación con foto | Casos | Captura del panel de Archivum (`archivum-panel.webp`) | #proyectos | jue 3 | `lumen-disenador`: foto 4:3 con la captura real; texto corto, a mano en el Perfil. Misma condición de datos personales que Archivum. |
 
-Enlaces UTM, uno por pieza: `https://www.lumenestudio.tech/?utm_source=<red>&utm_medium=social&utm_campaign=<id>` y la sección al final.
+Mezcla: Champi 1 (20 %), código 1 (20 %), casos 2 (40 %), TPV/demo 1 (20 %). Total 5 piezas de IG+TikTok y 1 de Google. Ningún carrusel en Instagram.
 
-## Qué repetimos y qué cambiamos (según el informe)
-1. **Repetimos** el ritmo de 5–6 piezas y a Champi como cara, y el formato «código en pantalla» (1 pieza; el viernes 4 de diciembre se compara con las 2 de la semana 3). El informe no tiene datos para duplicar ni quitar ningún formato.
-2. **Cambiamos los ganchos**: cada video muestra el resultado en el primer segundo (las dos piezas más flojas, `s1-momento` y `s1-proyectos`, se abandonan antes de 4 s).
-3. **Cambiamos cómo medimos**: enlace de bio con UTM propio por red (`utm_campaign=bio-s4`) y horario a las 18:00. Y el alcance se mueve a mano: compartir en WhatsApp, historias y clientes que etiquetan.
+## Qué repetimos y qué cambiamos
+1. **Repetimos** código en pantalla (la regla pide 3 publicaciones para decidir; con esta va la tercera) y la demo del TPV, pero con otra pantalla y otro ángulo (idioma, no pedido).
+2. **Cambiamos** a Champi: ya no es un sketch suelto sino una interacción real de la web (agarrarlo) con la pantalla visible. Y los carruseles pasan a reel de pantalla real; el carrusel queda solo en LinkedIn.
+3. **Cambiamos el gancho**: en los 5 videos el resultado está en el segundo 0 y el rótulo lleva un dato verificable (75 ms, QR de la AEAT, «Tap to order», 4 frases). Y por fin se mide: enlace de bio con `bio-s4` y Vercel Analytics.
 
 ## Lo que necesito de ti
-- **Permiso para nombrar y mostrar Amieva Cleaning Service (amievacleaning.com)**, como hicimos con EasyClase y Vitrales, y si tiene cuenta de Instagram para etiquetarla. Archivum no lo necesita: es un producto propio del estudio (así lo dice la web).
-- **Archivum:** solo decimos lo de la web (producto propio, facturación preparada para Veri*Factu, archivum.es). Confirma que las capturas `archivum-verifactu.webp` y `archivum-panel.webp` no muestran datos de personas y qué más se puede contar.
-- **Pegar el enlace de bio con UTM**: `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=bio-s4` en Instagram y `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=bio-s4` en TikTok, el domingo 29 o el lunes 30.
-- **Vercel Analytics**: revisar que esté activado en el proyecto `lumen` (hoy responde «Web Analytics not found») o pasarme una captura del panel Analytics. Y, si quieres, el acceso a GA4 y Search Console o una captura.
-- **Antes y después:** si algún cliente (por ejemplo Amieva) tiene su web anterior y nos da permiso por escrito, lo hacemos en la semana 5.
-- **Alcance:** compartir cada pieza en WhatsApp y en tus historias el día que sale; pedirle a Amieva que comparta su carrusel.
-- Todo va con Champi y pantallas: sin voz ni cara. El código de `s4-codigo-scroll` se copia de `js/main.js` (sección de entradas al hacer scroll, `[data-reveal]`); nada de `api/`.
+- **Permiso para nombrar y mostrar Amieva Cleaning Service** (amievacleaning.com) y si tiene Instagram para etiquetarla. Sin permiso el sábado va Althaya (ver tabla).
+- **Archivum:** confirma que `archivum-panel.webp` y `archivum-verifactu.webp` no muestran datos de personas reales, y que podemos decir «producto propio» y «planes desde 0 €» (así está en la web).
+- **Vercel Analytics:** el proyecto `lumen` sigue respondiendo «Web Analytics not found»: actívalo (Analytics → Enable) o pásame una captura del panel. Sin eso, por tercera semana no sabemos qué pieza trae visitas.
+- **Enlace de bio con UTM** (hoy): Instagram `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=bio-s4` y TikTok `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=bio-s4`.
+- **Estadísticas que Metricool no trae:** TikTok Studio (tiempo medio visto, % completo, visitas al perfil) e Instagram (retención y toques al enlace de la bio), y si hubo conversaciones de proyecto en las semanas 2–3.
+- **Canción de cada Reel:** elegirla en Metricool (desde las sesiones no se puede) y, en TikTok, a mano.
+- **Alcance:** compartir cada pieza en WhatsApp y en tus historias el día que sale.
+- Pregunta: **Lumen Travels** está marcado «Pronto» y bloqueado en robots.txt. ¿Quieres adelantarlo para mostrarlo? Mientras no digas que sí, no sale.
+- Opcional: acceso o captura de GA4 y Search Console (no hay conexión desde aquí).
+- Todo va con pantallas reales y Champi: sin voz ni cara, sin fotos de stock ni imágenes generadas con IA.
 
-## Programación
-Para Metricool, hora de Bogotá. Todas a las 18:00 (el mejor horario de la tarde-noche según Metricool). Las descripciones son un borrador del redactor para pegar cuando se aprueben el plan y los guiones. Los archivos se crean después de la aprobación; las rutas son las previstas.
+## Programación para Metricool
+Hora de Bogotá, todas a las 18:00 (según Metricool, en Instagram es la mejor hora de la tarde-noche: 4.206–5.078 de valor entre lunes y jueves; confirmado hoy). Los archivos se crean tras la aprobación; las rutas son las previstas. Nada se ha programado.
 
 | Pieza | Red | Día y hora | Archivo | Descripción lista para pegar | Música |
 | --- | --- | --- | --- | --- | --- |
-| s4-codigo-scroll | Instagram (Reel) + TikTok (+ LinkedIn a mano) | lun 30, 6:00 p. m. | `video/s4-codigo-scroll/s4-codigo-scroll.mp4` | Así aparecen las secciones de nuestra web cuando haces scroll. Esto es el código que lo hace 👇 / 🌐 www.lumenestudio.tech / #LumenStudio #DesarrolloWeb #JavaScript #Bogotá | Principal: Dark Red – Steve Lacy · Reserva: Art Deco – Lana Del Rey · TikTok: automática |
-| s4-archivum | Instagram (carrusel) (+ LinkedIn a mano) | mar 1, 6:00 p. m. | `carrusel/s4-archivum/01.png` a `06.png` | Archivum: facturación con Veri*Factu. Desliza para ver el proyecto. ¿La tuya? Link en la bio. / 🌐 www.lumenestudio.tech / #LumenStudio #DesarrolloWeb #Emprendedores | no aplica |
-| s4-champi-paseo | Instagram (Reel) + TikTok | mié 2, 6:00 p. m. | `video/s4-champi-paseo/s4-champi-paseo.mp4` | Champi pasea por nuestra web, corre, resopla y se sienta: «Uff, me cansé…» 🍄 Búscalo y agárralo. / 🌐 www.lumenestudio.tech / #LumenStudio #EncendemosTusIdeas #DiseñoWeb #Bogotá | Principal: Note to Self – Maria the Scientist · Reserva: Bad Habit – Steve Lacy · TikTok: automática |
-| s4-tpv-caja | Instagram (Reel) + TikTok | jue 3, 6:00 p. m. | `video/s4-tpv-caja/s4-tpv-caja.mp4` | Cobrar en el TPV de nuestra web: eliges, pagas y listo. Pruébalo tú. / 🌐 www.lumenestudio.tech / #LumenStudio #TPV #Restaurantes #Emprendedores | Principal: Note to Self – Maria the Scientist · Reserva: Say Yes to Heaven – Lana Del Rey · TikTok: automática |
-| s4-google | Perfil de Google (a mano) | jue 3 | `assets/img/archivum-portada.webp` | Hicimos Archivum: facturación con Veri*Factu. Diseñamos y programamos software a medida. Botón «Más información» → UTM abajo | no aplica |
-| s4-amieva | Instagram (carrusel) (+ LinkedIn a mano) | vie 4, 6:00 p. m. | `carrusel/s4-amieva/01.png` a `05.png` | Amieva Cleaning Service: una landing bilingüe de limpieza y construcción en el suroeste de Florida. ¿Tu negocio en dos idiomas? Link en la bio. / 🌐 www.lumenestudio.tech / #LumenStudio #DiseñoWeb #Emprendedores | no aplica |
-| s4-champi-chat | Instagram (Reel) + TikTok | sáb 5, 6:00 p. m. | `video/s4-champi-chat/s4-champi-chat.mp4` | Le pregunté a Champi cuánto tarda una web 🍄 Pregúntale lo que quieras en nuestra web. / 🌐 www.lumenestudio.tech / #LumenStudio #EncendemosTusIdeas #Emprendedores #Colombia | Principal: Art Deco – Lana Del Rey · Reserva: White Mustang – Lana Del Rey · TikTok: automática |
+| s4-codigo-reveal | Instagram (Reel) + TikTok (+ LinkedIn a mano) | mar 1, 6:00 p. m. | `video/s4-codigo-reveal/s4-codigo-reveal.mp4` | Cada línea de «Qué hacemos» espera 75 milisegundos más que la anterior. Así se programa 👇 Pruébalo en nuestra web: haz scroll y míralo. / 🌐 www.lumenestudio.tech (link en la bio) / #LumenStudio #DesarrolloWeb #JavaScript #Bogotá | Principal: Dark Red – Steve Lacy · Reserva: Bad Habit – Steve Lacy · TikTok: manual en la app |
+| s4-archivum-factura | Instagram (Reel) + TikTok (+ carrusel a LinkedIn a mano) | mié 2, 6:00 p. m. | `video/s4-archivum-factura/s4-archivum-factura.mp4` (LinkedIn: `carrusel/s4-archivum/01.png` a `06.png`) | Archivum: facturas con huella encadenada y QR de la AEAT, preparado para Veri*Factu. Un producto propio de Lumen Studio, con planes desde 0 €. / 🌐 www.lumenestudio.tech/#proyectos (link en la bio) / #LumenStudio #DesarrolloWeb #Emprendedores #Bogotá | Principal: Art Deco – Lana Del Rey · Reserva: White Mustang – Lana Del Rey · TikTok: manual |
+| s4-tpv-idioma | Instagram (Reel) + TikTok | jue 3, 6:00 p. m. | `video/s4-tpv-idioma/s4-tpv-idioma.mp4` | Toca para pedir · Tap to order. El kiosco de nuestro TPV cambia de español a inglés con un toque. Pruébalo en la web. / Tap EN and the whole kiosk switches language. Try it on our site. / 🌐 www.lumenestudio.tech/#tpv / #LumenStudio #TPV #Restaurantes #Colombia | Principal: Note to Self – Maria the Scientist · Reserva: Say Yes to Heaven – Lana Del Rey · TikTok: manual |
+| s4-google | Perfil de Google (a mano) | jue 3 | `assets/img/archivum-panel.webp` | Hicimos Archivum: facturación preparada para Veri*Factu, con web y apps. Diseñamos y programamos software a medida. Botón «Más información» con el enlace de abajo. | no aplica |
+| s4-champi-agarrar | Instagram (Reel) + TikTok | vie 4, 6:00 p. m. | `video/s4-champi-agarrar/s4-champi-agarrar.mp4` | Agárralo por la cabeza y mira lo que dice 🍄 Champi vive en nuestra web y cada vez suelta una frase distinta. Búscalo. / 🌐 www.lumenestudio.tech (link en la bio) / #LumenStudio #EncendemosTusIdeas #DiseñoWeb #Bogotá | Principal: Bad Habit – Steve Lacy · Reserva: Dark Red – Steve Lacy · TikTok: manual |
+| s4-amieva-bilingue | Instagram (Reel) + TikTok | sáb 5, 6:00 p. m. | `video/s4-amieva-bilingue/s4-amieva-bilingue.mp4` (solo con permiso; si no, `s4-althaya-opinion`) | Amieva Cleaning Service: una landing bilingüe de limpieza y construcción en el suroeste de Florida. ¿Tu negocio en dos idiomas? / 🌐 www.lumenestudio.tech/#proyectos (link en la bio) / #LumenStudio #DiseñoWeb #Emprendedores #Bogotá | Principal: White Mustang – Lana Del Rey · Reserva: Art Deco – Lana Del Rey · TikTok: manual |
 
-Enlaces UTM:
-- s4-codigo-scroll: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-codigo-scroll` · TikTok `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=s4-codigo-scroll` · LinkedIn `https://www.lumenestudio.tech/?utm_source=linkedin&utm_medium=social&utm_campaign=s4-codigo-scroll`
-- s4-archivum: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-archivum#proyectos` · LinkedIn `https://www.lumenestudio.tech/?utm_source=linkedin&utm_medium=social&utm_campaign=s4-archivum#proyectos`
-- s4-champi-paseo: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-champi-paseo` · TikTok `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=s4-champi-paseo`
-- s4-tpv-caja: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-tpv-caja#tpv` · TikTok `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=s4-tpv-caja#tpv`
+Las canciones son sugerencias: se confirman en el buscador de audio de Metricool (cuentas de empresa) y, si no está, se usa la de reserva.
+
+Enlaces UTM (`https://www.lumenestudio.tech/?utm_source=<red>&utm_medium=social&utm_campaign=<id>` + sección):
+- s4-codigo-reveal: IG `…utm_source=instagram&utm_medium=social&utm_campaign=s4-codigo-reveal` · TikTok `…utm_source=tiktok&utm_medium=social&utm_campaign=s4-codigo-reveal` · LinkedIn `…utm_source=linkedin&utm_medium=social&utm_campaign=s4-codigo-reveal`
+- s4-archivum-factura: IG `…utm_source=instagram&…utm_campaign=s4-archivum-factura#proyectos` · TikTok `…utm_source=tiktok&…utm_campaign=s4-archivum-factura#proyectos` · LinkedIn `…utm_source=linkedin&…utm_campaign=s4-archivum-factura#proyectos`
+- s4-tpv-idioma: IG `…utm_source=instagram&…utm_campaign=s4-tpv-idioma#tpv` · TikTok `…utm_source=tiktok&…utm_campaign=s4-tpv-idioma#tpv`
 - s4-google: `https://www.lumenestudio.tech/?utm_source=google&utm_medium=social&utm_campaign=s4-google#proyectos`
-- s4-amieva: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-amieva#proyectos` · LinkedIn `https://www.lumenestudio.tech/?utm_source=linkedin&utm_medium=social&utm_campaign=s4-amieva#proyectos`
-- s4-champi-chat: IG `https://www.lumenestudio.tech/?utm_source=instagram&utm_medium=social&utm_campaign=s4-champi-chat#contacto` · TikTok `https://www.lumenestudio.tech/?utm_source=tiktok&utm_medium=social&utm_campaign=s4-champi-chat#contacto`
+- s4-champi-agarrar: IG `…utm_source=instagram&…utm_campaign=s4-champi-agarrar` · TikTok `…utm_source=tiktok&…utm_campaign=s4-champi-agarrar`
+- s4-amieva-bilingue (o s4-althaya-opinion): IG `…utm_source=instagram&…utm_campaign=s4-amieva-bilingue#proyectos` · TikTok `…utm_source=tiktok&…utm_campaign=s4-amieva-bilingue#proyectos`
 
-Música: las canciones son sugerencias; se confirman en el buscador de audio de Metricool (cuentas de empresa) y, si no está, se usa la de reserva.
+(Todos los enlaces completos empiezan por `https://www.lumenestudio.tech/?` y añaden `utm_medium=social`.)
 
 ## Promoción
-Ninguna: el informe no marca piezas que califiquen (alcance de una cifra y sin datos de visitas). El viernes 4 de diciembre se vuelve a mirar.
+Ninguna pieza nueva. `s3-codigo-modo-claro` (alcance 54 en IG, 4 veces la media) sigue siendo candidata a 10 USD, pero conviene esperar a que Vercel Analytics funcione para saber si trae visitas. Decide el dueño; el viernes 4 de dic. se vuelve a mirar con los datos de `s4-codigo-reveal`.
 
-**Resumen para WhatsApp:** Semana 4, «lo que no se ve»: un video de código (el scroll), 2 videos de Champi (paseo y chat), 1 del TPV, y carruseles de Archivum y Amieva. Solo 1 pieza de TPV. Necesito tu permiso para nombrar a Amieva y el enlace de bio con medición.
+## Banco para la semana 5 (no se usa ahora)
+Código de los héroes de Fendaria (7 héroes × 4 animaciones = 28 sprites, `js/main.js` sección 6): se guarda porque Fendaria salió en `s3-fendaria`. Champi con traje y la opinión de Herney Perafán, también guardados.
+
+**Resumen para WhatsApp:** Semana 4, plan nuevo: 5 videos de pantalla real (el código de cómo entran las listas al hacer scroll, la factura con QR de Archivum, el kiosco del TPV en español e inglés, Champi colgando del cursor y la web bilingüe de Amieva) más una publicación de Google. Arrancamos el martes; hoy no sale nada.
+Necesito: permiso para nombrar a Amieva, confirmar que las capturas de Archivum no tienen datos de personas y activar Vercel Analytics, además de poner el enlace de bio con UTM.
