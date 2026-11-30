@@ -160,8 +160,8 @@
       POS.forEach((id, i) => {
         const el = document.querySelector(id), fl = at(LAND[i]), x = S.x[fl];
         const topY = BOXTOP0 - 12;
-        if (el.classList.contains("r")) gsap.set(el, { right: 780 - (x + SZ - 10) * K, bottom: 628 - 48 - topY });
-        else gsap.set(el, { left: (x + 10) * K, bottom: 628 - 48 - topY });
+        if (el.classList.contains("r")) gsap.set(el, { top: "auto", right: 780 - (x + SZ - 10) * K, bottom: 628 - 48 - topY });
+        else gsap.set(el, { top: "auto", left: (x + 10) * K, bottom: 628 - 48 - topY });
         tl.fromTo(el, { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, LAND[i]);
         tl.to(el, { opacity: 0, duration: 0.18, ease: "power1.in" }, OFF[i] - 0.05);
       });

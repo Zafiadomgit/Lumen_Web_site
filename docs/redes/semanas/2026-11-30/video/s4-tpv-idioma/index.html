@@ -165,7 +165,6 @@
       tl.to(["#pl", "#pr"], { opacity: 0, y: 20, duration: 0.25, ease: "power2.in" }, 11.05);
 
       // 11,7–12,9 s: el kiosco vuelve a su salvapantallas
-      gsap.set("#device", { opacity: 0 });
       tl.set("#sc-pedido", { opacity: 0 }, 11.05).set("#sc-salva", { opacity: 1 }, 11.05);
       tl.fromTo("#device", { scale: 0.92, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 11.15);
       C = cam(1, 0, 0); tl.set("#cam", C, 11.05);
