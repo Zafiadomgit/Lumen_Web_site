@@ -1,7 +1,7 @@
 # Semana 4 · 30 de noviembre – 6 de diciembre · Lo que de verdad hace la web
 
 **Foco:** el resultado se ve en el segundo 0 y todo sale de algo real que se puede ir a tocar: una línea de código de la web, la factura de Archivum, el kiosco en dos idiomas y a Champi colgando de la cabeza.
-**Estado:** plan nuevo del lunes 30 de nov. (2:45 p. m.), reemplaza al del 18 de nov. (nunca se produjo ni se programó). Metricool no tiene nada programado del 30 de nov. al 6 de dic. (revisado hoy, solo lectura).
+**Estado:** aprobado por el dueño el lunes 30 de nov. Plan nuevo del lunes 30 (2:45 p. m.), reemplaza al del 18 de nov. (nunca se produjo ni se programó). Metricool no tiene nada programado del 30 de nov. al 6 de dic. (revisado hoy, solo lectura).
 
 **Lunes 30:** sin pieza. A las 6:00 p. m. no llega a producirse un video con capturas reales; no se fuerza. La semana arranca el martes 1.
 
