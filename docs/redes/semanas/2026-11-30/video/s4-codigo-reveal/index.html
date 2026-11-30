@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/lumen.js"></script>
+    <link rel="stylesheet" href="assets/css/lumen.css" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+      .kicker { top: 196px; }
+      .head { top: 250px; font-size: 72px; }
+      .mono { font-family: "JetBrains Mono", monospace; font-weight: 700; letter-spacing: 0; }
+
+      /* tarjeta: la lista «Qué hacemos» de la web (index.html, #servicios), con sus colores del modo oscuro */
+      #card { position: absolute; left: 60px; top: 440px; width: 960px; height: 430px; border-radius: 28px; overflow: hidden; background: #0a090d;
+        box-shadow: 0 50px 110px rgba(0,0,0,.6), inset 0 0 0 2px rgba(232,182,76,.22); }
+      #card .hd { position: absolute; left: 30px; right: 30px; top: 14px; height: 62px; display: flex; align-items: center; justify-content: space-between; }
+      #ttl { font-family: "Cinzel", serif; font-weight: 700; font-size: 46px; color: #f2efe9; line-height: 1; }
+      .stamp { position: absolute; right: 0; top: 10px; opacity: 0; white-space: nowrap; font-weight: 800; font-size: 22px; letter-spacing: .08em; text-transform: uppercase;
+        padding: 8px 16px; border-radius: 10px; color: #0a090d; background: var(--gold); }
+      .stamp.norm { color: var(--gold); background: transparent; box-shadow: inset 0 0 0 2px rgba(232,182,76,.6); }
+      #svc { position: absolute; left: 30px; right: 30px; top: 86px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .li { position: relative; display: grid; gap: 4px; align-content: start; height: 105px; padding: 13px 20px; border-radius: 18px; background: #121016; }
+      .word { font-family: "Cinzel", serif; font-weight: 700; font-size: 25px; line-height: 1.2; color: #f2efe9; }
+      .fact { font-weight: 500; font-size: 18px; line-height: 1.3; color: #bfb29b; }
+      .chip { position: absolute; right: 14px; top: -14px; padding: 3px 12px; border-radius: 9px; background: #e8b64c; color: #0a090d; font-size: 22px; line-height: 1.3; opacity: 0; }
+      #ttlchip { position: absolute; left: 345px; top: 14px; }
+
+      /* editor con el código real de js/main.js */
+      #ed { position: absolute; left: 60px; top: 888px; width: 960px; height: 440px; border-radius: 28px; overflow: hidden; background: #141218;
+        box-shadow: 0 50px 110px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.07); }
+      #ed .bar { position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #17151c; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .dot { width: 14px; height: 14px; border-radius: 50%; background: #3a3640; }
+      .dot:nth-child(1) { background: #e0675a; } .dot:nth-child(2) { background: #e2b549; } .dot:nth-child(3) { background: #5fb760; }
+      .file { margin-left: 18px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 19px; color: var(--muted); }
+      .file b { color: var(--ink); }
+      .tag { margin-left: auto; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 17px; color: #0a090d; background: var(--gold); border-radius: 8px; padding: 3px 10px; }
+      .code { position: absolute; left: 0; right: 0; top: 48px; bottom: 0; overflow: hidden; }
+      .code::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 70px; background: linear-gradient(90deg, rgba(20,18,24,0), #141218); pointer-events: none; }
+      #hl { position: absolute; left: 0; right: 0; top: 20px; height: 37px; background: rgba(232,182,76,.15); box-shadow: inset 5px 0 0 var(--gold); opacity: 0; }
+      #tok { position: absolute; height: 31px; border-radius: 6px; box-shadow: 0 0 0 2px var(--gold); background: rgba(232,182,76,.18); opacity: 0; }
+      .pane { position: absolute; left: 0; right: 0; top: 20px; }
+      .ln { display: flex; height: 37px; line-height: 37px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 22px; color: #e9e4d8; }
+      .ln .g { flex: none; width: 88px; padding-right: 22px; text-align: right; font-size: 18px; color: #b3ad9f; }
+      .ln .t { white-space: pre; }
+      .ln .k { color: #e8b64c; font-weight: 700; } .ln .n { color: #f0a66b; } .ln .s { color: #9fd39a; } .ln .c { color: #948e81; } .ln .x { color: #948e81; }
+
+      #sub { position: absolute; left: 60px; right: 60px; top: 1210px; text-align: center; font-weight: 700; font-size: 36px; color: var(--muted); opacity: 0; }
+      #sub b { color: var(--ink); font-weight: 800; }
+      #outro .sign span { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="llama-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#e8862c" /></linearGradient>
+        <symbol id="lumen-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="currentColor" /><path d="M32 14c8 9 12 15 12 21.5a12 12 0 0 1-24 0C20 29 24 23 32 14z" fill="url(#llama-g)" /><path d="M32 30c3 3.5 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8.5z" fill="#fff4dc" /></symbol>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="18" data-track-index="0" data-layout-ignore style="position:absolute;inset:0;z-index:1">
+        <div id="glow"></div><div id="glow2"></div><div id="embers"></div>
+      </div>
+
+      <div id="kicker" class="kicker clip" data-start="0" data-duration="15.1" data-track-index="1" style="z-index:3"><i></i><span>Detrás del código</span><i></i></div>
+
+      <h1 id="h1" class="head clip" data-start="0" data-duration="2.2" data-track-index="2" style="z-index:4"><span class="w"><em>75</em></span> <span class="w"><em>milisegundos</em></span><br /><span class="w">entre</span> <span class="w">línea</span> <span class="w">y</span> <span class="w">línea.</span></h1>
+      <h1 id="h2" class="head clip" data-start="2.2" data-duration="5.05" data-track-index="2" style="z-index:4"><span class="w">Primera:</span> <span class="w"><em>75</em></span> <span class="w"><em>ms.</em></span><br /><span class="w">Sexta:</span> <span class="w"><em>450</em></span> <span class="w"><em>ms.</em></span></h1>
+      <h1 id="h3" class="head clip" data-start="7.25" data-duration="2" data-track-index="2" style="z-index:4"><span class="w"><em class="mono">n</em></span> <span class="w">cuenta</span> <span class="w">cada</span> <span class="w">línea</span><br /><span class="w">de</span> <span class="w">la</span> <span class="w">sección.</span></h1>
+      <h1 id="h4" class="head clip" data-start="9.25" data-duration="1.9" data-track-index="2" style="z-index:4"><span class="w">Tope:</span> <span class="w">nunca</span> <span class="w">más</span><br /><span class="w">de</span> <span class="w"><em>450</em></span> <span class="w"><em>ms.</em></span></h1>
+      <h1 id="h5" class="head clip" data-start="11.15" data-duration="2.05" data-track-index="2" style="z-index:4"><span class="w">Espera</span> <span class="w">a</span> <span class="w">subir</span><br /><span class="w"><em>8</em></span> <span class="w"><em>%</em></span> <span class="w">desde</span> <span class="w">abajo.</span></h1>
+      <h1 id="h6" class="head clip" data-start="13.2" data-duration="1.85" data-track-index="2" style="z-index:4"><span class="w">Pruébalo</span> <span class="w">en</span><br /><span class="w">nuestra</span> <span class="w"><em>web.</em></span></h1>
+
+      <div id="stage" class="clip" data-start="0" data-duration="15.5" data-track-index="3" style="position:absolute;inset:0;z-index:2">
+        <div id="card">
+          <div class="hd">
+            <span id="ttl" data-i="0">Qué hacemos</span>
+            <span class="chip mono" id="ttlchip">0 ms</span>
+            <span class="stamp norm" id="stNorm">Velocidad normal · 1×</span>
+            <span class="stamp" id="stSlow">A cámara lenta · 0,25×</span>
+          </div>
+          <ul id="svc"></ul>
+                  </div>
+        <div id="ed">
+          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="file">js/<b>main.js</b></span><span class="tag">3 · entradas</span></div>
+          <div class="code">
+            <div id="hl"></div>
+            <div id="tok"></div>
+            <div class="pane" id="p1"></div>
+            <div class="pane" id="p2"></div>
+          </div>
+        </div>
+        <p id="sub">Haz scroll en <b>lumenestudio.tech</b></p>
+      </div>
+
+      <div id="outro" class="clip" data-start="15.2" data-duration="2.8" data-track-index="4" style="z-index:5">
+        <div class="farol"></div>
+        <div class="champi"></div>
+        <p class="slogan" id="slogan"><span class="w">Encendemos</span><br /><span class="w">tus</span> <span class="w"><em>ideas.</em></span></p>
+        <p class="sign" id="sign"><svg aria-hidden="true"><use href="#lumen-mark" /></svg><b>Lumen Studio</b><span>· lumenestudio.tech</span></p>
+      </div>
+    </div>
+    <script>
+      const END = 18;
+      const tl = gsap.timeline({ paused: true });
+      const L = Lumen(tl, END);
+
+      // ---------- la lista: textos reales de index.html (#servicios) ----------
+      const LIST = [
+        ["Webs y landings", "Landings, webs corporativas y tiendas, rápidas y a medida."],
+        ["Apps", "iOS y Android, de negocio o de entretenimiento, con su ficha en las tiendas."],
+        ["Diseño", "Marca, pantallas y prototipos antes de programar."],
+        ["TPV", "Kiosco, cocina y caja para restaurantes."],
+        ["Plataformas a medida", "Plataformas personalizadas, paneles y SaaS como EasyClase o Archivum."],
+        ["Y después", "Mantenimiento y mejoras contigo."],
+      ];
+      // js/main.js: --d = Math.min(n, 6) * 75 ms, con n = 0 para el título y 1…6 para las filas
+      const DELAY = (n) => Math.min(n, 6) * 75;
+      const svc = document.getElementById("svc");
+      LIST.forEach(([w, f], i) => {
+        const li = document.createElement("li"); li.className = "li"; li.dataset.i = i + 1;
+        li.innerHTML = '<span class="word">' + w + '</span><span class="fact">' + f + '</span><span class="chip mono">' + DELAY(i + 1) + " ms</span>";
+        svc.appendChild(li);
+      });
+      // css/styles.css: opacity 0 + translateY(22px) → nada, .8s cubic-bezier(.16, 1, .3, 1), con transition-delay: var(--d)
+      const bez = (x1, y1, x2, y2) => (p) => {
+        if (p <= 0 || p >= 1) return p;
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        let t = p;
+        for (let k = 0; k < 8; k++) { const x = ((ax * t + bx) * t + cx) * t - p, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(x) < 1e-6 || !d) break; t -= x / d; }
+        return ((ay * t + by) * t + cy) * t;
+      };
+      const EASE = bez(0.16, 1, 0.3, 1), DUR = 0.8, DIST = 22;
+      const ITEMS = ["#ttl", ...LIST.map((_, i) => '.li[data-i="' + (i + 1) + '"]')];
+      const reveal = (t0, S) => ITEMS.forEach((sel, n) =>
+        tl.fromTo(sel, { opacity: 0, y: DIST }, { opacity: 1, y: 0, duration: DUR * S, ease: EASE, immediateRender: false }, t0 + (DELAY(n) / 1000) * S));
+      const reset = (t) => tl.fromTo(ITEMS.join(","), { opacity: 1, y: 0 }, { opacity: 0, y: 0, duration: 0.15, ease: "power1.in", immediateRender: false }, t);
+
+      // ---------- código real de js/main.js (líneas 341 y 344–353); «…» = líneas que se saltan ----------
+      const PANES = {
+        p1: [
+          [341, "  /* ---------- 3. entradas e inclinación ---------- */"],
+          ["", "  …"],
+          [344, "    var count = new Map();"],
+          [345, "    items.forEach(function (el) {"],
+          [346, "      var sec = el.closest('.row, section') || document.body;"],
+          [347, "      var n = count.get(sec) || 0; count.set(sec, n + 1);"],
+          [348, "      el.style.setProperty('--d', Math.min(n, 6) * 75 + 'ms');"],
+          [349, "    });"],
+        ],
+        p2: [
+          [350, "    var io = new IntersectionObserver(function (es) {"],
+          [351, "      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });"],
+          [352, "    }, { rootMargin: '0px 0px -8% 0px' });"],
+          [353, "    items.forEach(function (el) { io.observe(el); });"],
+        ],
+      };
+      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const paint = (line) => {
+        const re = /(\/\*.*?\*\/)|('[^']*')|\b(var|function|if|new)\b|\b(\d+(?:\.\d+)?)\b|(…)/g;
+        let out = "", last = 0, m;
+        while ((m = re.exec(line))) {
+          out += esc(line.slice(last, m.index));
+          const cls = m[1] ? "c" : m[2] ? "s" : m[3] ? "k" : m[4] ? "n" : "x";
+          out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+          last = re.lastIndex;
+        }
+        return out + esc(line.slice(last));
+      };
+      for (const id in PANES) document.getElementById(id).innerHTML = PANES[id].map(([g, l]) => '<div class="ln"><span class="g">' + g + '</span><span class="t">' + paint(l) + "</span></div>").join("");
+      gsap.set("#p2", { opacity: 0 });
+
+      const LH = 37, CW = 22 * 0.6, X0 = 88;
+      // resalta una línea (y dimmea las demás de ese panel); en t = 0 ya está puesto
+      const hl = (id, i, t) => {
+        const lines = "#" + id + " .ln";
+        tl.set("#hl", { y: i * LH }, t === 0 ? 0 : t - 0.01);
+        if (t === 0) { tl.set("#hl", { opacity: 1 }, 0); tl.set(lines, { opacity: (k) => (k === i ? 1 : 0.42) }, 0); return; }
+        tl.fromTo("#hl", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, t);
+        tl.to(lines, { opacity: (k) => (k === i ? 1 : 0.42), duration: 0.25, ease: "power2.out" }, t);
+      };
+      const tokenAt = (lineIdx, text, whole) => { const s = PANES.p1[lineIdx][1]; const c = s.indexOf(text); return { x: X0 + c * CW - 5, y: 20 + lineIdx * LH + 3, w: text.length * CW + 10 }; };
+
+      // ---------- línea de tiempo ----------
+      // toma 1 · 0–2,2 s · velocidad normal (en el cuadro 0 la lista ya está completa; se recarga y entra)
+      hl("p1", 6, 0);
+      tl.set("#stNorm", { opacity: 1 }, 0);
+      tl.set("#ttlchip, .chip", { opacity: 0 }, 0);
+      reset(0.4);
+      reveal(0.65, 1);
+      L.wordsOut("#h1", 1.95);
+      tl.to("#stNorm", { opacity: 0, duration: 0.15 }, 2.0);
+
+      // toma 2 · 2,2–7,25 s · la misma animación ×4 (0,25×): retrasos y duración multiplicados por 4
+      reset(2.0);
+      L.wordsIn("#h2", 2.25);
+      tl.fromTo("#stSlow", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 2.2);
+      tl.fromTo("#ttlchip, .chip", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 2.3);
+      reveal(2.3, 4);
+      tl.to("#ttlchip, .chip", { opacity: 0, duration: 0.2 }, 7.05);
+      tl.to("#stSlow", { opacity: 0, duration: 0.2 }, 7.05);
+      L.wordsOut("#h2", 7.05);
+
+      // toma 3 · 7,25–9,25 s · «n» cuenta cada línea
+      L.wordsIn("#h3", 7.3);
+      hl("p1", 5, 7.35);
+      L.wordsOut("#h3", 9.0);
+
+      // toma 4 · 9,25–11,15 s · Math.min(n, 6) * 75
+      L.wordsIn("#h4", 9.3);
+      hl("p1", 6, 9.35);
+      { const k = tokenAt(6, "Math.min(n, 6) * 75");
+        tl.set("#tok", { left: k.x, top: k.y, width: k.w }, 9.5);
+        tl.fromTo("#tok", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, 9.55);
+        tl.to("#tok", { opacity: 0, duration: 0.2 }, 10.95); }
+      L.wordsOut("#h4", 10.95);
+
+      // toma 5 · 11,15–13,2 s · rootMargin: el panel cambia y la lista se dispara otra vez
+      L.wordsIn("#h5", 11.2);
+      tl.to("#p1", { opacity: 0, y: -22, duration: 0.22, ease: "power2.in" }, 10.95);
+      tl.to("#hl", { opacity: 0, duration: 0.15 }, 10.95);
+      tl.set("#p1", { opacity: 0 }, 11.17);
+      tl.fromTo("#p2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 11.2);
+      hl("p2", 2, 11.45);
+      tl.fromTo("#stNorm", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 11.3);
+      reset(11.35);
+      reveal(11.6, 1);
+      L.wordsOut("#h5", 13.0);
+      tl.to("#stNorm", { opacity: 0, duration: 0.2 }, 13.0);
+
+      // toma 6 · 13,2–15 s · invitación a probarlo
+      L.wordsIn("#h6", 13.3);
+      tl.to("#ed", { opacity: 0, y: 70, filter: "blur(6px)", duration: 0.4, ease: "power2.inOut" }, 13.2);
+      tl.to("#hl", { opacity: 0, duration: 0.15 }, 13.2);
+      tl.to("#card", { y: 330, duration: 0.6, ease: "power3.inOut" }, 13.25);
+      tl.fromTo("#sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 13.5);
+      L.wordsOut("#h6", 14.95);
+      L.out("#kicker", 14.9);
+
+      // cierre: farol encendido, Champi saludando y el eslogan (2,8 s en pantalla)
+      tl.to("#stage", { scale: 0.9, opacity: 0, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, 15.05);
+      L.outro(15.2);
+      L.embers(41);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
