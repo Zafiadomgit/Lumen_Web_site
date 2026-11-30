@@ -174,7 +174,8 @@
       });
 
       // ---------- titulares ----------
-      L.wordsIn("#h1", 0.0); L.wordsOut("#h1", 1.9);
+      // el titular ya está en el primer cuadro
+      tl.set("#h1 .w", { opacity: 1, filter: "blur(0px)" }, 0); L.wordsOut("#h1", 1.9);
       L.wordsIn("#h2", 2.15); L.wordsOut("#h2", 3.42);
       L.wordsIn("#h3", 3.6); L.wordsOut("#h3", 10.1);
       L.wordsIn("#h4", 10.35); L.wordsOut("#h4", 12.2);
