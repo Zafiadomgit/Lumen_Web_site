@@ -15,23 +15,19 @@
       .li { height: 46px; line-height: 46px; font-weight: 700; font-size: 31px; color: var(--muted); opacity: .5; }
       .li b { color: var(--gold); font-weight: 800; margin-right: 10px; opacity: 0; }
 
-      /* captura real de la web (390×844, modo oscuro): solo se ve su parte baja, donde vive Champi */
-      #win { position: absolute; left: 150px; top: 660px; width: 780px; height: 628px; border-radius: 30px; overflow: hidden; background: #0a090d;
+      /* captura real de la web (390×844, modo oscuro): la parte baja, donde vive Champi, a ancho completo */
+      #win { position: absolute; left: 40px; top: 680px; width: 1000px; height: 651px; border-radius: 34px; overflow: hidden; background: #0a090d;
         box-shadow: 0 50px 110px rgba(0,0,0,.6), inset 0 0 0 2px rgba(232,182,76,.22); }
-      .bar { position: absolute; left: 0; right: 0; top: 0; height: 48px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: #17151c; border-bottom: 1px solid rgba(255,255,255,.06); }
-      .dot { width: 14px; height: 14px; border-radius: 50%; background: #3a3640; }
-      .dot:nth-child(1) { background: #e0675a; } .dot:nth-child(2) { background: #e2b549; } .dot:nth-child(3) { background: #5fb760; }
-      .url { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: #0d0c11; color: var(--muted); font-weight: 700; font-size: 18px; display: flex; align-items: center; padding: 0 18px; gap: 10px; }
-      .url b { color: var(--ink); font-weight: 700; }
-      #page { position: absolute; left: 0; right: 0; top: 48px; bottom: 0; overflow: hidden; background: #0a090d url("assets/img/web-bajo.png") 50% 100% / 780px auto no-repeat; }
-      #ch { --s: 96px; z-index: 3; }
-      #shadow { z-index: 2; margin-left: 0; width: 108px; height: 18px; opacity: 0; }
-      .bubble { z-index: 4; background: var(--ink); font-weight: 700; font-size: 44px; line-height: 1.16; border-radius: 28px 28px 28px 8px; padding: 18px 28px; max-width: 520px; transform-origin: 40px 100%; }
-      .bubble.r { border-radius: 28px 28px 8px 28px; transform-origin: calc(100% - 40px) 100%; }
-      .bubble::after { left: 40px; bottom: -18px; border-width: 12px; border-top-width: 18px; }
-      .bubble.r::after { left: auto; right: 40px; }
-      #cur { position: absolute; left: 0; top: 0; width: 44px; height: 64px; z-index: 5; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); transform-origin: 0 0; }
-      .gloss { z-index: 6; }
+      #page { position: absolute; inset: 0; overflow: hidden; background: #0a090d url("assets/img/web-bajo.png") 50% 100% / 1000px auto no-repeat; }
+      #fade { position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 6; background: linear-gradient(#0a090d, rgba(10,9,13,0)); }
+      #ch { --s: 288px; z-index: 3; }
+      #shadow { z-index: 2; margin-left: 0; width: 324px; height: 54px; opacity: 0; filter: blur(5px); }
+      .bubble { z-index: 4; background: var(--ink); font-weight: 700; font-size: 58px; line-height: 1.14; border-radius: 36px 36px 36px 10px; padding: 22px 36px; max-width: 700px; transform-origin: 60px 100%; }
+      .bubble.r { border-radius: 36px 36px 10px 36px; transform-origin: calc(100% - 60px) 100%; }
+      .bubble::after { left: 60px; bottom: -26px; border-width: 18px; border-top-width: 28px; }
+      .bubble.r::after { left: auto; right: 60px; }
+      #cur { position: absolute; left: 0; top: 0; width: 80px; height: 116px; z-index: 5; filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); transform-origin: 0 0; }
+      .gloss { z-index: 7; }
     </style>
   </head>
   <body>
@@ -61,7 +57,6 @@
           <p class="li" id="l4"><b>●</b>Me gustan las alturas… desde abajo.</p>
         </div>
         <div id="win">
-          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url" data-layout-ignore>🔒 <b>lumenestudio.tech</b></div></div>
           <div id="page">
             <div id="shadow" class="shadow"></div>
             <div id="ch" class="ch"><div class="spr walk"></div><div class="spr idle"></div><div class="spr wave"></div></div>
@@ -70,6 +65,7 @@
             <div id="b3" class="bubble">Me gustan las alturas… desde abajo.</div>
             <svg id="cur" viewBox="0 0 22 32"><path d="M1.5 1.5v24.2l6-5.9 4.2 9.6 4.3-1.9-4.2-9.4h8.4z" fill="#fff" stroke="#0a090d" stroke-width="2" stroke-linejoin="round" /></svg>
           </div>
+          <div id="fade"></div>
           <div class="gloss"></div>
         </div>
       </div>
@@ -88,16 +84,16 @@
 
       // SIM-BEGIN ---------- Champi colgando y cayendo: la lógica de js/main.js, en pasos fijos de 1/60 s ----------
       // Medidas en px de la web a 390×844 (Champi de 48 px, suelo a 8 px del borde). El video lo muestra a ×2.
-      const FPS = 60, K = 2, SZ = 48, BOXTOP0 = 468;     // BOXTOP0: y (en la ventana) de la cabeza de Champi en el suelo
+      const FPS = 60, SZ = 48, KB = 1000 / 390, SC = 288, TOP0 = 343;     // BOXTOP0: y (en la ventana) de la cabeza de Champi en el suelo
       const N = Math.ceil(END * FPS) + 2;
       // recorrido del cursor: [t, x del centro, altura sobre el suelo (negativa = arriba)]
       const PATH = [
-        [0, 130, -150], [0.3, 130, -150], [1.0, 175, -150], [1.7, 85, -150], [2.4, 170, -150], [3.0, 100, -150], [3.4, 80, -150],   // 1.ª sujeción
-        [4.0, 90, -185], [5.2, 90, -185], [5.7, 80, 0],                                                                          // lo suelta y vuelve por él
-        [6.1, 150, -130], [6.5, 235, -150], [6.8, 250, -150],                                                                    // 2.ª sujeción
-        [7.5, 262, -185], [8.6, 262, -185], [9.15, 250, 0],
-        [9.55, 190, -120], [9.95, 130, -140],                                                                                    // 3.ª sujeción
-        [10.6, 140, -185], [15.5, 140, -185],
+        [0, 130, -125], [0.3, 130, -125], [1.0, 175, -125], [1.7, 85, -125], [2.4, 170, -125], [3.0, 100, -125], [3.4, 80, -125],   // 1.ª sujeción
+        [4.0, 90, -130], [5.2, 90, -130], [5.7, 80, 0],                                                                          // lo suelta y vuelve por él
+        [6.1, 150, -130], [6.5, 235, -125], [6.8, 250, -125],                                                                    // 2.ª sujeción
+        [7.5, 262, -130], [8.6, 262, -130], [9.15, 250, 0],
+        [9.55, 190, -120], [9.95, 130, -110],                                                                                    // 3.ª sujeción
+        [10.6, 140, -130], [15.5, 140, -130],
       ];
       const HOLDS = [[0, 3.4], [5.7, 6.8], [9.15, 9.95]];   // intervalos con el clic sostenido
       const ss = (u) => u * u * (3 - 2 * u);
@@ -140,9 +136,9 @@
       const ch = document.getElementById("ch"), shadow = document.getElementById("shadow"), cur = document.getElementById("cur");
       const draw = () => {
         const f = at(clock.t), m = S.mode[f];
-        gsap.set(ch, { x: S.x[f] * K, y: BOXTOP0 + S.cy[f] * K, rotation: S.ang[f], transformOrigin: "50% 6%" });
-        gsap.set(shadow, { x: (S.x[f] + SZ / 2) * K - 54, y: BOXTOP0 + SZ * K - 8 - 17, opacity: m === 0 ? 1 : 0 });
-        gsap.set(cur, { x: S.cx[f] * K, y: BOXTOP0 + S.cc[f] * K + 8 * K - 2, scale: HOLD_PRESSED(f / FPS) ? 0.86 : 1 });
+        gsap.set(ch, { x: (S.x[f] + SZ / 2) * KB - SC / 2, y: TOP0 + S.cy[f] * KB, rotation: S.ang[f], transformOrigin: "50% 6%" });
+        gsap.set(shadow, { x: (S.x[f] + SZ / 2) * KB - 162, y: TOP0 + SC - 24 - 54, opacity: m === 0 ? 1 : 0 });
+        gsap.set(cur, { x: S.cx[f] * KB - 4, y: TOP0 + S.cc[f] * KB + 22, scale: HOLD_PRESSED(f / FPS) ? 0.88 : 1 });
       };
       const clock = { t: 0 };
       tl.fromTo(clock, { t: 0 }, { t: END, duration: END, ease: "none", onUpdate: draw }, 0);
@@ -151,17 +147,17 @@
       // sprites: colgado = «attack» (agita los brazos, 0,55 s); en el suelo y al caer = «idle» (1 s)
       for (let i = 0; i < HOLDS.length; i++) {
         const a = HOLDS[i][0], b = HOLDS[i][1], next = i + 1 < HOLDS.length ? HOLDS[i + 1][0] : 12.6;
-        L.pose("#ch", a, "wave"); L.cycle("#ch .wave", 8, 96, a, b, 8 / 0.55);
-        L.pose("#ch", b, "idle"); L.cycle("#ch .idle", 8, 96, b, next, 8);
+        L.pose("#ch", a, "wave"); L.cycle("#ch .wave", 8, SC, a, b, 8 / 0.55);
+        L.pose("#ch", b, "idle"); L.cycle("#ch .idle", 8, SC, b, next, 8);
       }
 
       // burbujas reales (frases de DROPS): aparecen al aterrizar y se cierran al volver a agarrarlo
       const POS = ["#b1", "#b2", "#b3"], OFF = [HOLDS[1][0], HOLDS[2][0], 12.4];
       POS.forEach((id, i) => {
         const el = document.querySelector(id), fl = at(LAND[i]), x = S.x[fl];
-        const topY = BOXTOP0 - 12;
-        if (el.classList.contains("r")) gsap.set(el, { top: "auto", right: 780 - (x + SZ - 10) * K, bottom: 628 - 48 - topY });
-        else gsap.set(el, { top: "auto", left: (x + 10) * K, bottom: 628 - 48 - topY });
+        const bottom = 651 - (TOP0 - 6), L0 = (x + SZ / 2) * KB - SC / 2;   // sobre la cabeza de Champi, sin tapar a Champi
+        if (el.classList.contains("r")) gsap.set(el, { top: "auto", right: 1000 - (L0 + SC - 20), bottom });
+        else gsap.set(el, { top: "auto", left: L0 + 20, bottom });
         tl.fromTo(el, { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, LAND[i]);
         tl.to(el, { opacity: 0, duration: 0.18, ease: "power1.in" }, OFF[i] - 0.05);
       });
