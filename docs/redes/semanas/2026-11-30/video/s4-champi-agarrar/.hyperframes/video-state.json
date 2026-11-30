@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "historyId": "ee245082-c475-489c-8d71-f303970e2856",
+  "currentRevision": "43b7be48-db5f-4cef-b172-c7455eaa969f",
+  "pendingChanges": false,
+  "files": {
+    "assets/css/lumen.css": {
+      "hash": "2210bb3c0b978024c7108a7ef79b2ab0705182a82e44080a0c037c54cdc0c77b",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/22/2210bb3c0b978024c7108a7ef79b2ab0705182a82e44080a0c037c54cdc0c77b"
+    },
+    "assets/fonts/cinzel-latin-700-normal.woff2": {
+      "hash": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/8e/8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "assets/fonts/manrope-latin-500-normal.woff2": {
+      "hash": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/19/19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc"
+    },
+    "assets/fonts/manrope-latin-700-normal.woff2": {
+      "hash": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/d2/d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71"
+    },
+    "assets/fonts/manrope-latin-800-normal.woff2": {
+      "hash": "74c161dbcbce7c3590803cc72dc1f63313c360e13367aba5075a7b7b3818ea49",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/74/74c161dbcbce7c3590803cc72dc1f63313c360e13367aba5075a7b7b3818ea49"
+    },
+    "assets/img/attack.webp": {
+      "hash": "75d917c77c90df06eb53ec3658b05acd14e77bab58dc213bc464f618ffe6190c",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/75/75d917c77c90df06eb53ec3658b05acd14e77bab58dc213bc464f618ffe6190c"
+    },
+    "assets/img/champi-saludo.webp": {
+      "hash": "75d917c77c90df06eb53ec3658b05acd14e77bab58dc213bc464f618ffe6190c",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/75/75d917c77c90df06eb53ec3658b05acd14e77bab58dc213bc464f618ffe6190c"
+    },
+    "assets/img/farol-tira.webp": {
+      "hash": "599a42841415671bc07cbfb2bbe1fdbe51d665e1af7b6a0a3a801e128d49400c",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/59/599a42841415671bc07cbfb2bbe1fdbe51d665e1af7b6a0a3a801e128d49400c"
+    },
+    "assets/img/idle.webp": {
+      "hash": "af4e7427ffe864a3585e4c588e86a4437aaff3c8f58b7e4d235c202e744e1ac1",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/af/af4e7427ffe864a3585e4c588e86a4437aaff3c8f58b7e4d235c202e744e1ac1"
+    },
+    "assets/img/walk.webp": {
+      "hash": "161fc2bbffaf1be38f3660cadc4abbe387b0dd6c63ecca38fa684818aae743ea",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/16/161fc2bbffaf1be38f3660cadc4abbe387b0dd6c63ecca38fa684818aae743ea"
+    },
+    "assets/img/web-bajo.png": {
+      "hash": "4248052578668391c9a5293b122be2ad70201caf714d8c93451541fbff7fca2a",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/42/4248052578668391c9a5293b122be2ad70201caf714d8c93451541fbff7fca2a"
+    },
+    "assets/js/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/js/lumen.js": {
+      "hash": "5cf6f5ff7db6306f419d0cd5237d98fb280de0501ce68ef88ffe3d46cebfe012",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/5c/5cf6f5ff7db6306f419d0cd5237d98fb280de0501ce68ef88ffe3d46cebfe012"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "d99128776170ab3329c242a698d2a4c432701465afafacebd3e596ce44b2534c",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/d9/d99128776170ab3329c242a698d2a4c432701465afafacebd3e596ce44b2534c"
+    },
+    "meta.json": {
+      "hash": "770b3c18bf918b1b4dd58f7f21e432e942b8146812844a06bf9d683e2b8af84a",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/77/770b3c18bf918b1b4dd58f7f21e432e942b8146812844a06bf9d683e2b8af84a"
+    },
+    "package.json": {
+      "hash": "b51f217f6427b4e7d7f2882cec55e4314eb750f27ce6a9edd5912b1b9f15de36",
+      "content": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/b5/b51f217f6427b4e7d7f2882cec55e4314eb750f27ce6a9edd5912b1b9f15de36"
+    }
+  },
+  "revisions": {
+    "43b7be48-db5f-4cef-b172-c7455eaa969f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796069291607,
+      "endedAt": 1796069291608,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/98/9807e74dafceac2d417fbf42105c38eab2a9b0db85da7c221f40db1e84e29371",
+          "after": "/root/.cache/hyperframes/history/ee245082-c475-489c-8d71-f303970e2856/blobs/d9/d99128776170ab3329c242a698d2a4c432701465afafacebd3e596ce44b2534c"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "61352745-f252-4afb-b425-62e0b5476a83"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "561c3acc-b635-4c27-acf2-79d30c375d7a",
+        "scope": "project",
+        "report": "/home/user/Lumen_Web_site/docs/redes/semanas/2026-11-30/video/s4-champi-agarrar/.hyperframes/artifacts/checks/561c3acc-b635-4c27-acf2-79d30c375d7a.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796069246325,
+        "contentHash": "4b64993e7edbb54a0f277b710bf339bb4c5436fdf92570d4ae4494a83e59bb6c",
+        "revision": null,
+        "inputFingerprint": "f1de441d4e23d39d9dfa447f9e1b63a8eb8a7fbc3aeed8c273ca5bd35025eea8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "9ae5a610-43a6-4e26-a0b7-f1ee6f447b6a",
+        "scope": "project",
+        "report": "/home/user/Lumen_Web_site/docs/redes/semanas/2026-11-30/video/s4-champi-agarrar/.hyperframes/artifacts/checks/9ae5a610-43a6-4e26-a0b7-f1ee6f447b6a.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796069252888,
+        "contentHash": "b9bdf8ca77a64a988b37266563a46164c0f9bda49392473e1788c61b653b6273",
+        "revision": null,
+        "inputFingerprint": "f1de441d4e23d39d9dfa447f9e1b63a8eb8a7fbc3aeed8c273ca5bd35025eea8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "61352745-f252-4afb-b425-62e0b5476a83",
+        "scope": "project",
+        "report": "/home/user/Lumen_Web_site/docs/redes/semanas/2026-11-30/video/s4-champi-agarrar/.hyperframes/artifacts/checks/61352745-f252-4afb-b425-62e0b5476a83.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796069260922,
+        "contentHash": "7fe2063f64307f1140ad7eb70955f9829d7248e7180416d585da8278afa6b6c1",
+        "revision": null,
+        "inputFingerprint": "f1de441d4e23d39d9dfa447f9e1b63a8eb8a7fbc3aeed8c273ca5bd35025eea8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}
