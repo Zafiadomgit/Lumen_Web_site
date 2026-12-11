@@ -85,7 +85,7 @@
     };
     if (window.LumenBrasas) { go(); return; }
     var s = document.createElement('script');
-    s.src = BASE + 'js/brasas.js?v=20261211-v2'; s.async = true; s.onload = go; s.onerror = function () { note('no carga'); };
+    s.src = BASE + 'js/brasas.js?v=20261211-v3'; s.async = true; s.onload = go; s.onerror = function () { note('no carga'); };
     document.head.appendChild(s);
   };
   var debug = /[?&]brasas=debug/.test(location.search);

@@ -71,12 +71,12 @@
   function start(canvas, o) {
     o = o || {};
     var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
-    if (!gl) return null;
+    if (!gl) throw new Error('sin contexto webgl');
     var prog = gl.createProgram();
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
     gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link ' + gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
 
     var n = o.count || 900, seeds = new Float32Array(n * 4);
