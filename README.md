@@ -1,18 +1,21 @@
 # Lumen Studio — web
 
-Web del estudio: webs, apps, videojuegos y TPV para restaurantes. Publicada en Vercel (proyecto `lumen`):
+Web del estudio: webs, apps y sistemas de pedidos (POS) para restaurantes y negocios, pensada para restaurantes del norte de Bogotá que miran desde el celular. Publicada en Vercel (proyecto `lumen`):
 cada push a `main` sale a producción y cada rama tiene su vista previa.
 
 Sitio estático sin paso de compilación, más una función serverless:
 
-- `index.html`, `css/styles.css`, `js/main.js`, `assets/`: la web (en español).
-- `en/index.html`: la versión en inglés, **generada** con `python3 tools/build_en.py` a partir de `index.html`.
-  Si cambias un texto en español, añade o corrige su par en `tools/build_en.py` y vuelve a ejecutarlo.
+- `index.html`, `css/styles.css`, `js/main.js`, `assets/`: la web (en español). Todas las rutas son absolutas (`/assets/…`).
+- `restaurantes/index.html`: página «Sistema de pedidos para restaurantes en Bogotá» (qué es, cómo funciona, caso California, demo, preguntas y cotización).
+- `fendaria/index.html`: la página de Fendaria (personajes, vídeo que solo arranca al pulsarlo y capturas); en la portada solo queda el enlace del pie.
+- `en/index.html`, `en/restaurants/index.html` y `en/fendaria/index.html`: las versiones en inglés, **generadas** con `python3 tools/build_en.py`
+  a partir de las españolas. Si cambias un texto en español, añade o corrige su par en `tools/build_en.py` (pares propios de cada página
+  y `SHARED` para lo común) y vuelve a ejecutarlo; al final avisa de los textos que parezcan seguir en español.
   Los textos que genera el JavaScript (calculadora, personajes, formulario, Champi) están traducidos en `js/main.js`.
-- Fendaria se muestra como escaparate (personajes animados, vídeo y capturas). La versión jugable se quitó mientras
+- Fendaria se muestra como escaparate en `/fendaria/`. La versión jugable se quitó mientras
   se optimiza para PC; para volver a ponerla, copia `www/` del juego en `demos/fendaria/` y restaura el botón y la ventana del commit que la retiró.
-- `demos/tpv/`: el TPV real de California compilado en modo demo (datos de prueba en el navegador).
-- `assets/img/champi/`: Champi, la mascota que pasea por la página (la seta de Fendaria).
+- `demos/tpv/`: el sistema de pedidos real de California compilado en modo demo (datos de prueba en el navegador). La web lo incrusta y solo lo carga al tocar «Probar la demo».
+- `assets/img/champi/`: Champi, la mascota (la seta de Fendaria). Se queda quieto abajo a la izquierda y un toque abre su chat.
 - `api/contact.js`: el formulario de contacto envía un email con Resend.
 - `assets/data/champi-faq.json`: las preguntas guardadas de Champi (unas 90, en español e inglés). Champi las responde al momento y sin gastar créditos; solo pregunta a la IA cuando ninguna encaja. Se generan con `python3 tools/champi_faq.py`: añade ahí una línea `a(...)` con las palabras clave (sin tildes) y las respuestas en español e inglés.
 - `api/champi.mjs`: Champi IA, responde preguntas sobre el estudio con Claude (SDK oficial `@anthropic-ai/sdk`).
@@ -89,12 +92,22 @@ el servidor solo acepta valores cortos con letras, números, punto y guion, y de
 Consent Mode v2 con todo en `denied` por defecto, y al aceptar solo se concede `analytics_storage` (la publicidad queda siempre denegada).
 La elección se guarda en `localStorage['lumen-consent']` (`granted`/`denied`); «Cookies: cambiar preferencia», en el pie, reabre el aviso
 y, si se retira el permiso, se borran `_ga` y `_ga_*`. `js/main.js` manda los eventos en los mismos puntos que Vercel con `ga()`:
-`contact_whatsapp`, `calculator_use` (`tipo`), `generate_lead`, `lamp_hit` (como mucho uno cada 2 s), `champi_open` y `tpv_open`.
+`contact_whatsapp`, `calculator_use` (`tipo`), `generate_lead`, `champi_open` y `tpv_open`.
 Los dominios de Google que permite la CSP están en `tools/seguridad.py`. Los eventos personalizados pueden necesitar el plan Pro de Vercel; las visitas funcionan en el plan gratuito.
 
-### Modo claro (Lumen moderno)
+### Estilo «Vitrina con luz» (dic 2026)
 
-El botón ☀️/🌙 de la barra cambia entre el estilo oscuro (el farol pixelado, principal) y uno claro y moderno: logo de la llama en un círculo (`#lumen-mark` en `index.html`), letra Plus Jakarta Sans, botones de tinta y tarjetas blancas. Las transiciones nacen del centro del farol (`js/main.js`, sección 1c): a claro, bloques redondeados que crecen en ola; a oscuro, la página se agrieta y los pedazos caen. El estilo está al final de `css/styles.css` bajo `[data-theme="light"]`. La web abre en el modo formal (claro), con webs y negocios primero y Fendaria al final; el oscuro pone Fendaria primero. La elección se recuerda en el navegador.
+Papel claro como base (`css/styles.css`, variables en `:root`); el modo oscuro solo cambia esas variables bajo `html[data-theme="dark"]`.
+El botón 🌙/☀️ de la barra cambia el modo al instante y la elección se recuerda en el navegador (`localStorage['lumen-theme']`).
+- Colores: papel `#ebeae6`, tinta `#0a090d`, secundario `#4a463f`. El dorado `#e8b64c` solo rellena el botón principal y marcadores
+  pequeños (nunca es texto); el verde, solo WhatsApp. Sin degradados.
+- Letras servidas desde la web (`assets/fonts/`, licencia OFL): Manrope variable (pesos 400–700, latín) con `preload` y `font-display: optional`
+  más un respaldo con sus medidas, para que el título no salte; Cinzel solo en el logotipo, recortada a las letras de «Lumen Studio».
+- Movimiento mínimo: solo la llama del farol del logo, la entrada suave de cada sección y el hover/foco. `prefers-reduced-motion` lo apaga todo.
+- Las preguntas de Champi (`champi-faq.json`) se descargan solo al abrir el chat.
+- La portada usa una sola imagen (la del kiosco). Para poner una foto de California, cambia `src`, `srcset` y `alt` en `.hero-media`
+  de `index.html`: el marco la recorta a 4:3.
+- Anclas antiguas que usan los enlaces de redes: `#tpv` (la demo), `#proyectos` (trabajos), `#presupuesto` y `#contacto` (cotiza) siguen funcionando.
 
 ### Seguridad
 

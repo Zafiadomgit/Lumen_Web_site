@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de pedidos para restaurantes en Bogotá — Lumen Studio</title>
+  <meta name="description" content="Kiosco de autoservicio, pantalla de cocina y caja en una sola app para tu restaurante en Bogotá. Prueba la demo y pide tu cotización por WhatsApp o por el formulario.">
+  <meta name="theme-color" content="#ebeae6">
+  <meta name="color-scheme" content="light">
+  <script>(function () { var t = null; try { t = localStorage.getItem("lumen-theme"); } catch (e) {} if (t === "dark") { document.documentElement.setAttribute("data-theme", "dark"); document.querySelector('meta[name="color-scheme"]').content = "dark"; document.querySelector('meta[name="theme-color"]').content = "#0a090d"; } })();</script>
+  <link rel="canonical" href="https://www.lumenestudio.tech/restaurantes/">
+  <link rel="alternate" hreflang="es" href="https://www.lumenestudio.tech/restaurantes/">
+  <link rel="alternate" hreflang="en" href="https://www.lumenestudio.tech/en/restaurants/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lumenestudio.tech/restaurantes/">
+  <meta property="og:url" content="https://www.lumenestudio.tech/restaurantes/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Sistema de pedidos para restaurantes en Bogotá — Lumen Studio">
+  <meta property="og:description" content="Kiosco, cocina y caja en una sola app. Pruébalo en la demo.">
+  <meta property="og:image" content="https://www.lumenestudio.tech/assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://www.lumenestudio.tech/#estudio",
+    "name": "Lumen Studio",
+    "url": "https://www.lumenestudio.tech/restaurantes/",
+    "logo": "https://www.lumenestudio.tech/assets/img/apple-touch-icon.png",
+    "image": "https://www.lumenestudio.tech/assets/img/og.jpg",
+    "description": "Sistema de pedidos para restaurantes: kiosco de autoservicio, pantalla de cocina y caja en una sola app.",
+    "email": "pietersd05@gmail.com",
+    "telephone": "+57 311 873 9670",
+    "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO"},
+    "areaServed": [
+      {"@type": "City", "name": "Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Usaquén, Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Chapinero, Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Suba, Bogotá"}
+    ],
+    "knowsLanguage": ["es", "en"],
+    "sameAs": ["https://www.instagram.com/lumenstudiobog/", "https://www.tiktok.com/@lumenestudiotech", "https://share.google/3aUXPCRehcFY1Jrfq"],
+    "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistema de pedidos para restaurantes", "serviceType": "Kiosco de autoservicio, pantalla de cocina y caja"}}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <!-- aviso de cookies (js/consent.js): GA4 solo se carga si se acepta -->
+  <dialog class="consent" id="consent" popover="manual" aria-label="Aviso de cookies">
+    <p class="consent-text">Usamos cookies de Google Analytics para saber qué funciona en la web. ¿Nos dejas? <a href="/cookies.html">Política de cookies</a></p>
+    <div class="consent-actions">
+      <button class="btn btn--s" type="button" data-consent="granted">Aceptar</button>
+      <button class="btn btn--s" type="button" data-consent="denied">Rechazar</button>
+    </div>
+  </dialog>
+
+  <header class="bar" id="bar">
+    <div class="bar-in">
+      <a class="logo" href="/" aria-label="Lumen Studio, inicio"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+      <nav class="bar-nav" id="barNav" aria-label="Principal">
+        <a href="/restaurantes/" aria-current="page">Restaurantes</a>
+        <a href="/#trabajos">Trabajos</a>
+        <a href="/#proceso">Cómo trabajamos</a>
+        <span class="bar-tools">
+          <button class="theme-btn" type="button" aria-label="Cambiar a modo oscuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <a class="lang" href="/en/restaurants/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+        </span>
+      </nav>
+      <a class="btn btn--primary btn--s bar-cta" href="#cotiza">Pedir cotización</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Sistema de pedidos para restaurantes en Bogotá</h1>
+          <p class="hero-sub">Kiosco de autoservicio, pantalla de cocina y caja en una sola app. Tus clientes piden solos y la comanda llega directo a cocina, sin papel.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://wa.me/573118739670?text=Hola%20Lumen%20Studio%2C%20quiero%20un%20sistema%20de%20pedidos%20para%20mi%20restaurante." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Pedir cotización por WhatsApp</a>
+            <a class="btn btn--ghost" href="#demo">Probar la demo</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img class="shot" src="/assets/img/tpv-categorias-720.webp" srcset="/assets/img/tpv-categorias-720.webp 720w, /assets/img/tpv-categorias.webp 1366w" sizes="(min-width: 960px) 560px, calc(100vw - 48px)" width="1366" height="1024" alt="Kiosco de California: el cliente elige la categoría (kebab, dürüm, lahmacum, platos combinados o su menú)" fetchpriority="high" decoding="async">
+          <figcaption>El kiosco de California, uno de nuestros clientes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="que-es" aria-labelledby="what-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="what-title">Qué es</h2>
+          <p class="lead">Tres pantallas que hablan entre sí. Eliges las que necesita tu local.</p>
+        </div>
+        <ul class="svc" data-reveal>
+          <li><h3>Kiosco de autoservicio</h3><p>El cliente ve la carta con fotos, arma su plato y hace el pedido solo, en español o en inglés.</p></li>
+          <li><h3>Pantalla de cocina</h3><p>Cada comanda llega al momento, con su temporizador, y se marca lista con un toque.</p></li>
+          <li><h3>Caja</h3><p>Turnos, cobro en efectivo o tarjeta, IVA desglosado e impresión de tickets.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="how-title">Cómo funciona en tu restaurante</h2>
+        </div>
+        <div class="flow">
+          <div class="flow-step" data-reveal>
+            <div><h3>En la sala</h3><p>El kiosco recibe al cliente con un salvapantallas en video. Elige si come aquí o para llevar, escoge la categoría y personaliza su plato: quitar ingredientes, añadir extras o volverlo menú con papas y bebida. El precio se recalcula al momento.</p></div>
+            <img class="shot" src="/assets/img/tpv-inicio-960.webp" srcset="/assets/img/tpv-inicio-640.webp 640w, /assets/img/tpv-inicio-960.webp 960w, /assets/img/tpv-inicio.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="1024" alt="Inicio del kiosco: «¿Dónde vas a comer hoy?», para comer aquí o para llevar" loading="lazy" decoding="async">
+          </div>
+          <div class="flow-step" data-reveal>
+            <div><h3>En la cocina</h3><p>La comanda aparece en la pantalla de cocina con lo que pidió el cliente, sus cambios (por ejemplo, sin cebolla) y un temporizador. Cuando está lista, se marca con un toque.</p></div>
+            <img class="shot" src="/assets/img/tpv-cocina-720.webp" srcset="/assets/img/tpv-cocina-720.webp 720w, /assets/img/tpv-cocina.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="900" alt="Pantalla de cocina con una comanda: kebab de ternera sin cebolla y un dürüm mixto, con el botón «Marcar listo»" loading="lazy" decoding="async">
+          </div>
+          <div class="flow-step" data-reveal>
+            <div><h3>En la caja</h3><p>El kiosco le da al cliente su número de pedido para pasar por caja. Ahí se cobra en efectivo o tarjeta, con turnos, IVA desglosado e impresión automática del ticket. Si tienes varios locales, cada uno tiene su cocina y su caja.</p></div>
+            <img class="shot" src="/assets/img/tpv-pago-720.webp" srcset="/assets/img/tpv-pago-720.webp 720w, /assets/img/tpv-pago.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="900" alt="Kiosco con la comanda enviada a cocina y el aviso de pasar a caja con el número de pedido" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="california" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="case-title">El caso de California</h2>
+          <p class="lead">Un restaurante con dos locales que usa este sistema todos los días.</p>
+        </div>
+        <div class="rest-grid">
+          <article class="case" data-reveal>
+            <p class="kind">Caso real · Restaurante</p>
+            <h3>California</h3>
+            <p class="case-lede">Un kiosco que pide, cobra y avisa a cocina.</p>
+            <dl class="case-facts">
+              <div><dt>El reto</dt><dd>Tomar pedidos en dos locales y en dos idiomas, y que cada comanda llegue a cocina sin pasar por papel.</dd></div>
+              <div><dt>Lo que hicimos</dt><dd>Kiosco de autoservicio en dos idiomas, pantalla de cocina, caja con turnos e impresión de tickets, todo en una sola app.</dd></div>
+              <div><dt>Hoy</dt><dd>Funciona en Medina de Pomar y Villarcayo, en España.</dd></div>
+            </dl>
+          </article>
+          <figure class="quote" data-reveal>
+            <blockquote><p>«Desde que tenemos el kiosco, los clientes piden solos y la comanda sale directa en cocina. En los dos locales usamos el mismo sistema y la caja cuadra sin líos.»</p></blockquote>
+            <figcaption><strong>Hassam KB</strong><span>Dueño de California</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="demo-title">Pruébalo</h2>
+          <p class="lead">Es el sistema real, con datos de prueba. Pide en el kiosco y mira cómo llega la comanda a cocina.</p>
+        </div>
+        <div class="device" data-reveal>
+          <div class="device-bar">
+            <div class="seg" role="tablist" aria-label="Pantallas del sistema">
+              <button role="tab" aria-selected="true" data-route="#/" type="button">Kiosco</button>
+              <button role="tab" aria-selected="false" data-route="#/cocina" type="button">Cocina</button>
+              <button role="tab" aria-selected="false" data-route="#/caja" type="button">Caja</button>
+            </div>
+            <a class="device-full" href="/demos/tpv/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+          </div>
+          <div class="screen" id="tpvScreen">
+            <iframe id="tpvFrame" title="Demo del sistema de pedidos" loading="lazy" data-src="/demos/tpv/" tabindex="-1"></iframe>
+            <button class="screen-cover" id="tpvOn" type="button" aria-label="Encender la demo del sistema de pedidos">
+              <img src="/assets/img/tpv-salvapantallas-960.webp" srcset="/assets/img/tpv-salvapantallas-960.webp 960w, /assets/img/tpv-salvapantallas.webp 1366w" sizes="(min-width: 1248px) 1184px, calc(100vw - 64px)" width="1366" height="1024" alt="" loading="lazy" decoding="async">
+              <span class="play">Probar la demo</span>
+            </button>
+          </div>
+          <p class="device-note">Cocina y caja piden un PIN: en la demo vale cualquiera de 4 cifras.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>¿Qué incluye el sistema?</summary>
+            <p>Kiosco de autoservicio, pantalla de cocina y caja con impresión de tickets, en una sola app. Tú eliges qué necesita tu local; también podemos añadir pedidos para recoger.</p>
+          </details>
+          <details>
+            <summary>¿Sirve si tengo más de un local?</summary>
+            <p>Sí. California lo usa en dos locales, cada uno con su cocina y su caja.</p>
+          </details>
+          <details>
+            <summary>¿Puedo probarlo antes?</summary>
+            <p>Sí, en la demo de esta página, con datos de prueba. Cocina y caja piden un PIN: en la demo vale cualquiera de 4 cifras.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta?</summary>
+            <p>Lo cotizamos según cuántos locales tengas y qué pantallas quieras. Te mandamos la propuesta por escrito, con el precio y el plazo, antes de empezar y sin compromiso.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con la facturación?</summary>
+            <p>La versión que usa California cumple Verifactu, la norma de facturación de España. Si tu restaurante está en Colombia, revisamos contigo qué necesitas de facturación y lo dejamos por escrito en la propuesta.</p>
+          </details>
+          <details>
+            <summary>¿Qué equipos necesito?</summary>
+            <p>Depende de tu local: las pantallas para el kiosco y la cocina, y una impresora si quieres tickets. Cuéntanos cómo es tu restaurante y te lo decimos en la propuesta.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cotiza" aria-labelledby="quote-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="quote-title">Pedir cotización</h2>
+          <p class="lead">Marca qué necesita tu restaurante y envíanoslo por WhatsApp o por el formulario. Te respondemos con una propuesta por escrito, sin compromiso.</p>
+        </div>
+        <div class="quote-grid">
+          <form class="calc" id="calc" data-type="tpv" novalidate data-reveal>
+            <fieldset class="calc-group">
+              <legend>¿Qué quieres construir?</legend>
+              <div class="chips" id="calcType"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend id="calcSizeLabel">Tamaño</legend>
+              <div class="chips" id="calcSize"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend>Extras</legend>
+              <div class="chips" id="calcExtras"></div>
+            </fieldset>
+          </form>
+
+          <div class="send" id="contacto" data-reveal>
+            <div class="summary" aria-live="polite">
+              <p class="summary-title">Tu pedido</p>
+              <ul class="summary-list" id="calcSum"></ul>
+              <p class="summary-meta" id="calcMeta"></p>
+            </div>
+            <a class="btn btn--primary btn--block" id="calcWa" href="https://wa.me/573118739670?text=Hola%20Lumen%20Studio%2C%20quiero%20un%20sistema%20de%20pedidos%20para%20mi%20restaurante." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Pedir cotización por WhatsApp</a>
+            <p class="or">o déjanos tus datos y te escribimos</p>
+            <form class="form" id="contactForm" action="/api/contact" method="post">
+              <input type="hidden" id="cfType" name="tipo" value="TPV">
+              <div class="field">
+                <label for="cfName">Nombre</label>
+                <input id="cfName" name="nombre" type="text" autocomplete="name" required maxlength="80" data-error="cfNameErr">
+                <p class="field-error" id="cfNameErr">Falta tu nombre.</p>
+              </div>
+              <div class="field">
+                <label for="cfEmail">Email</label>
+                <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" spellcheck="false" autocapitalize="none" autocorrect="off" data-error="cfEmailErr">
+                <p class="field-error" id="cfEmailErr">Revisa el email: escríbelo como tu@correo.com.</p>
+              </div>
+              <div class="field field--wide">
+                <label for="cfMsg">Mensaje</label>
+                <textarea id="cfMsg" name="mensaje" rows="5" required maxlength="3000" placeholder="Qué necesitas, para cuándo y cualquier enlace que nos sirva…" data-error="cfMsgErr"></textarea>
+                <p class="field-error" id="cfMsgErr">Falta el mensaje: cuéntanos qué necesitas.</p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="cfWeb">Web</label><input id="cfWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="field--wide form-legal">Al enviar autorizas el tratamiento de tus datos según nuestra <a href="/privacidad.html">política de privacidad</a>. Solo los usamos para responderte.</p>
+              <div class="field--wide form-actions">
+                <button class="btn btn--ghost" type="submit" id="cfSend">Enviar por el formulario</button>
+                <p class="form-status" id="cfStatus" role="status"></p>
+              </div>
+            </form>
+            <p class="direct">¿Prefieres escribir tú? WhatsApp <a href="https://wa.me/573118739670?text=Hola%20Lumen%20Studio%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%3A%20" target="_blank" rel="noopener">+57 311 873 9670</a> · <a href="mailto:pietersd05@gmail.com?subject=Proyecto%20para%20Lumen%20Studio">pietersd05@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="/"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+        <p>Encendemos tus ideas. Desde Bogotá.</p>
+        <p><a class="foot-fendaria" href="/fendaria/">Fendaria, nuestra app de aventuras →</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Pie de página">
+        <a href="/restaurantes/">Restaurantes</a>
+        <a href="/#trabajos">Trabajos</a>
+        <a href="/#proceso">Cómo trabajamos</a>
+        <a href="#cotiza">Pedir cotización</a>
+      </nav>
+      <nav class="foot-col" aria-label="Redes sociales">
+        <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://share.google/3aUXPCRehcFY1Jrfq" target="_blank" rel="noopener">Reseñas en Google</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <a href="/aviso-legal.html">Aviso legal</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/cookies.html">Cookies</a>
+        <button class="consent-open" type="button">Cookies: cambiar preferencia</button>
+      </nav>
+    </div>
+    <div class="wrap foot-end">
+      <span>© 2026 Lumen Studio</span>
+      <a href="/en/restaurants/" hreflang="en" lang="en">English</a>
+      <button class="champi-back" id="champiBack" type="button" hidden>Volver a ver a Champi</button>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573118739670?text=Hola%20Lumen%20Studio%2C%20quiero%20un%20sistema%20de%20pedidos%20para%20mi%20restaurante." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <div class="champi" id="champi" hidden>
+    <button class="champi-body" id="champiBody" type="button" aria-label="Pregúntale a Champi, la mascota de Lumen Studio" aria-expanded="false" aria-controls="champiChat"><span class="champi-sprite" aria-hidden="true"></span></button>
+    <button class="champi-close" id="champiClose" type="button" aria-label="Ocultar a Champi">×</button>
+    <div class="champi-chat" id="champiChat" role="dialog" aria-labelledby="champiChatTitle" hidden>
+      <div class="champi-chat-head">
+        <strong id="champiChatTitle">Pregúntale a Champi</strong>
+        <button type="button" id="champiChatClose" aria-label="Cerrar el chat">×</button>
+      </div>
+      <div class="champi-log" id="champiLog" aria-live="polite"></div>
+      <div class="champi-chips" id="champiChips"></div>
+      <form class="champi-form" id="champiForm">
+        <input id="champiInput" type="text" maxlength="300" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta para Champi">
+        <button type="submit" aria-label="Enviar la pregunta">→</button>
+      </form>
+    </div>
+  </div>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <script src="/js/consent.js?v=20261118-4" defer></script>
+  <script src="/js/main.js?v=20261211-vitrina3" defer></script>
+</body>
+</html>

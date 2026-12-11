@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fendaria, our adventure app — Lumen Studio</title>
+  <meta name="description" content="Fendaria is Lumen Studio’s adventure app for Android: seven heroes, eight worlds, bosses and cutscenes, with design, animation and code made in-house.">
+  <meta name="theme-color" content="#ebeae6">
+  <meta name="color-scheme" content="light">
+  <script>(function () { var t = null; try { t = localStorage.getItem("lumen-theme"); } catch (e) {} if (t === "dark") { document.documentElement.setAttribute("data-theme", "dark"); document.querySelector('meta[name="color-scheme"]').content = "dark"; document.querySelector('meta[name="theme-color"]').content = "#0a090d"; } })();</script>
+  <link rel="canonical" href="https://www.lumenestudio.tech/en/fendaria/">
+  <link rel="alternate" hreflang="es" href="https://www.lumenestudio.tech/fendaria/">
+  <link rel="alternate" hreflang="en" href="https://www.lumenestudio.tech/en/fendaria/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lumenestudio.tech/fendaria/">
+  <meta property="og:url" content="https://www.lumenestudio.tech/en/fendaria/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Fendaria — Lumen Studio">
+  <meta property="og:description" content="Our adventure app for Android, built from start to finish.">
+  <meta property="og:image" content="https://www.lumenestudio.tech/assets/img/fx-titulo.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina3">
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+  <!-- aviso de cookies (js/consent.js): GA4 solo se carga si se acepta -->
+  <dialog class="consent" id="consent" popover="manual" aria-label="Cookie notice">
+    <p class="consent-text">We use Google Analytics cookies to learn what works on the site. Is that OK with you? <a href="/cookies.html" hreflang="es">Cookie policy (ES)</a></p>
+    <div class="consent-actions">
+      <button class="btn btn--s" type="button" data-consent="granted">Accept</button>
+      <button class="btn btn--s" type="button" data-consent="denied">Reject</button>
+    </div>
+  </dialog>
+
+  <header class="bar" id="bar">
+    <div class="bar-in">
+      <a class="logo" href="/en/" aria-label="Lumen Studio, home"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+      <nav class="bar-nav" id="barNav" aria-label="Main">
+        <a href="/en/restaurants/">Restaurants</a>
+        <a href="/en/#trabajos">Work</a>
+        <a href="/en/#proceso">How we work</a>
+        <span class="bar-tools">
+          <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <a class="lang" href="/fendaria/" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
+        </span>
+      </nav>
+      <a class="btn btn--primary btn--s bar-cta" href="/en/#cotiza">Get a quote</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section" id="fendaria" aria-labelledby="game-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="kind">Our own app · Android and browser</p>
+          <h1 id="game-title">Fendaria</h1>
+          <p class="lead">Our adventure app for Android: design, animation and code made in-house. Pick a character and see it in action.</p>
+        </div>
+
+        <div class="picker" id="picker">
+          <div class="pedestal">
+            <img class="hero-sprite" id="heroSprite" src="/assets/img/heroes/kara_idle.webp" width="174" height="174" alt="Kara, the Helmbreaker">
+            <div class="moves" role="group" aria-label="Actions">
+              <button type="button" data-move="idle" aria-pressed="true">Idle</button>
+              <button type="button" data-move="attack" aria-pressed="false">Attack</button>
+              <button type="button" data-move="cast" aria-pressed="false">Skill</button>
+              <button type="button" data-move="dash" aria-pressed="false">Dodge</button>
+            </div>
+          </div>
+          <div class="hero-info">
+            <p class="hero-role" id="heroRole">Melee warrior</p>
+            <h2 class="hero-name" id="heroName">Kara, the Helmbreaker</h2>
+            <p class="hero-sum" id="heroSum">Front-line warrior. She takes a beating, swings in an arc at everything nearby and leaps into the thick of the fight with her axe.</p>
+            <p class="hero-ult"><span>Ultimate</span> <strong id="heroUlt">Steel Whirlwind</strong></p>
+            <div class="roster" role="tablist" aria-label="Heroes" id="roster"></div>
+            <span class="soon">Coming soon to Google Play</span>
+          </div>
+        </div>
+
+        <div class="game-media">
+          <figure class="film">
+            <video controls preload="none" playsinline width="1280" height="604" poster="/assets/img/fendaria-prologo-poster.webp" aria-label="Fendaria prologue cutscene">
+              <source src="/assets/video/fendaria-prologo.webm" type="video/webm">
+              <source src="/assets/video/fendaria-prologo.mp4" type="video/mp4">
+            </video>
+            <figcaption>Prologue: the Order of Runes, the Locksmith and the seven heroes.</figcaption>
+          </figure>
+          <div class="shots">
+            <figure><img class="shot" src="/assets/img/fx-portal.webp" width="1280" height="720" alt="The hero in front of the Rune Portal in the square" loading="lazy" decoding="async"><figcaption>The Rune Portal</figcaption></figure>
+            <figure><img class="shot" src="/assets/img/fx-nivel.webp" width="1280" height="720" alt="Levelling up in the middle of a Rift" loading="lazy" decoding="async"><figcaption>Inside a Rift</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="about-game">
+      <div class="wrap rest-grid">
+        <article class="case">
+          <h2 id="about-game">How we made it</h2>
+          <dl class="case-facts">
+            <div><dt>The challenge</dt><dd>A mobile app with big-studio polish, custom-made from start to finish.</dd></div>
+            <div><dt>What we did</dt><dd>Seven heroes with their own stories, eight worlds, bosses, cutscenes and a soundtrack composed in code.</dd></div>
+            <div><dt>Today</dt><dd>In its final round of testing; coming soon to Google Play.</dd></div>
+          </dl>
+        </article>
+        <div class="shots">
+          <figure><img class="shot" src="/assets/img/fx-titulo.webp" width="1280" height="720" alt="Title screen with the seven heroes" loading="lazy" decoding="async"><figcaption>The title screen</figcaption></figure>
+          <figure><img class="shot" src="/assets/img/fx-villa.webp" width="1280" height="720" alt="Candela Village" loading="lazy" decoding="async"><figcaption>Candela Village</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fend-cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2 id="fend-cta">Got an idea for an app?</h2>
+          <p class="lead">We build Android and iPhone apps, for business or entertainment. Tell us about yours.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="/en/#cotiza">Get a quote</a>
+            <a class="link" href="/en/">Back to the home page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+        <p>We light up your ideas. From Bogotá.</p>
+        <p><a class="foot-fendaria" href="/en/fendaria/" aria-current="page">Fendaria, our adventure app →</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <a href="/en/restaurants/">Restaurants</a>
+        <a href="/en/#trabajos">Work</a>
+        <a href="/en/#proceso">How we work</a>
+        <a href="/en/#cotiza">Get a quote</a>
+      </nav>
+      <nav class="foot-col" aria-label="Social media">
+        <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://share.google/3aUXPCRehcFY1Jrfq" target="_blank" rel="noopener">Google reviews</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <a href="/aviso-legal.html" hreflang="es">Legal notice (ES)</a>
+        <a href="/privacidad.html" hreflang="es">Privacy (ES)</a>
+        <a href="/cookies.html" hreflang="es">Cookies (ES)</a>
+        <button class="consent-open" type="button">Cookies: change preference</button>
+      </nav>
+    </div>
+    <div class="wrap foot-end">
+      <span>© 2026 Lumen Studio</span>
+      <a href="/fendaria/" hreflang="es" lang="es">Español</a>
+      <button class="champi-back" id="champiBack" type="button" hidden>Bring Champi back</button>
+    </div>
+  </footer>
+
+  <div class="champi" id="champi" hidden>
+    <button class="champi-body" id="champiBody" type="button" aria-label="Ask Champi, the Lumen Studio mascot" aria-expanded="false" aria-controls="champiChat"><span class="champi-sprite" aria-hidden="true"></span></button>
+    <button class="champi-close" id="champiClose" type="button" aria-label="Hide Champi">×</button>
+    <div class="champi-chat" id="champiChat" role="dialog" aria-labelledby="champiChatTitle" hidden>
+      <div class="champi-chat-head">
+        <strong id="champiChatTitle">Ask Champi</strong>
+        <button type="button" id="champiChatClose" aria-label="Close the chat">×</button>
+      </div>
+      <div class="champi-log" id="champiLog" aria-live="polite"></div>
+      <div class="champi-chips" id="champiChips"></div>
+      <form class="champi-form" id="champiForm">
+        <input id="champiInput" type="text" maxlength="300" autocomplete="off" placeholder="Type your question…" aria-label="Your question for Champi">
+        <button type="submit" aria-label="Send the question">→</button>
+      </form>
+    </div>
+  </div>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <script src="/js/consent.js?v=20261118-4" defer></script>
+  <script src="/js/main.js?v=20261211-vitrina3" defer></script>
+</body>
+</html>

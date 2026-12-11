@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordering system for restaurants in Bogotá — Lumen Studio</title>
+  <meta name="description" content="A self-service kiosk, kitchen display and till in one app for your restaurant in Bogotá. Try the demo and ask for your quote on WhatsApp or through the form.">
+  <meta name="theme-color" content="#ebeae6">
+  <meta name="color-scheme" content="light">
+  <script>(function () { var t = null; try { t = localStorage.getItem("lumen-theme"); } catch (e) {} if (t === "dark") { document.documentElement.setAttribute("data-theme", "dark"); document.querySelector('meta[name="color-scheme"]').content = "dark"; document.querySelector('meta[name="theme-color"]').content = "#0a090d"; } })();</script>
+  <link rel="canonical" href="https://www.lumenestudio.tech/en/restaurants/">
+  <link rel="alternate" hreflang="es" href="https://www.lumenestudio.tech/restaurantes/">
+  <link rel="alternate" hreflang="en" href="https://www.lumenestudio.tech/en/restaurants/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lumenestudio.tech/restaurantes/">
+  <meta property="og:url" content="https://www.lumenestudio.tech/en/restaurants/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Ordering system for restaurants in Bogotá — Lumen Studio">
+  <meta property="og:description" content="Kiosk, kitchen and till in one app. Try it in the demo.">
+  <meta property="og:image" content="https://www.lumenestudio.tech/assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://www.lumenestudio.tech/#estudio",
+    "name": "Lumen Studio",
+    "url": "https://www.lumenestudio.tech/en/restaurants/",
+    "logo": "https://www.lumenestudio.tech/assets/img/apple-touch-icon.png",
+    "image": "https://www.lumenestudio.tech/assets/img/og.jpg",
+    "description": "Ordering system for restaurants: self-service kiosk, kitchen display and till in one app.",
+    "email": "pietersd05@gmail.com",
+    "telephone": "+57 311 873 9670",
+    "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO"},
+    "areaServed": [
+      {"@type": "City", "name": "Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Usaquén, Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Chapinero, Bogotá"},
+      {"@type": "AdministrativeArea", "name": "Suba, Bogotá"}
+    ],
+    "knowsLanguage": ["es", "en"],
+    "sameAs": ["https://www.instagram.com/lumenstudiobog/", "https://www.tiktok.com/@lumenestudiotech", "https://share.google/3aUXPCRehcFY1Jrfq"],
+    "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ordering system for restaurants", "serviceType": "Self-service kiosk, kitchen display and till"}}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+  <!-- aviso de cookies (js/consent.js): GA4 solo se carga si se acepta -->
+  <dialog class="consent" id="consent" popover="manual" aria-label="Cookie notice">
+    <p class="consent-text">We use Google Analytics cookies to learn what works on the site. Is that OK with you? <a href="/cookies.html" hreflang="es">Cookie policy (ES)</a></p>
+    <div class="consent-actions">
+      <button class="btn btn--s" type="button" data-consent="granted">Accept</button>
+      <button class="btn btn--s" type="button" data-consent="denied">Reject</button>
+    </div>
+  </dialog>
+
+  <header class="bar" id="bar">
+    <div class="bar-in">
+      <a class="logo" href="/en/" aria-label="Lumen Studio, home"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+      <nav class="bar-nav" id="barNav" aria-label="Main">
+        <a href="/en/restaurants/" aria-current="page">Restaurants</a>
+        <a href="/en/#trabajos">Work</a>
+        <a href="/en/#proceso">How we work</a>
+        <span class="bar-tools">
+          <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <a class="lang" href="/restaurantes/" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
+        </span>
+      </nav>
+      <a class="btn btn--primary btn--s bar-cta" href="#cotiza">Get a quote</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Ordering system for restaurants in Bogotá</h1>
+          <p class="hero-sub">A self-service kiosk, kitchen display and till in one app. Your customers order on their own and the ticket goes straight to the kitchen, no paper.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20want%20an%20ordering%20system%20for%20my%20restaurant." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Ask for a quote on WhatsApp</a>
+            <a class="btn btn--ghost" href="#demo">Try the demo</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img class="shot" src="/assets/img/tpv-categorias-720.webp" srcset="/assets/img/tpv-categorias-720.webp 720w, /assets/img/tpv-categorias.webp 1366w" sizes="(min-width: 960px) 560px, calc(100vw - 48px)" width="1366" height="1024" alt="California’s kiosk: the customer picks a category (kebab, dürüm, lahmacun, combo plates or a meal)" fetchpriority="high" decoding="async">
+          <figcaption>The kiosk at California, one of our clients.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="que-es" aria-labelledby="what-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="what-title">What it is</h2>
+          <p class="lead">Three screens that talk to each other. You choose the ones your place needs.</p>
+        </div>
+        <ul class="svc" data-reveal>
+          <li><h3>Self-service kiosk</h3><p>Customers browse the menu with photos, build their dish and order on their own, in Spanish or English.</p></li>
+          <li><h3>Kitchen display</h3><p>Every order arrives instantly, with a timer, and is marked ready with one tap.</p></li>
+          <li><h3>Till</h3><p>Shifts, cash or card payments, itemised tax and receipt printing.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="how-title">How it works in your restaurant</h2>
+        </div>
+        <div class="flow">
+          <div class="flow-step" data-reveal>
+            <div><h3>In the dining room</h3><p>The kiosk welcomes customers with a video screensaver. They choose eat in or take away, pick a category and customise their dish: remove ingredients, add extras or make it a meal with fries and a drink. The price updates instantly.</p></div>
+            <img class="shot" src="/assets/img/tpv-inicio-960.webp" srcset="/assets/img/tpv-inicio-640.webp 640w, /assets/img/tpv-inicio-960.webp 960w, /assets/img/tpv-inicio.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="1024" alt="Kiosk start screen: “Where are you eating today?”, eat in or take away" loading="lazy" decoding="async">
+          </div>
+          <div class="flow-step" data-reveal>
+            <div><h3>In the kitchen</h3><p>The order shows up on the kitchen display with what the customer asked for, their changes (no onion, for example) and a timer. When it’s ready, it’s marked with one tap.</p></div>
+            <img class="shot" src="/assets/img/tpv-cocina-720.webp" srcset="/assets/img/tpv-cocina-720.webp 720w, /assets/img/tpv-cocina.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="900" alt="Kitchen display with an order: a beef kebab with no onion and a mixed dürüm, with the “Mark ready” button" loading="lazy" decoding="async">
+          </div>
+          <div class="flow-step" data-reveal>
+            <div><h3>At the till</h3><p>The kiosk gives customers their order number to take to the till. There they pay cash or card, with shifts, itemised tax and automatic receipt printing. If you have several locations, each one has its own kitchen and till.</p></div>
+            <img class="shot" src="/assets/img/tpv-pago-720.webp" srcset="/assets/img/tpv-pago-720.webp 720w, /assets/img/tpv-pago.webp 1366w" sizes="(min-width: 900px) 640px, calc(100vw - 48px)" width="1366" height="900" alt="Kiosk showing the order sent to the kitchen and the note to go to the till with the order number" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="california" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="case-title">The California case</h2>
+          <p class="lead">A restaurant with two locations that uses this system every day.</p>
+        </div>
+        <div class="rest-grid">
+          <article class="case" data-reveal>
+            <p class="kind">Real case · Restaurant</p>
+            <h3>California</h3>
+            <p class="case-lede">A kiosk that takes the order, charges it and tells the kitchen.</p>
+            <dl class="case-facts">
+              <div><dt>The challenge</dt><dd>Take orders at two locations and in two languages, and get every order to the kitchen without paper.</dd></div>
+              <div><dt>What we did</dt><dd>A bilingual self-service kiosk, kitchen display, till with shifts and receipt printing, all in one app.</dd></div>
+              <div><dt>Today</dt><dd>It runs in Medina de Pomar and Villarcayo, in Spain.</dd></div>
+            </dl>
+          </article>
+          <figure class="quote" data-reveal>
+            <blockquote><p>“Since we got the kiosk, customers order on their own and the ticket goes straight to the kitchen. Both restaurants use the same system and the till always balances.”</p></blockquote>
+            <figcaption><strong>Hassam KB</strong><span>Owner of California</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="demo-title">Try it</h2>
+          <p class="lead">It’s the real system, with test data. Order at the kiosk and watch the ticket reach the kitchen.</p>
+        </div>
+        <div class="device" data-reveal>
+          <div class="device-bar">
+            <div class="seg" role="tablist" aria-label="System screens">
+              <button role="tab" aria-selected="true" data-route="#/" type="button">Kiosk</button>
+              <button role="tab" aria-selected="false" data-route="#/cocina" type="button">Kitchen</button>
+              <button role="tab" aria-selected="false" data-route="#/caja" type="button">Till</button>
+            </div>
+            <a class="device-full" href="/demos/tpv/" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+          <div class="screen" id="tpvScreen">
+            <iframe id="tpvFrame" title="Ordering system demo" loading="lazy" data-src="/demos/tpv/" tabindex="-1"></iframe>
+            <button class="screen-cover" id="tpvOn" type="button" aria-label="Turn on the ordering system demo">
+              <img src="/assets/img/tpv-salvapantallas-960.webp" srcset="/assets/img/tpv-salvapantallas-960.webp 960w, /assets/img/tpv-salvapantallas.webp 1366w" sizes="(min-width: 1248px) 1184px, calc(100vw - 64px)" width="1366" height="1024" alt="" loading="lazy" decoding="async">
+              <span class="play">Try the demo</span>
+            </button>
+          </div>
+          <p class="device-note">Kitchen and till ask for a PIN: in the demo any 4 digits work. The system itself is in Spanish and English.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>What does the system include?</summary>
+            <p>A self-service kiosk, kitchen display and till with receipt printing, in one app. You choose what your place needs; we can also add pickup orders.</p>
+          </details>
+          <details>
+            <summary>Does it work if I have more than one location?</summary>
+            <p>Yes. California uses it at two locations, each with its own kitchen and till.</p>
+          </details>
+          <details>
+            <summary>Can I try it first?</summary>
+            <p>Yes, in the demo on this page, with test data. Kitchen and till ask for a PIN: in the demo any 4 digits work.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>We quote it based on how many locations you have and which screens you want. You get a written proposal, with the price and the timeline, before we start and with no commitment.</p>
+          </details>
+          <details>
+            <summary>What about invoicing?</summary>
+            <p>The version California uses complies with Verifactu, Spain’s invoicing regulation. If your restaurant is in Colombia, we review what you need for invoicing with you and put it in writing in the proposal.</p>
+          </details>
+          <details>
+            <summary>What equipment do I need?</summary>
+            <p>It depends on your place: screens for the kiosk and the kitchen, and a printer if you want receipts. Tell us about your restaurant and we’ll spell it out in the proposal.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cotiza" aria-labelledby="quote-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="quote-title">Get a quote</h2>
+          <p class="lead">Pick what your restaurant needs and send it to us on WhatsApp or through the form. We reply with a written proposal, no commitment.</p>
+        </div>
+        <div class="quote-grid">
+          <form class="calc" id="calc" data-type="tpv" novalidate data-reveal>
+            <fieldset class="calc-group">
+              <legend>What do you want to build?</legend>
+              <div class="chips" id="calcType"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend id="calcSizeLabel">Size</legend>
+              <div class="chips" id="calcSize"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend>Extras</legend>
+              <div class="chips" id="calcExtras"></div>
+            </fieldset>
+          </form>
+
+          <div class="send" id="contacto" data-reveal>
+            <div class="summary" aria-live="polite">
+              <p class="summary-title">Your request</p>
+              <ul class="summary-list" id="calcSum"></ul>
+              <p class="summary-meta" id="calcMeta"></p>
+            </div>
+            <a class="btn btn--primary btn--block" id="calcWa" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20want%20an%20ordering%20system%20for%20my%20restaurant." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Ask for a quote on WhatsApp</a>
+            <p class="or">or leave your details and we’ll write to you</p>
+            <form class="form" id="contactForm" action="/api/contact" method="post">
+              <input type="hidden" id="cfType" name="tipo" value="TPV">
+              <div class="field">
+                <label for="cfName">Name</label>
+                <input id="cfName" name="nombre" type="text" autocomplete="name" required maxlength="80" data-error="cfNameErr">
+                <p class="field-error" id="cfNameErr">Your name is missing.</p>
+              </div>
+              <div class="field">
+                <label for="cfEmail">Email</label>
+                <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" spellcheck="false" autocapitalize="none" autocorrect="off" data-error="cfEmailErr">
+                <p class="field-error" id="cfEmailErr">Check your email: write it like you@example.com.</p>
+              </div>
+              <div class="field field--wide">
+                <label for="cfMsg">Message</label>
+                <textarea id="cfMsg" name="mensaje" rows="5" required maxlength="3000" placeholder="What you need, by when, and any links that help…" data-error="cfMsgErr"></textarea>
+                <p class="field-error" id="cfMsgErr">Your message is missing: tell us what you need.</p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="cfWeb">Web</label><input id="cfWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="field--wide form-legal">By sending, you authorise us to process your data under our <a href="/privacidad.html" hreflang="es">privacy policy</a> (in Spanish). We only use it to reply to you.</p>
+              <div class="field--wide form-actions">
+                <button class="btn btn--ghost" type="submit" id="cfSend">Send through the form</button>
+                <p class="form-status" id="cfStatus" role="status"></p>
+              </div>
+            </form>
+            <p class="direct">Rather write yourself? WhatsApp <a href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20would%20like%20a%20quote%20for%20a%20project%3A%20" target="_blank" rel="noopener">+57 311 873 9670</a> · <a href="mailto:pietersd05@gmail.com?subject=Project%20for%20Lumen%20Studio">pietersd05@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="/en/"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+        <p>We light up your ideas. From Bogotá.</p>
+        <p><a class="foot-fendaria" href="/en/fendaria/">Fendaria, our adventure app →</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <a href="/en/restaurants/">Restaurants</a>
+        <a href="/en/#trabajos">Work</a>
+        <a href="/en/#proceso">How we work</a>
+        <a href="#cotiza">Get a quote</a>
+      </nav>
+      <nav class="foot-col" aria-label="Social media">
+        <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://share.google/3aUXPCRehcFY1Jrfq" target="_blank" rel="noopener">Google reviews</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <a href="/aviso-legal.html" hreflang="es">Legal notice (ES)</a>
+        <a href="/privacidad.html" hreflang="es">Privacy (ES)</a>
+        <a href="/cookies.html" hreflang="es">Cookies (ES)</a>
+        <button class="consent-open" type="button">Cookies: change preference</button>
+      </nav>
+    </div>
+    <div class="wrap foot-end">
+      <span>© 2026 Lumen Studio</span>
+      <a href="/restaurantes/" hreflang="es" lang="es">Español</a>
+      <button class="champi-back" id="champiBack" type="button" hidden>Bring Champi back</button>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20want%20an%20ordering%20system%20for%20my%20restaurant." target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <div class="champi" id="champi" hidden>
+    <button class="champi-body" id="champiBody" type="button" aria-label="Ask Champi, the Lumen Studio mascot" aria-expanded="false" aria-controls="champiChat"><span class="champi-sprite" aria-hidden="true"></span></button>
+    <button class="champi-close" id="champiClose" type="button" aria-label="Hide Champi">×</button>
+    <div class="champi-chat" id="champiChat" role="dialog" aria-labelledby="champiChatTitle" hidden>
+      <div class="champi-chat-head">
+        <strong id="champiChatTitle">Ask Champi</strong>
+        <button type="button" id="champiChatClose" aria-label="Close the chat">×</button>
+      </div>
+      <div class="champi-log" id="champiLog" aria-live="polite"></div>
+      <div class="champi-chips" id="champiChips"></div>
+      <form class="champi-form" id="champiForm">
+        <input id="champiInput" type="text" maxlength="300" autocomplete="off" placeholder="Type your question…" aria-label="Your question for Champi">
+        <button type="submit" aria-label="Send the question">→</button>
+      </form>
+    </div>
+  </div>
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <script src="/js/consent.js?v=20261118-4" defer></script>
+  <script src="/js/main.js?v=20261211-vitrina3" defer></script>
+</body>
+</html>
