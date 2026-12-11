@@ -13,8 +13,8 @@
    "good morning",
    "que tal"
   ],
-  "es": "¡Hola! Soy Champi. Pregúntame por webs, apps, el TPV, plazos o cómo cotizar.",
-  "en": "Hi! I’m Champi. Ask me about websites, apps, the POS, timelines or getting a quote.",
+  "es": "¡Hola! Soy Champi. Pregúntame por webs, apps, el sistema de pedidos, plazos o cómo cotizar.",
+  "en": "Hi! I’m Champi. Ask me about websites, apps, the ordering system, timelines or getting a quote.",
   "weak": true
  },
  {
@@ -44,8 +44,8 @@
    "goodbye",
    "see you"
   ],
-  "es": "¡Hasta pronto! Aquí estaré paseando por la web.",
-  "en": "See you soon! I’ll be here, wandering around the site.",
+  "es": "¡Hasta pronto! Aquí me quedo, abajo a la izquierda.",
+  "en": "See you soon! I’ll be right here, bottom left.",
   "weak": true
  },
  {
@@ -64,8 +64,8 @@
    "about you",
    "lumen studio"
   ],
-  "es": "Lumen Studio es un estudio que diseña y programa webs, apps y TPV para restaurantes. Nuestro lema: «Encendemos tus ideas».",
-  "en": "Lumen Studio is a studio that designs and builds websites, apps and restaurant POS systems. Our motto: “We light up your ideas.”"
+  "es": "Lumen Studio es un estudio de Bogotá que diseña y programa webs, apps y sistemas de pedidos para restaurantes y negocios. Nuestro lema: «Encendemos tus ideas».",
+  "en": "Lumen Studio is a Bogotá studio that designs and builds websites, apps and ordering systems for restaurants and local businesses. Our motto: “We light up your ideas.”"
  },
  {
   "id": "donde",
@@ -202,7 +202,7 @@
    "what can you do",
    "what do you offer"
   ],
-  "es": "Hacemos webs, apps para Android e iPhone, TPV para restaurantes, software a medida y diseño de marca y pantallas, y seguimos contigo después de publicar.",
+  "es": "Hacemos webs, apps para Android e iPhone, sistemas de pedidos para restaurantes, software a medida y diseño de marca y pantallas, y seguimos contigo después de publicar.",
   "en": "We build websites, Android and iPhone apps, restaurant POS systems, custom software and brand and screen design, and we stay with you after launch."
  },
  {
@@ -216,8 +216,8 @@
    "site",
    "webpage"
   ],
-  "es": "Hacemos landings, webs corporativas y tiendas online, rápidas y a medida. Mira Vitrales Perafán o Althaya en Proyectos.",
-  "en": "We build landing pages, business sites and online stores, fast and tailor-made. Check out Vitrales Perafán or Althaya in Projects."
+  "es": "Hacemos landings, webs corporativas y tiendas online, rápidas y a medida. Mira Vitrales Perafán o Althaya en Trabajos.",
+  "en": "We build landing pages, business sites and online stores, fast and tailor-made. Check out Vitrales Perafán or Althaya in Work."
  },
  {
   "id": "landing",
@@ -297,7 +297,7 @@
    "application",
    "mobile app"
   ],
-  "es": "Hacemos apps para Android e iPhone, de negocio o de entretenimiento, con su ficha en las tiendas. Mira Archivum y Fendaria en Proyectos.",
+  "es": "Hacemos apps para Android e iPhone, de negocio o de entretenimiento, con su ficha en las tiendas. Mira Archivum en Trabajos y Fendaria en su página.",
   "en": "We build Android and iPhone apps, for business or entertainment, including their store listings. Check out Archivum and Fendaria in Projects."
  },
  {
@@ -334,6 +334,9 @@
   "id": "tpv",
   "k": [
    "tpv",
+   "sistema de pedidos",
+   "sistema pos",
+   "ordering system",
    "punto de venta",
    "sistema para restaurante",
    "software para restaurante",
@@ -342,7 +345,7 @@
    "point of sale",
    "restaurant software"
   ],
-  "es": "Nuestro TPV para restaurantes tiene kiosco de autoservicio, pantalla de cocina, caja con tickets y varias sedes, y cumple Verifactu. Puedes probar el real en la sección «Prueba el TPV».",
+  "es": "Nuestro sistema de pedidos para restaurantes tiene kiosco de autoservicio, pantalla de cocina, caja con tickets y varias sedes. Puedes probar la demo en «Para restaurantes».",
   "en": "Our restaurant POS has a self-service kiosk, kitchen display, till with receipts and multi-location support, and it complies with Verifactu. You can try the real one in the “Try the POS” section."
  },
  {
@@ -560,7 +563,7 @@
    "ads",
    "advertising"
   ],
-  "es": "Nos centramos en webs, apps y TPV. Para marketing o redes sociales, cuéntale al equipo qué necesitas por WhatsApp.",
+  "es": "Nos centramos en webs, apps y sistemas de pedidos. Para marketing o redes sociales, cuéntale al equipo qué necesitas por WhatsApp.",
   "en": "We focus on websites, apps and POS systems. For marketing or social media, tell the team what you need on WhatsApp."
  },
  {
@@ -574,7 +577,7 @@
    "make a game",
    "game development"
   ],
-  "es": "Hoy nos centramos en webs, apps y TPV. Fendaria es nuestra propia app de aventuras, que llegará pronto a Google Play.",
+  "es": "Hoy nos centramos en webs, apps y sistemas de pedidos. Fendaria es nuestra propia app de aventuras, que llegará pronto a Google Play.",
   "en": "Today we focus on websites, apps and POS systems. Fendaria is our own adventure app, coming soon to Google Play."
  },
  {
@@ -674,6 +677,8 @@
   "id": "precio_tpv",
   "k": [
    "tpv",
+   "sistema de pedidos",
+   "ordering system",
    "kiosco",
    "restaurante",
    "pos",
@@ -682,7 +687,7 @@
    "sede",
    "sedes"
   ],
-  "es": "El TPV lo cotizamos según cuántos locales tengas y si quieres kiosco, pantalla de cocina o impresoras. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "es": "El sistema de pedidos lo cotizamos según cuántos locales tengas y si quieres kiosco, pantalla de cocina o impresoras. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
   "en": "We quote the POS based on how many locations you have and whether you want a kiosk, kitchen display or printers. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
@@ -811,8 +816,8 @@
    "calculator",
    "estimate"
   ],
-  "es": "En la sección «Cuéntanos qué necesitas» eliges qué quieres construir, el tamaño y los extras, y ves el plazo estimado. Luego lo envías por WhatsApp o por el formulario y te cotizamos sin compromiso.",
-  "en": "In “Tell us what you need” you choose what to build, the size and the extras, and see the estimated timeline. Then you send it on WhatsApp or through the form and we quote it with no commitment."
+  "es": "En la sección «Pedir cotización» eliges qué quieres construir, el tamaño y los extras, y ves el plazo estimado. Luego lo envías por WhatsApp o por el formulario y te cotizamos sin compromiso.",
+  "en": "In “Get a quote” you choose what to build, the size and the extras, and see the estimated timeline. Then you send it on WhatsApp or through the form and we quote it with no commitment."
  },
  {
   "id": "plazo_general",
@@ -852,11 +857,13 @@
   "id": "plazo_tpv",
   "k": [
    "tpv",
+   "sistema de pedidos",
+   "ordering system",
    "kiosco",
    "restaurante",
    "pos"
   ],
-  "es": "El TPV suele estar en 2 a 4 semanas según el número de locales y los extras.",
+  "es": "El sistema de pedidos suele estar en 2 a 4 semanas según el número de locales y los extras.",
   "en": "The POS usually takes 2 to 4 weeks depending on the number of locations and the extras.",
   "intent": "time"
  },
@@ -994,6 +1001,8 @@
   "id": "tpv_demo",
   "k": [
    "probar el tpv",
+   "probar la demo",
+   "try the demo",
    "demo",
    "prueba el tpv",
    "como pruebo",
@@ -1001,8 +1010,8 @@
    "try the pos",
    "demo pos"
   ],
-  "es": "Baja a «Prueba el TPV» y toca «Encender el TPV». Pide en el kiosco y luego cambia a «Cocina» para ver llegar la comanda.",
-  "en": "Scroll to “Try the POS” and press “Turn on the POS”. Order at the kiosk, then switch to “Kitchen” to watch the ticket arrive."
+  "es": "En «Para restaurantes» toca «Probar la demo». Pide en el kiosco y luego cambia a «Cocina» para ver llegar la comanda.",
+  "en": "In “For restaurants” press “Try the demo”. Order at the kiosk, then switch to “Kitchen” to watch the ticket arrive."
  },
  {
   "id": "tpv_pin",
@@ -1079,6 +1088,7 @@
   "id": "tpv_verifactu",
   "k": [
    "verifactu",
+   "dian",
    "compliant",
    "comply",
    "cumple",
@@ -1090,8 +1100,8 @@
    "e-invoicing",
    "tax compliance"
   ],
-  "es": "Sí, nuestro TPV cumple Verifactu, la normativa de facturación de Hacienda en España. Archivum, nuestro programa de facturación, también está preparado para Veri*Factu.",
-  "en": "Yes, our POS complies with Verifactu, Spain’s invoicing regulation. Archivum, our invoicing software, is also ready for Veri*Factu."
+  "es": "La versión que usa California cumple Verifactu, la normativa de facturación de España. Si tu negocio está en otro país, revisamos contigo qué necesitas de facturación y lo dejamos por escrito en la propuesta.",
+  "en": "The version California uses complies with Verifactu, Spain’s invoicing regulation. If your business is in another country, we review what you need for invoicing with you and put it in writing in the proposal."
  },
  {
   "id": "tpv_dispositivo",
@@ -1119,7 +1129,7 @@
    "pickup",
    "takeaway"
   ],
-  "es": "Sí, podemos añadir pedidos para recoger a tu TPV.",
+  "es": "Sí, podemos añadir pedidos para recoger a tu sistema de pedidos.",
   "en": "Yes, we can add pickup orders to your POS."
  },
  {
@@ -1135,7 +1145,7 @@
    "bakery",
    "shop"
   ],
-  "es": "El TPV nació para un restaurante, pero lo adaptamos a otros negocios. Cuéntale al equipo el tuyo por WhatsApp.",
+  "es": "El sistema de pedidos nació para un restaurante, pero lo adaptamos a otros negocios. Cuéntale al equipo el tuyo por WhatsApp.",
   "en": "The POS was born for a restaurant, but we adapt it to other businesses. Tell the team about yours on WhatsApp."
  },
  {
@@ -1153,7 +1163,7 @@
    "examples",
    "clients"
   ],
-  "es": "Algunos proyectos: el TPV de California, Archivum (facturación), EasyClase (plataforma de clases), Fendaria (nuestra app), las webs de Vitrales Perafán y Althaya, y la landing de Amieva. Los tienes en la sección Proyectos.",
+  "es": "Algunos trabajos: el sistema de pedidos de California, las webs de Vitrales Perafán y Althaya, la landing de Amieva, EasyClase (plataforma de clases) y Archivum (facturación). Los tienes en la sección Trabajos.",
   "en": "Some projects: California’s POS, Archivum (invoicing), EasyClase (a tutoring platform), Fendaria (our app), the websites for Vitrales Perafán and Althaya, and Amieva’s landing page. They’re in the Projects section."
  },
  {
@@ -1162,7 +1172,7 @@
    "california",
    "kebab"
   ],
-  "es": "California es un restaurante con dos locales en España que usa nuestro TPV: kiosco en dos idiomas, cocina, caja y tickets. Puedes probarlo en la web.",
+  "es": "California es un restaurante con dos locales en España que usa nuestro sistema de pedidos: kiosco en dos idiomas, cocina, caja y tickets. Puedes probarlo en la web.",
   "en": "California is a restaurant with two locations in Spain that uses our POS: bilingual kiosk, kitchen, till and receipts. You can try it on the site."
  },
  {
@@ -1175,8 +1185,8 @@
    "invoice",
    "invoicing"
   ],
-  "es": "Archivum es nuestro programa de facturación y archivo para pequeñas empresas e independientes, preparado para Veri*Factu y con planes desde 0 €. Lo tienes en archivum.es.",
-  "en": "Archivum is our invoicing and archiving software for small businesses and freelancers, ready for Veri*Factu, with plans from €0. It’s at archivum.es."
+  "es": "Archivum es nuestro programa de facturación y archivo para pequeñas empresas e independientes, preparado para Veri*Factu. Lo tienes en archivum.es.",
+  "en": "Archivum is our invoicing and archiving software for small businesses and freelancers, ready for Veri*Factu. It’s at archivum.es."
  },
  {
   "id": "fendaria",
@@ -1199,8 +1209,8 @@
    "download",
    "play"
   ],
-  "es": "Fendaria llegará pronto a Google Play. Mientras, puedes ver a sus personajes en acción en la sección Fendaria de la web.",
-  "en": "Fendaria is coming soon to Google Play. Meanwhile, you can see its characters in action in the Fendaria section of the site.",
+  "es": "Fendaria llegará pronto a Google Play. Mientras, puedes ver a sus personajes en acción en su página, enlazada al pie de la web.",
+  "en": "Fendaria is coming soon to Google Play. Meanwhile, you can see its characters in action on its page, linked at the bottom of the site.",
   "intent": "time"
  },
  {
@@ -1220,7 +1230,7 @@
    "masajes",
    "perth"
   ],
-  "es": "Althaya es un centro de masajes en Perth (Australia). Su web es bilingüe, con vídeo, tratamientos y reserva directa: althaya.com.au.",
+  "es": "Althaya es un centro de masajes en Perth (Australia). Su web es bilingüe, con video, tratamientos y reserva directa: althaya.com.au.",
   "en": "Althaya is a massage studio in Perth (Australia). Its site is bilingual, with video, treatments and direct booking: althaya.com.au."
  },
  {
@@ -1265,8 +1275,8 @@
    "review",
    "leave a review"
   ],
-  "es": "Si trabajaste con nosotros, nos ayudas mucho dejando tu reseña en Google: el botón está debajo de las opiniones de clientes.",
-  "en": "If you worked with us, a Google review helps us a lot: the button is right below the client reviews."
+  "es": "Si trabajaste con nosotros, nos ayudas mucho dejando tu reseña en Google: el enlace «Reseñas en Google» está al pie de la página.",
+  "en": "If you worked with us, a Google review helps us a lot: the “Google reviews” link is at the bottom of the page."
  },
  {
   "id": "opiniones",
@@ -1280,8 +1290,8 @@
    "testimonials",
    "references"
   ],
-  "es": "En «Lo que dicen» tienes las opiniones de Hassam (California), Herney (Vitrales Perafán) y Laura (Althaya).",
-  "en": "In “What clients say” you’ll find reviews from Hassam (California), Herney (Vitrales Perafán) and Laura (Althaya)."
+  "es": "Tienes las opiniones de Hassam (California) en «Para restaurantes», y las de Herney (Vitrales Perafán) y Laura (Althaya) en «Trabajos».",
+  "en": "You’ll find Hassam’s review (California) in “For restaurants”, and Herney’s (Vitrales Perafán) and Laura’s (Althaya) in “Work”."
  },
  {
   "id": "contacto",
@@ -1346,8 +1356,8 @@
    "form",
    "send a message"
   ],
-  "es": "El formulario está al final de la página: pon tu nombre, tu email, el tipo de proyecto y tu mensaje, y te respondemos con una propuesta.",
-  "en": "The form is at the bottom of the page: add your name, email, project type and message, and we’ll reply with a proposal."
+  "es": "El formulario está en «Pedir cotización»: marca qué necesitas, pon tu nombre y tu email, y te respondemos con una propuesta.",
+  "en": "The form is in “Get a quote”: pick what you need, add your name and email, and we’ll reply with a proposal."
  },
  {
   "id": "privacidad",
@@ -1394,8 +1404,8 @@
    "lantern",
    "lamp"
   ],
-  "es": "El farol es el logo de Lumen. Dale un golpe arriba del todo: se balancea y suelta chispas.",
-  "en": "The lantern is Lumen’s logo. Give it a tap at the very top: it swings and throws sparks."
+  "es": "El farol es el logo de Lumen: su llama está siempre encendida, arriba a la izquierda.",
+  "en": "The lantern is Lumen’s logo: its flame is always lit, top left."
  },
  {
   "id": "modo_claro",
@@ -1425,8 +1435,8 @@
    "suit",
    "glasses"
   ],
-  "es": "La web tiene dos modos. El formal, el de inicio, está pensado para webs y negocios, y ahí llevo traje. Con la 🌙 de arriba pasas al modo oscuro: el farol, Fendaria y mi ropa de siempre. El ☀️ te devuelve al formal.",
-  "en": "The site has two modes. The formal one, the default, is built around websites and businesses, and I wear a suit there. The 🌙 up top switches to dark mode: the lantern, Fendaria and my usual look. The ☀️ takes you back to formal."
+  "es": "La web tiene modo claro y oscuro: cámbialo con la 🌙 o el ☀️ de la barra de arriba. En el claro llevo traje; en el oscuro, mi ropa de siempre.",
+  "en": "The site has a light and a dark mode: switch with the 🌙 or ☀️ in the top bar. In light mode I wear a suit; in dark mode, my usual look."
  },
  {
   "id": "champi",
@@ -1441,8 +1451,8 @@
    "your name",
    "mushroom"
   ],
-  "es": "Soy Champi, la seta de Fendaria y la mascota de Lumen Studio. Puedes agarrarme y moverme por la pantalla… ¡con cuidado!",
-  "en": "I’m Champi, the Fendaria mushroom and Lumen Studio’s mascot. You can pick me up and move me around… gently!"
+  "es": "Soy Champi, la seta de Fendaria y la mascota de Lumen Studio. Vivo abajo a la izquierda y respondo tus preguntas.",
+  "en": "I’m Champi, the Fendaria mushroom and Lumen Studio’s mascot. I live in the bottom left corner and answer your questions."
  },
  {
   "id": "champi_ia",
@@ -1476,7 +1486,7 @@
    "move you",
    "hide you"
   ],
-  "es": "Agárrame con el mouse o con el dedo y suéltame donde quieras. Si te molesto, toca la ✕ junto a mí; al pie de la página tienes «Volver a ver a Champi».",
-  "en": "Grab me with your mouse or finger and drop me anywhere. If I’m in the way, press the ✕ next to me; you can bring me back from the bottom of the page."
+  "es": "Me quedo quieto abajo a la izquierda. Si te molesto, toca la ✕ junto a mí; al pie de la página tienes «Volver a ver a Champi».",
+  "en": "I stay put in the bottom left corner. If I’m in the way, press the ✕ next to me; you can bring me back from the bottom of the page."
  }
 ]

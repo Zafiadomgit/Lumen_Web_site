@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TPV California</title>
+    <title>TPV California · Carta de ejemplo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,8 +23,17 @@
     <meta property="og:image" content="/brand/png/og-image-1200x630.png" />
     <script type="module" crossorigin src="./assets/index-BykDERHz.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-huRHqLYe.css">
+    <style>
+      /* Aviso fijo: la carta de esta demo es de ejemplo (precios ficticios en pesos colombianos). */
+      .aviso-ejemplo{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483000;pointer-events:none;
+        max-width:calc(100vw - 24px);padding:5px 14px;border-radius:999px;background:rgba(255,184,77,.96);color:#1f2933;
+        font:600 13px/1.25 Barlow,system-ui,sans-serif;letter-spacing:.02em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+      @media (max-width:760px){.aviso-ejemplo{top:auto;bottom:10px;font-size:12px}}
+      @media print{.aviso-ejemplo{display:none}}
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div class="aviso-ejemplo" role="note">Carta de ejemplo · precios ficticios en pesos colombianos</div>
   </body>
 </html>

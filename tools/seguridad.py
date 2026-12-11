@@ -4,13 +4,15 @@
 Uso:  python3 tools/seguridad.py   (tools/build_en.py lo llama solo al final)
 
 La política de contenido (CSP) solo deja ejecutar scripts propios. Los scripts escritos dentro del HTML
-(el que recuerda el modo claro u oscuro, el de las estadísticas y el que ordena Fendaria) se autorizan por
+(el que recuerda el modo claro u oscuro y el de las estadísticas) se autorizan por
 su huella sha256, que este script recalcula cada vez: si cambias uno, basta con volver a correrlo.
 """
 import base64, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'en/index.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html', 'demos/tpv/index.html']
+PAGES = ['index.html', 'en/index.html', 'restaurantes/index.html', 'en/restaurants/index.html', 'fendaria/index.html',
+         'en/fendaria/index.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html', 'solicitud-enviada/index.html',
+         'en/request-sent/index.html', 'demos/tpv/index.html']
 
 hashes = set()
 for page in PAGES:

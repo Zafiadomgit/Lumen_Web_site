@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-base="../">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumen Studio — We light up your ideas: websites, apps and POS</title>
-  <meta name="description" content="Lumen Studio designs and builds websites, apps and restaurant POS systems. Try our real POS in your browser and meet our Fendaria app.">
-  <meta name="theme-color" content="#0a090d">
-  <meta name="color-scheme" content="dark">
-  <script>(function () { var t = null; try { t = localStorage.getItem("lumen-theme"); } catch (e) {} if (t !== "dark") { document.documentElement.setAttribute("data-theme", "light"); document.querySelector('meta[name="color-scheme"]').content = "light"; document.querySelector('meta[name="theme-color"]').content = "#f6f4ef"; } else { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = "/assets/img/farol-tira.webp"; l.fetchPriority = "high"; document.head.appendChild(l); } })();</script>
+  <title>Lumen Studio — Websites, apps and ordering systems for restaurants in Bogotá</title>
+  <meta name="description" content="Lumen Studio designs and builds websites, apps and ordering systems for restaurants and local businesses. Since 2021, in Bogotá. Try the demo and ask for your quote.">
+  <meta name="theme-color" content="#ebeae6">
+  <meta name="color-scheme" content="light">
+  <script>(function () { var t = null; try { t = localStorage.getItem("lumen-theme"); } catch (e) {} if (t === "dark") { document.documentElement.setAttribute("data-theme", "dark"); document.querySelector('meta[name="color-scheme"]').content = "dark"; document.querySelector('meta[name="theme-color"]').content = "#0a090d"; } })();</script>
   <link rel="canonical" href="https://www.lumenestudio.tech/en/">
   <link rel="alternate" hreflang="es" href="https://www.lumenestudio.tech/">
   <link rel="alternate" hreflang="en" href="https://www.lumenestudio.tech/en/">
@@ -15,15 +15,14 @@
   <meta property="og:url" content="https://www.lumenestudio.tech/en/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Lumen Studio — We light up your ideas">
-  <meta property="og:description" content="We design and build websites, apps and restaurant POS systems.">
+  <meta property="og:description" content="Websites, apps and ordering systems for restaurants and local businesses, from Bogotá.">
   <meta property="og:image" content="https://www.lumenestudio.tech/assets/img/og.jpg">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261211-3">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,552 +31,358 @@
     "url": "https://www.lumenestudio.tech/en/",
     "logo": "https://www.lumenestudio.tech/assets/img/apple-touch-icon.png",
     "image": "https://www.lumenestudio.tech/assets/img/og.jpg",
-    "description": "Studio that designs and builds websites, apps and restaurant POS systems. We light up your ideas.",
+    "description": "Studio that designs and builds websites, apps and ordering systems for restaurants and local businesses. We light up your ideas.",
     "email": "pietersd05@gmail.com",
     "telephone": "+57 311 873 9670",
     "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO"},
-    "areaServed": ["CO", "ES", "Latin America"],
+    "areaServed": [{"@type": "City", "name": "Bogotá"}, {"@type": "Country", "name": "Colombia"}],
     "knowsLanguage": ["es", "en"],
     "sameAs": ["https://www.instagram.com/lumenstudiobog/", "https://www.tiktok.com/@lumenestudiotech", "https://share.google/3aUXPCRehcFY1Jrfq"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Services",
       "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ordering system for restaurants"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web design and development"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "iOS and Android app development"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Restaurant POS with Verifactu"}}
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "iOS and Android app development"}}
       ]
     }
   }
   </script>
 </head>
 <body>
-  <!-- logo del modo claro: la llama del farol en un círculo -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="llama-g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2742a"/><stop offset=".55" stop-color="#f2a93b"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
-      <symbol id="lumen-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="currentColor"/><path d="M32 14c8 9 12 15 12 21.5a12 12 0 0 1-24 0C20 29 24 23 32 14z" fill="url(#llama-g)"/><path d="M32 30c3 3.5 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8.5z" fill="#fff4dc"/></symbol>
-    </defs>
-  </svg>
   <a class="skip" href="#contenido">Skip to content</a>
   <!-- aviso de cookies (js/consent.js): GA4 solo se carga si se acepta -->
   <dialog class="consent" id="consent" popover="manual" aria-label="Cookie notice">
-    <p class="consent-text">We use Google Analytics cookies to learn what works on the site. Is that OK with you? <a href="../cookies.html" hreflang="es">Cookie policy (ES)</a></p>
+    <p class="consent-text">We use Google Analytics cookies to learn what works on the site. Is that OK with you? <a href="/cookies.html" hreflang="es">Cookie policy (ES)</a></p>
     <div class="consent-actions">
       <button class="btn btn--s" type="button" data-consent="granted">Accept</button>
       <button class="btn btn--s" type="button" data-consent="denied">Reject</button>
     </div>
   </dialog>
-  <div class="glow" aria-hidden="true"></div>
 
-  <!-- barra fija: aparece al bajar -->
-  <nav class="bar" id="bar" aria-label="Main">
-    <a class="wordmark" href="#inicio" aria-label="Lumen Studio, home"><span class="farol farol--s" aria-hidden="true"></span><svg class="mark" aria-hidden="true" focusable="false"><use href="#lumen-mark"/></svg><span>Lumen <span class="wm-b">Studio</span></span></a>
-    <div class="bar-links" id="barLinks">
-      <a href="#servicios">Services</a>
-      <a href="#proyectos">Projects</a>
-      <a href="#tpv">POS</a>
-      <a href="#fendaria">Fendaria</a>
-      <a href="#presupuesto">Get a quote</a>
+  <!-- ============ BARRA ============ -->
+  <header class="bar" id="bar">
+    <div class="bar-in">
+      <a class="logo" href="#inicio" aria-label="Lumen Studio, home"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+      <nav class="bar-nav" id="barNav" aria-label="Main">
+        <a href="#restaurantes">Restaurants</a>
+        <a href="#trabajos">Work</a>
+        <a href="#proceso">How we work</a>
+        <span class="bar-tools">
+          <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <a class="lang" href="/" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
+        </span>
+      </nav>
+      <a class="btn btn--primary btn--s bar-cta" href="#cotiza">Get a quote</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="barLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <button class="theme-btn" type="button" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
-    <a class="lang" href="../" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
-    <a class="btn btn--s" href="#contacto">Let’s talk</a>
-  </nav>
-
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="inicio">
-    <nav class="hero-top" aria-label="Main">
-      <a class="wordmark" href="#inicio" aria-label="Lumen Studio, home"><span class="farol farol--s" aria-hidden="true"></span><svg class="mark" aria-hidden="true" focusable="false"><use href="#lumen-mark"/></svg><span>Lumen <span class="wm-b">Studio</span></span></a>
-      <div class="hero-links">
-        <a href="#servicios">Services</a>
-        <a href="#proyectos">Projects</a>
-        <a href="#proceso">Process</a>
-        <a href="#presupuesto">Get a quote</a>
-      </div>
-      <button class="theme-btn" type="button" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
-      <a class="lang" href="../" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
-      <a class="btn btn--s" href="#contacto">Let’s talk</a>
-    </nav>
-
-    <div class="hero-stage">
-      <button class="lamp" type="button" id="lamp" aria-label="Hit the lantern">
-        <span class="farol farol--hero" aria-hidden="true"></span><svg class="mark mark--hero" aria-hidden="true" focusable="false"><use href="#lumen-mark"/></svg>
-      </button>
-      <p class="hero-title">Lumen <span class="wm-b">Studio</span></p>
-      <p class="hero-slogan">We light up your ideas.</p>
-    </div>
-
-    <div class="hero-copy">
-      <p class="hero-kicker">Design and development studio · Bogotá, since 2021</p>
-      <h1 class="hero-lede">Websites, apps and ordering systems for restaurants and local businesses.</h1>
-      <p class="hero-fact">Our own design and code, no templates, from the first sketch to the app store.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#contacto">Tell us about your project</a>
-        <a class="btn btn--ghost" href="#proyectos">See projects</a>
-      </div>
-    </div>
-
-    <!-- light mode: real work on the front page, not an illustration -->
-    <figure class="hero-shot">
-      <img class="hero-shot-main" src="../assets/img/tpv-inicio.webp" width="1366" height="1024" alt="Start screen of California’s kiosk" decoding="async">
-      <img class="hero-shot-phone" src="../assets/img/vitrales-movil.webp" width="390" height="844" alt="Vitrales Perafán’s website on a phone" decoding="async">
-      <figcaption>Two of our projects: California’s kiosk and Vitrales Perafán’s website.</figcaption>
-    </figure>
   </header>
 
   <main id="contenido">
-    <!-- ============ SERVICIOS ============ -->
-    <section class="services" id="servicios" aria-labelledby="services-title">
-      <div class="head">
-        <h2 class="h-xl" id="services-title" data-reveal>What we do</h2>
-      </div>
-      <ul class="svc">
-        <li data-reveal><span class="svc-word">Websites &amp; landings</span><span class="svc-fact">Landing pages, business sites and online stores, fast and tailor-made.</span></li>
-        <li data-reveal><span class="svc-word">Apps</span><span class="svc-fact">iOS and Android, for business or entertainment, including their store listings.</span></li>
-        <li data-reveal><span class="svc-word">Design</span><span class="svc-fact">Brand, screens and prototypes before coding.</span></li>
-        <li data-reveal><span class="svc-word">POS</span><span class="svc-fact">Kiosk, kitchen and till for restaurants.</span></li>
-        <li data-reveal><span class="svc-word">Custom platforms</span><span class="svc-fact">Custom platforms, dashboards and SaaS like EasyClase or Archivum.</span></li>
-        <li data-reveal><span class="svc-word">And after</span><span class="svc-fact">Maintenance and improvements, together.</span></li>
-      </ul>
-    </section>
-
-    <!-- ============ PROYECTOS ============ -->
-    <section class="work" id="proyectos" aria-labelledby="work-title">
-      <div class="head">
-        <h2 class="h-xl" id="work-title" data-reveal>Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects" data-reveal>
-          <button type="button" aria-pressed="true" data-filter="all">All</button>
-          <button type="button" aria-pressed="false" data-filter="web">Websites &amp; landing pages</button>
-          <button type="button" aria-pressed="false" data-filter="software">Platforms &amp; apps</button>
-          <button type="button" aria-pressed="false" data-filter="tpv">POS</button>
+    <!-- ============ PORTADA ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Websites, apps and ordering systems for restaurants and local businesses.</h1>
+          <p class="hero-sub">We light up your ideas.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20would%20like%20to%20ask%20for%20a%20quote." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Ask for a quote on WhatsApp</a>
+            <a class="btn btn--ghost" href="#trabajos">See our work</a>
+          </div>
         </div>
+        <!-- Una sola imagen. Cuando lleguen las fotos de California, cambia src, srcset y alt aquí:
+             el marco recorta cualquier foto a 4:3, así que no hace falta que tenga el mismo tamaño que la captura. -->
+        <figure class="hero-media">
+          <img class="shot" src="/assets/img/tpv-inicio-960.webp" srcset="/assets/img/tpv-inicio-640.webp 640w, /assets/img/tpv-inicio-960.webp 960w, /assets/img/tpv-inicio.webp 1366w" sizes="(min-width: 960px) 560px, calc(100vw - 48px)" width="1366" height="1024" alt="California’s kiosk start screen: “Where are you eating today?”, eat in or take away" fetchpriority="high" decoding="async">
+          <figcaption>The kiosk California uses at its two restaurants.</figcaption>
+        </figure>
       </div>
-      <div class="project-list">
-        <article class="project" data-cat="tpv" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/tpv-carta.webp" width="1366" height="1024" alt="California: Kiosk menu with the order alongside" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of California">
-              <button type="button" aria-pressed="true" data-src="../assets/img/tpv-carta.webp" data-w="1366" data-h="1024" data-alt="Kiosk menu with the order alongside" aria-label="View: Kiosk menu with the order alongside"><img src="../assets/img/tpv-carta.webp" width="1366" height="1024" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/tpv-categorias.webp" data-w="1366" data-h="1024" data-alt="Choosing a category on the kiosk" aria-label="View: Choosing a category on the kiosk"><img src="../assets/img/tpv-categorias.webp" width="1366" height="1024" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/tpv-personalizar.webp" data-w="1366" data-h="1024" data-alt="Customising a kebab: removing ingredients and adding extras" aria-label="View: Customising a kebab: removing ingredients and adding extras"><img src="../assets/img/tpv-personalizar.webp" width="1366" height="1024" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/tpv-cocina.webp" data-w="1366" data-h="900" data-alt="Kitchen display with an order" aria-label="View: Kitchen display with an order"><img src="../assets/img/tpv-cocina.webp" width="1366" height="900" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">POS · Restaurant</p>
-            <h3 class="project-name">California</h3>
-            <p class="project-lede">A kiosk that takes the order, charges it and tells the kitchen.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Take orders at two locations and in two languages, and get every order to the kitchen without paper.</dd></div>
-                <div><dt>What we did</dt><dd>A bilingual self-service kiosk, kitchen display, till with shifts and receipt printing, all in one app.</dd></div>
-                <div><dt>Today</dt><dd>It runs in Medina de Pomar and Villarcayo (Spain) and complies with Verifactu.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s" href="#tpv">Try it here</a></div>
-          </div>
-        </article>
-        <article class="project" data-cat="software" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/archivum-portada.webp" width="1280" height="800" alt="Archivum: Archivum home page" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of Archivum">
-              <button type="button" aria-pressed="true" data-src="../assets/img/archivum-portada.webp" data-w="1280" data-h="800" data-alt="Archivum home page" aria-label="View: Archivum home page"><img src="../assets/img/archivum-portada.webp" width="1280" height="800" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/archivum-panel.webp" data-w="1280" data-h="800" data-alt="Dashboard with documents, payments and due dates" aria-label="View: Dashboard with documents, payments and due dates"><img src="../assets/img/archivum-panel.webp" width="1280" height="800" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/archivum-verifactu.webp" data-w="1280" data-h="800" data-alt="Invoice with VeriFactu hash and QR code" aria-label="View: Invoice with VeriFactu hash and QR code"><img src="../assets/img/archivum-verifactu.webp" width="1280" height="800" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/archivum-planes.webp" data-w="1280" data-h="800" data-alt="Archivum plans" aria-label="View: Archivum plans"><img src="../assets/img/archivum-planes.webp" width="1280" height="800" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/archivum-movil.webp" data-w="390" data-h="844" data-alt="Archivum on mobile" data-fit="contain" aria-label="View: Archivum on mobile"><img src="../assets/img/archivum-movil.webp" width="390" height="844" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">SaaS · Web and app</p>
-            <h3 class="project-name">Archivum</h3>
-            <p class="project-lede">Invoicing and archiving, ready for Veri*Factu.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Small businesses and freelancers end up with invoices scattered across email, folders, WhatsApp and paper.</dd></div>
-                <div><dt>What we did</dt><dd>Our own product: web plus Android and iPhone apps sharing the same data, invoices with a chained hash and the Spanish tax agency’s QR code, search, per-client and per-folder roles, and plans from €0.</dd></div>
-                <div><dt>Today</dt><dd>The web app is live at archivum.es; the Android app is in testing and the iPhone app is ready to ship.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s btn--ghost" href="https://archivum.es" target="_blank" rel="noopener">Visit archivum.es ↗</a></div>
-          </div>
-        </article>
-        <article class="project" data-cat="software" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/easyclase-portada.webp" width="1440" height="900" alt="EasyClase: Platform home page" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of EasyClase">
-              <button type="button" aria-pressed="true" data-src="../assets/img/easyclase-portada.webp" data-w="1440" data-h="900" data-alt="Platform home page" aria-label="View: Platform home page"><img src="../assets/img/easyclase-portada.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/easyclase-como.webp" data-w="1440" data-h="900" data-alt="How it works for students" aria-label="View: How it works for students"><img src="../assets/img/easyclase-como.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/easyclase-profesores.webp" data-w="1440" data-h="900" data-alt="Page for teachers" aria-label="View: Page for teachers"><img src="../assets/img/easyclase-profesores.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/easyclase-movil.webp" data-w="390" data-h="844" data-alt="The platform on mobile" data-fit="contain" aria-label="View: The platform on mobile"><img src="../assets/img/easyclase-movil.webp" width="390" height="844" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">Custom platform · Education</p>
-            <h3 class="project-name">EasyClase</h3>
-            <p class="project-lede">Private lessons with verified teachers, paid by the hour.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Connect students with teachers and get the money safely to each side.</dd></div>
-                <div><dt>What we did</dt><dd>A platform with teacher search, bookings, Mercado Pago payments, earnings payouts, ratings, premium memberships and a dashboard for each role.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s btn--ghost" href="https://easyclase.com/" target="_blank" rel="noopener">Visit easyclase.com ↗</a></div>
-          </div>
-        </article>
-        <article class="project" data-cat="web" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/vitrales-hero.webp" width="1440" height="900" alt="Vitrales Perafán: Website home page" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of Vitrales Perafán">
-              <button type="button" aria-pressed="true" data-src="../assets/img/vitrales-hero.webp" data-w="1440" data-h="900" data-alt="Website home page" aria-label="View: Website home page"><img src="../assets/img/vitrales-hero.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/vitrales-taller.webp" data-w="1440" data-h="900" data-alt="Workshop section" aria-label="View: Workshop section"><img src="../assets/img/vitrales-taller.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/vitrales-movil.webp" data-w="390" data-h="844" data-alt="The website on mobile" data-fit="contain" aria-label="View: The website on mobile"><img src="../assets/img/vitrales-movil.webp" width="390" height="844" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">Website · Artisan workshop</p>
-            <h3 class="project-name">Vitrales Perafán</h3>
-            <p class="project-lede">Nearly 50 years of craft, told in one website.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Show the work of a stained-glass workshop founded in 1976 and receive commissions online.</dd></div>
-                <div><dt>What we did</dt><dd>A website with a gallery of works, process, exhibitions and quote requests.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s btn--ghost" href="https://vitralesperafan.com" target="_blank" rel="noopener">Visit vitralesperafan.com ↗</a></div>
-          </div>
-        </article>
-        <article class="project" data-cat="web" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/althaya-hero.webp" width="1440" height="900" alt="Althaya: Website home page" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of Althaya">
-              <button type="button" aria-pressed="true" data-src="../assets/img/althaya-hero.webp" data-w="1440" data-h="900" data-alt="Website home page" aria-label="View: Website home page"><img src="../assets/img/althaya-hero.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/althaya-galeria.webp" data-w="1440" data-h="1200" data-alt="Studio gallery" aria-label="View: Studio gallery"><img src="../assets/img/althaya-galeria.webp" width="1440" height="1200" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/althaya-movil.webp" data-w="390" data-h="844" data-alt="The website on mobile" data-fit="contain" aria-label="View: The website on mobile"><img src="../assets/img/althaya-movil.webp" width="390" height="844" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">Website · Wellness</p>
-            <h3 class="project-name">Althaya</h3>
-            <p class="project-lede">A massage studio in Perth, in two languages.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Convey calm and luxury, and make booking easy on a phone.</dd></div>
-                <div><dt>What we did</dt><dd>A bilingual website with video, treatments, FAQs and direct booking.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s btn--ghost" href="https://althaya.com.au" target="_blank" rel="noopener">Visit althaya.com.au ↗</a></div>
-          </div>
-        </article>
-        <article class="project" data-cat="web" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/amieva-portada.webp" width="1440" height="900" alt="Amieva Cleaning Service: Website home page" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of Amieva Cleaning Service">
-              <button type="button" aria-pressed="true" data-src="../assets/img/amieva-portada.webp" data-w="1440" data-h="900" data-alt="Website home page" aria-label="View: Website home page"><img src="../assets/img/amieva-portada.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/amieva-galeria.webp" data-w="1440" data-h="900" data-alt="Gallery of completed work" aria-label="View: Gallery of completed work"><img src="../assets/img/amieva-galeria.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/amieva-contacto.webp" data-w="1440" data-h="900" data-alt="Quote request form" aria-label="View: Quote request form"><img src="../assets/img/amieva-contacto.webp" width="1440" height="900" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/amieva-movil.webp" data-w="390" data-h="844" data-alt="The website on mobile" data-fit="contain" aria-label="View: The website on mobile"><img src="../assets/img/amieva-movil.webp" width="390" height="844" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">Landing page · Cleaning &amp; construction</p>
-            <h3 class="project-name">Amieva Cleaning Service</h3>
-            <p class="project-lede">Cleaning and construction in Southwest Florida, in two languages.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>Let a customer in Naples or Fort Myers request a quote in seconds, in English or Spanish.</dd></div>
-                <div><dt>What we did</dt><dd>A bilingual landing page with services, a gallery of completed work, service area, quote form, WhatsApp and Google reviews.</dd></div>
-                <div><dt>Today</dt><dd>A single page built so customers message or call straight from their phone.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s btn--ghost" href="https://www.amievacleaning.com/" target="_blank" rel="noopener">Visit amievacleaning.com ↗</a></div>
-          </div>
-        </article>
-        <article class="project" data-game data-cat="software" data-reveal>
-          <div class="project-media">
-            <div class="project-main"><img src="../assets/img/fx-titulo.webp" width="1280" height="720" alt="Fendaria: Title screen with the seven heroes" loading="lazy"></div>
-            <div class="project-thumbs" role="group" aria-label="Screenshots of Fendaria">
-              <button type="button" aria-pressed="true" data-src="../assets/img/fx-titulo.webp" data-w="1280" data-h="720" data-alt="Title screen with the seven heroes" aria-label="View: Title screen with the seven heroes"><img src="../assets/img/fx-titulo.webp" width="1280" height="720" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/fx-villa.webp" data-w="1280" data-h="720" data-alt="Candela Village" aria-label="View: Candela Village"><img src="../assets/img/fx-villa.webp" width="1280" height="720" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/fx-combate.webp" data-w="1280" data-h="720" data-alt="Combat inside a Rift" aria-label="View: Combat inside a Rift"><img src="../assets/img/fx-combate.webp" width="1280" height="720" alt="" loading="lazy"></button>
-              <button type="button" aria-pressed="false" data-src="../assets/img/fx-heroes.webp" data-w="1280" data-h="720" data-alt="Choosing a hero" aria-label="View: Choosing a hero"><img src="../assets/img/fx-heroes.webp" width="1280" height="720" alt="" loading="lazy"></button>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-kind">Our own app · Android and browser</p>
-            <h3 class="project-name">Fendaria</h3>
-            <p class="project-lede">Our adventure app, built from start to finish.</p>
-            <dl class="case-facts">
-                <div><dt>The challenge</dt><dd>A mobile app with big-studio polish, made by a small team.</dd></div>
-                <div><dt>What we did</dt><dd>Seven heroes with their own stories, eight worlds, bosses, cutscenes and a soundtrack composed in code.</dd></div>
-                <div><dt>Today</dt><dd>In its final round of testing; coming soon to Google Play.</dd></div>
-            </dl>
-            <div class="project-links"><a class="btn btn--s" href="#fendaria">Meet it</a></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ TPV EN VIVO ============ -->
-    <section class="tpv" id="tpv" aria-labelledby="tpv-title">
-      <div class="head">
-        <h2 class="h-xl" id="tpv-title" data-reveal>Try the POS</h2>
-        <p class="head-sub" data-reveal>This is the real POS California uses at its two restaurants, with test data. Order at the kiosk and watch the ticket reach the kitchen.</p>
-      </div>
-
-      <div class="tpv-grid">
-        <div class="device" data-reveal>
-          <div class="device-bar">
-            <div class="seg" role="tablist" aria-label="POS screens">
-              <button role="tab" aria-selected="true" data-route="#/" type="button">Kiosk</button>
-              <button role="tab" aria-selected="false" data-route="#/cocina" type="button">Kitchen</button>
-              <button role="tab" aria-selected="false" data-route="#/caja" type="button">Till</button>
-            </div>
-            <a class="device-full" href="../demos/tpv/" target="_blank" rel="noopener">Open full screen ↗</a>
-          </div>
-          <div class="screen" id="tpvScreen">
-            <iframe id="tpvFrame" title="California POS demo" loading="lazy" data-src="../demos/tpv/" tabindex="-1"></iframe>
-            <button class="screen-cover" id="tpvOn" type="button" aria-label="Turn on the POS demo">
-              <img src="../assets/img/tpv-salvapantallas.webp" width="1366" height="1024" alt="" loading="lazy">
-              <span class="play">Turn on the POS</span>
-            </button>
-          </div>
-          <p class="device-note">Kitchen and till ask for a PIN: in the demo any 4 digits work. The POS itself is in Spanish and English.</p>
-        </div>
-
-        <ul class="feats">
-          <li data-reveal><strong>A kiosk that sells on its own.</strong> Video screensaver, Spanish and English, and a photo of every dish.</li>
-          <li data-reveal><strong>Every dish their way.</strong> Remove ingredients, add extras or make it a meal with fries and a drink; the price updates instantly.</li>
-          <li data-reveal><strong>Real-time kitchen.</strong> Orders arrive with a timer and are marked ready with one tap.</li>
-          <li data-reveal><strong>Till and receipts.</strong> Shifts, cash or card payments, itemised tax and automatic printing.</li>
-          <li data-reveal><strong>Multiple locations.</strong> Medina de Pomar and Villarcayo, each with its own kitchen and till.</li>
-          <li data-reveal><strong>Verifactu compliant.</strong> Invoicing ready for Spain’s tax regulations, no surprises.</li>
+      <div class="wrap">
+        <ul class="facts" aria-label="About the studio">
+          <li>Since 2021, in Bogotá</li>
+          <li>California runs our system at 2 locations</li>
+          <li>Clients in Spain, Australia, the United States and Colombia</li>
         </ul>
       </div>
     </section>
 
-    <!-- ============ OPINIONES ============ -->
-    <section class="voices" id="opiniones" aria-labelledby="voices-title">
-      <div class="head">
-        <h2 class="h-xl" id="voices-title" data-reveal>What clients say</h2>
+    <!-- ============ PARA RESTAURANTES ============ -->
+    <section class="section section--alt" id="restaurantes" aria-labelledby="rest-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="rest-title">For restaurants</h2>
+          <p class="lead">An ordering system with a kiosk, kitchen display and till in one app. It’s the one California uses at its two restaurants, and you can try it right here with test data.</p>
+        </div>
+
+        <div class="rest-grid">
+          <!-- la demo: se carga solo al tocarla (demos/tpv) -->
+          <div class="device" id="tpv" data-reveal>
+            <div class="device-bar">
+              <div class="seg" role="tablist" aria-label="System screens">
+                <button role="tab" aria-selected="true" data-route="#/" type="button">Kiosk</button>
+                <button role="tab" aria-selected="false" data-route="#/cocina" type="button">Kitchen</button>
+                <button role="tab" aria-selected="false" data-route="#/caja" type="button">Till</button>
+              </div>
+              <a class="device-full" href="/demos/tpv/" target="_blank" rel="noopener">Open full screen ↗</a>
+            </div>
+            <div class="screen" id="tpvScreen">
+              <iframe id="tpvFrame" title="Ordering system demo" loading="lazy" data-src="/demos/tpv/" tabindex="-1"></iframe>
+              <button class="screen-cover" id="tpvOn" type="button" aria-label="Turn on the ordering system demo">
+                <img src="/assets/img/tpv-salvapantallas-960.webp" srcset="/assets/img/tpv-salvapantallas-960.webp 960w, /assets/img/tpv-salvapantallas.webp 1366w" sizes="(min-width: 1024px) 680px, calc(100vw - 64px)" width="1366" height="1024" alt="" loading="lazy" decoding="async">
+                <span class="play">Try the demo</span>
+              </button>
+            </div>
+            <p class="device-note">Kitchen and till ask for a PIN: in the demo any 4 digits work. The system itself is in Spanish and English.</p>
+          </div>
+
+          <article class="case" data-reveal>
+            <p class="kind">Real case · Restaurant</p>
+            <h3>California</h3>
+            <p class="case-lede">A kiosk that takes the order, charges it and tells the kitchen.</p>
+            <dl class="case-facts">
+              <div><dt>The challenge</dt><dd>Take orders at two locations and in two languages, and get every order to the kitchen without paper.</dd></div>
+              <div><dt>What we did</dt><dd>A bilingual self-service kiosk, kitchen display, till with shifts and receipt printing, all in one app.</dd></div>
+              <div><dt>Today</dt><dd>It runs in Medina de Pomar and Villarcayo, in Spain.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="rest-grid rest-grid--b">
+          <ul class="perks" data-reveal>
+            <li><strong>A kiosk that sells on its own.</strong> Video screensaver, Spanish and English, and a photo of every dish.</li>
+            <li><strong>Every dish their way.</strong> Remove ingredients, add extras or make it a meal with fries and a drink; the price updates instantly.</li>
+            <li><strong>Real-time kitchen.</strong> Orders arrive with a timer and are marked ready with one tap.</li>
+            <li><strong>Till and receipts.</strong> Shifts, cash or card payments, itemised tax and automatic printing.</li>
+          </ul>
+          <figure class="quote" data-reveal>
+            <blockquote><p>“Since we got the kiosk, customers order on their own and the ticket goes straight to the kitchen. Both restaurants use the same system and the till always balances.”</p></blockquote>
+            <figcaption><strong>Hassam KB</strong><span>Owner of California</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="actions actions--end" data-reveal>
+          <a class="btn btn--primary" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20want%20an%20ordering%20system%20for%20my%20restaurant." target="_blank" rel="noopener">I want this for my restaurant</a>
+          <a class="link" href="/en/restaurants/">See the ordering system for restaurants →</a>
+        </div>
       </div>
-      <div class="voice-list">
-        <figure class="voice" data-reveal>
-          <blockquote><p>“Since we got the kiosk, customers order on their own and the ticket goes straight to the kitchen. Both restaurants use the same system and the till always balances.”</p></blockquote>
-          <figcaption><strong>Hassam KB</strong><span>Owner of California · POS</span></figcaption>
-        </figure>
-        <figure class="voice" data-reveal>
-          <blockquote><p>“We finally have a website that shows our work the way it deserves. Now clients come to us with a clear idea after seeing the gallery.”</p></blockquote>
-          <figcaption><strong>Herney Perafán</strong><span>Owner of Vitrales Perafán · Website</span></figcaption>
-        </figure>
-        <figure class="voice" data-reveal>
-          <blockquote><p>“The website captures exactly what Althaya is: calm and care. And booking from your phone is effortless, in English or Spanish.”</p></blockquote>
-          <figcaption><strong>Laura Mora</strong><span>CEO of Althaya · Website</span></figcaption>
-        </figure>
+    </section>
+
+    <!-- ============ TRABAJOS ============ -->
+    <section class="section" id="trabajos" aria-labelledby="work-title">
+      <span class="anchor" id="proyectos" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="work-title">Work</h2>
+          <p class="lead">Websites and platforms we built for real businesses. You can visit every one.</p>
+        </div>
+
+        <article class="work" data-reveal>
+          <a class="work-media" href="https://vitralesperafan.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="/assets/img/vitrales-hero-720.webp" srcset="/assets/img/vitrales-hero-720.webp 720w, /assets/img/vitrales-hero.webp 1440w" sizes="(min-width: 1024px) 640px, calc(100vw - 48px)" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+          <div class="work-body">
+            <p class="kind">Website · Artisan workshop</p>
+            <h3>Vitrales Perafán</h3>
+            <p>Nearly 50 years of craft, told in one website: a gallery of works, process, exhibitions and quote requests for a stained-glass workshop founded in 1976.</p>
+            <figure class="quote quote--s">
+              <blockquote><p>“We finally have a website that shows our work the way it deserves. Now clients come to us with a clear idea after seeing the gallery.”</p></blockquote>
+              <figcaption><strong>Herney Perafán</strong><span>Owner of Vitrales Perafán</span></figcaption>
+            </figure>
+            <a class="link" href="https://vitralesperafan.com" target="_blank" rel="noopener">Visit vitralesperafan.com ↗</a>
+          </div>
+        </article>
+
+        <article class="work" data-reveal>
+          <a class="work-media" href="https://althaya.com.au" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="/assets/img/althaya-hero-720.webp" srcset="/assets/img/althaya-hero-720.webp 720w, /assets/img/althaya-hero.webp 1440w" sizes="(min-width: 1024px) 640px, calc(100vw - 48px)" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+          <div class="work-body">
+            <p class="kind">Website · Wellness</p>
+            <h3>Althaya</h3>
+            <p>A massage studio in Perth, in two languages: a website with video, treatments, FAQs and direct booking from a phone.</p>
+            <figure class="quote quote--s">
+              <blockquote><p>“The website captures exactly what Althaya is: calm and care. And booking from your phone is effortless, in English or Spanish.”</p></blockquote>
+              <figcaption><strong>Laura Mora</strong><span>CEO of Althaya</span></figcaption>
+            </figure>
+            <a class="link" href="https://althaya.com.au" target="_blank" rel="noopener">Visit althaya.com.au ↗</a>
+          </div>
+        </article>
+
+        <article class="work" data-reveal>
+          <a class="work-media" href="https://www.amievacleaning.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="/assets/img/amieva-portada-720.webp" srcset="/assets/img/amieva-portada-720.webp 720w, /assets/img/amieva-portada.webp 1440w" sizes="(min-width: 1024px) 640px, calc(100vw - 48px)" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+          <div class="work-body">
+            <p class="kind">Landing page · Cleaning &amp; construction</p>
+            <h3>Amieva Cleaning Service</h3>
+            <p>Cleaning and construction in Southwest Florida, in two languages: a single page with services, gallery, service area, quote form, WhatsApp and Google reviews, built so customers message or call straight from their phone.</p>
+            <a class="link" href="https://www.amievacleaning.com/" target="_blank" rel="noopener">Visit amievacleaning.com ↗</a>
+          </div>
+        </article>
+
+        <div class="work-small">
+          <article class="card" data-reveal>
+            <img class="shot" src="/assets/img/easyclase-portada-640.webp" srcset="/assets/img/easyclase-portada-640.webp 640w, /assets/img/easyclase-portada.webp 1440w" sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" width="1440" height="900" alt="EasyClase home page" loading="lazy" decoding="async">
+            <p class="kind">Custom platform · Education</p>
+            <h3>EasyClase</h3>
+            <p>Private lessons with verified teachers: search, bookings, Mercado Pago payments and a dashboard for each role.</p>
+            <a class="link" href="https://easyclase.com/" target="_blank" rel="noopener">Visit easyclase.com ↗</a>
+          </article>
+          <article class="card" data-reveal>
+            <img class="shot" src="/assets/img/archivum-portada-640.webp" srcset="/assets/img/archivum-portada-640.webp 640w, /assets/img/archivum-portada.webp 1280w" sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" width="1280" height="800" alt="Archivum home page" loading="lazy" decoding="async">
+            <p class="kind">Our own product · Web and app</p>
+            <h3>Archivum</h3>
+            <p>Invoicing and archiving in one place, with a web app plus Android and iPhone apps that share the same data.</p>
+            <a class="link" href="https://archivum.es" target="_blank" rel="noopener">Visit archivum.es ↗</a>
+          </article>
+        </div>
       </div>
-      <div class="voices-cta" data-reveal>
-        <p>Worked with us? Your review helps us a lot.</p>
-        <a class="btn btn--ghost btn--google" href="https://share.google/3aUXPCRehcFY1Jrfq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.2 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.2 6.6l4 3.1c1-2.9 3.7-4.9 6.8-4.9z"/></svg>Leave us a Google review</a>
+    </section>
+
+    <!-- ============ QUÉ HACEMOS ============ -->
+    <section class="section section--alt" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="services-title">What we do</h2>
+        </div>
+        <ul class="svc" data-reveal>
+          <li><h3>Ordering systems</h3><p>Kiosk, kitchen and till for restaurants.</p></li>
+          <li><h3>Websites &amp; landings</h3><p>Landing pages, business sites and online stores, fast and tailor-made.</p></li>
+          <li><h3>Apps</h3><p>iOS and Android, for business or entertainment, including their store listings.</p></li>
+          <li><h3>Custom platforms</h3><p>Custom platforms, dashboards and SaaS like EasyClase or Archivum.</p></li>
+          <li><h3>Design</h3><p>Brand, screens and prototypes before coding.</p></li>
+          <li><h3>And after</h3><p>Maintenance and improvements, together.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO TRABAJAMOS ============ -->
+    <section class="section" id="proceso" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="process-title">How we work</h2>
+        </div>
+        <ol class="steps" data-reveal>
+          <li><h3>First, a call</h3><p>You tell us what you want to achieve, not which technology to use, and we send you in writing what we will build, what it costs and when it will be ready.</p></li>
+          <li><h3>In the first week, design</h3><p>Brand, screens and the full journey before writing code, so you see your product and can change it while changes still cost little.</p></li>
+          <li><h3>Then, our own code</h3><p>No templates: every animation, screen and sound is written for your project.</p></li>
+          <li><h3>At launch, we stay</h3><p>We put the site on your domain or the app on Google Play, measure how it is used and keep improving it with you.</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- ============ QUIÉNES SOMOS ============ -->
-    <section class="about" id="nosotros" aria-labelledby="about-title">
-      <h2 class="h-l" id="about-title" data-reveal>Who we are</h2>
-      <p class="about-text" data-reveal>We have been designing and building <strong>since 2021, based in Bogotá.</strong> We specialise in React, in landing pages built to get people writing to you, and in experience design (UX/UI): first we understand who you are talking to, then we build it. Today we work with clients in <strong>Spain, Australia, the United States and Colombia.</strong></p>
-    </section>
-
-    <!-- ============ PROCESO ============ -->
-    <section class="process" id="proceso" aria-labelledby="process-title">
-      <div class="process-side" aria-hidden="true"><span class="farol farol--m"></span><svg class="mark mark--m" aria-hidden="true" focusable="false"><use href="#lumen-mark"/></svg></div>
-      <div class="process-col">
-        <h2 class="h-l" id="process-title" data-reveal>How do we work?</h2>
-        <div class="stage">
-          <p data-reveal><strong>First,</strong> a call. You tell us what you want to achieve, not which technology to use, and we send you in writing what we will build, what it costs and when it will be ready.</p>
-          <div class="evidence evidence--three" data-reveal>
-            <img src="../assets/img/vitrales-movil.webp" width="390" height="844" alt="Vitrales Perafán on mobile" loading="lazy">
-            <img src="../assets/img/althaya-movil.webp" width="390" height="844" alt="Althaya on mobile" loading="lazy">
-            <img src="../assets/img/tpv-inicio.webp" width="1366" height="1024" alt="California kiosk start screen" loading="lazy">
-          </div>
+    <section class="section section--alt" id="nosotros" aria-labelledby="about-title">
+      <div class="wrap about" data-reveal>
+        <div>
+          <h2 id="about-title">Who we are</h2>
+          <p class="about-text">We have been designing and building <strong>since 2021, based in Bogotá.</strong> We specialise in React, in landing pages built to get people writing to you, and in experience design (UX/UI): first we understand who you are talking to, then we build it. Today we work with clients in <strong>Spain, Australia, the United States and Colombia.</strong></p>
         </div>
-        <div class="stage">
-          <p data-reveal><strong>In the first week,</strong> design. Brand, screens and the full journey before writing code, so you see your product and can change it while changes still cost little.</p>
-          <figure class="evidence" data-reveal>
-            <video class="autoplay" width="960" height="540" muted loop playsinline preload="none" loading="lazy" poster="../assets/img/lumen-intro-poster.webp" aria-label="Lumen Studio intro animation">
-              <source src="../assets/video/lumen-intro.webm" type="video/webm">
-              <source src="../assets/video/lumen-intro.mp4" type="video/mp4">
-            </video>
-            <figcaption>Our animated intro, hand-coded for Fendaria.</figcaption>
-          </figure>
-        </div>
-        <div class="stage">
-          <p data-reveal><strong>Then,</strong> our own code. No templates: every animation, screen and sound is written for your project.</p>
-          <figure class="evidence" data-reveal>
-            <img src="../assets/img/tpv-personalizar.webp" width="1366" height="1024" alt="Customising a kebab on the kiosk: removing ingredients and adding extras" loading="lazy">
-          </figure>
-        </div>
-        <div class="stage">
-          <p data-reveal><strong>At launch,</strong> we stay. We put the site on your domain or the app on Google Play, measure how it is used and keep improving it with you.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PRESUPUESTO ============ -->
-    <section class="quote" id="presupuesto" aria-labelledby="quote-title">
-      <div class="head">
-        <h2 class="h-xl" id="quote-title" data-reveal>Tell us what you need</h2>
-        <p class="head-sub" data-reveal>Pick what you want to build and we’ll prepare a quote that fits you, no commitment.</p>
-      </div>
-      <form class="calc" id="calc" novalidate>
-        <div class="calc-steps">
-          <fieldset class="calc-group">
-            <legend>What do you want to build?</legend>
-            <div class="chips" id="calcType"></div>
-          </fieldset>
-          <fieldset class="calc-group">
-            <legend id="calcSizeLabel">Size</legend>
-            <div class="chips" id="calcSize"></div>
-          </fieldset>
-          <fieldset class="calc-group">
-            <legend>Extras</legend>
-            <div class="chips chips--multi" id="calcExtras"></div>
-          </fieldset>
-        </div>
-        <aside class="calc-result" aria-live="polite">
-          <p class="calc-kicker">Your project</p>
-          <p class="calc-price calc-price--text">A quote made for you</p>
-          <p class="calc-meta" id="calcMeta"></p>
-          <ul class="calc-sum" id="calcSum"></ul>
-          <div class="calc-actions">
-            <a class="btn" id="calcWa" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Ask for a quote on WhatsApp</a>
-            <button class="btn btn--ghost" type="button" id="calcToForm">Send it through the form</button>
-          </div>
-          <p class="calc-note">We reply with a written proposal: what we’ll do, what it costs and when it’ll be ready. No commitment.</p>
-        </aside>
-      </form>
-    </section>
-
-    <!-- ============ CONTACTO ============ -->
-    <section class="contact" id="contacto" aria-labelledby="contact-title">
-      <div class="contact-intro">
-        <h2 class="h-l" id="contact-title">What do you want to build?</h2>
-        <p class="contact-sub">Tell us your idea and we will reply with a proposal. If you prefer, message us on WhatsApp.</p>
-        <div class="contact-direct">
-          <a class="btn btn--wa" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20would%20like%20a%20quote%20for%20a%20project%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>+57 311 873 9670</a>
-          <a class="btn btn--mail" href="mailto:pietersd05@gmail.com?subject=Project%20for%20Lumen%20Studio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>pietersd05@gmail.com</a>
-        </div>
-        <p class="contact-social">Follow us on <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener">TikTok</a>.</p>
-      </div>
-      <form class="form" id="contactForm" action="/api/contact" method="post">
-        <div class="field">
-          <label for="cfName">Name</label>
-          <input id="cfName" name="nombre" type="text" autocomplete="name" required maxlength="80" data-error="cfNameErr">
-          <p class="field-error" id="cfNameErr">Your name is missing.</p>
-        </div>
-        <div class="field">
-          <label for="cfEmail">Email</label>
-          <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" spellcheck="false" autocapitalize="none" autocorrect="off" data-error="cfEmailErr">
-          <p class="field-error" id="cfEmailErr">Check your email: write it like you@example.com.</p>
-        </div>
-        <div class="field">
-          <label for="cfType">Project type</label>
-          <select id="cfType" name="tipo">
-            <option value="Web">Website</option><option value="App">App</option><option value="TPV">POS</option><option value="A medida">Custom</option><option value="Aún no lo sé">Not sure yet</option>
-          </select>
-        </div>
-        <div class="field field--wide">
-          <label for="cfMsg">Message</label>
-          <textarea id="cfMsg" name="mensaje" rows="5" required maxlength="3000" placeholder="What you need, by when, and any links that help…" data-error="cfMsgErr"></textarea>
-          <p class="field-error" id="cfMsgErr">Your message is missing: tell us what you need.</p>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="cfWeb">Web</label><input id="cfWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-        <p class="field--wide form-legal">By sending, you authorise us to process your data under our <a href="../privacidad.html" hreflang="es">privacy policy</a> (in Spanish). We only use it to reply to you.</p>
-        <div class="field--wide form-actions">
-          <button class="btn" type="submit" id="cfSend">Send message</button>
-          <p class="form-status" id="cfStatus" role="status"></p>
-        </div>
-      </form>
-    </section>
-
-    <!-- ============ FENDARIA ============ -->
-    <section class="game" data-game id="fendaria" aria-labelledby="game-title">
-      <div class="head">
-        <h2 class="h-xl game-title" id="game-title" data-reveal>Fendaria</h2>
-        <p class="head-sub" data-reveal>Our adventure app for Android: design, animation and code made in-house. Pick a character and see it in action.</p>
-      </div>
-
-      <div class="picker" id="picker">
-        <div class="pedestal" data-reveal>
-          <img class="hero-sprite" id="heroSprite" src="../assets/img/heroes/kara_idle.webp" width="174" height="174" alt="Kara, the Helmbreaker" loading="lazy">
-          <div class="moves" role="group" aria-label="Actions">
-            <button type="button" data-move="idle" aria-pressed="true">Idle</button>
-            <button type="button" data-move="attack" aria-pressed="false">Attack</button>
-            <button type="button" data-move="cast" aria-pressed="false">Skill</button>
-            <button type="button" data-move="dash" aria-pressed="false">Dodge</button>
-          </div>
-        </div>
-
-        <div class="hero-info">
-          <p class="hero-role" id="heroRole">Melee warrior</p>
-          <h3 class="hero-name" id="heroName">Kara, the Helmbreaker</h3>
-          <p class="hero-sum" id="heroSum">Front-line warrior. She takes a beating, swings in an arc at everything nearby and leaps into the thick of the fight with her axe.</p>
-          <p class="hero-ult"><span>Ultimate</span> <strong id="heroUlt">Steel Whirlwind</strong></p>
-
-          <div class="roster" role="tablist" aria-label="Heroes" id="roster"></div>
-
-          <div class="play-row">
-            <span class="soon">Coming soon to Google Play</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="game-media">
-        <figure class="film" data-reveal>
-          <video class="autoplay" width="1280" height="604" muted loop playsinline preload="none" loading="lazy" poster="../assets/img/fendaria-prologo-poster.webp" aria-label="Fendaria prologue cutscene">
-            <source src="../assets/video/fendaria-prologo.webm" type="video/webm">
-            <source src="../assets/video/fendaria-prologo.mp4" type="video/mp4">
-          </video>
-          <figcaption>Prologue: the Order of Runes, the Locksmith and the seven heroes.</figcaption>
+        <figure class="about-champi">
+          <img src="/assets/img/champi/champi-quieto.webp" width="94" height="94" alt="Champi, the Lumen Studio mascot: a small mushroom" loading="lazy" decoding="async">
+          <figcaption>Champi, our mascot. It answers your questions in the chat at the bottom left.</figcaption>
         </figure>
-        <div class="shots">
-          <figure data-reveal><img src="../assets/img/fx-portal.webp" width="1280" height="720" alt="The hero in front of the Rune Portal in the square" loading="lazy"><figcaption>The Rune Portal</figcaption></figure>
-          <figure data-reveal><img src="../assets/img/fx-nivel.webp" width="1280" height="720" alt="Levelling up in the middle of a Rift" loading="lazy"><figcaption>Inside a Rift</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ COTIZA: calculadora y formulario en una sola sección ============ -->
+    <section class="section" id="cotiza" aria-labelledby="quote-title">
+      <span class="anchor" id="presupuesto" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 id="quote-title">Get a quote</h2>
+          <p class="lead">Pick what you need and send it to us on WhatsApp or through the form. We reply with a written proposal: what we’ll do, what it costs and when it’ll be ready. No commitment.</p>
+        </div>
+        <div class="quote-grid">
+          <form class="calc" id="calc" novalidate data-reveal>
+            <fieldset class="calc-group">
+              <legend>What do you want to build?</legend>
+              <div class="chips" id="calcType"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend id="calcSizeLabel">Size</legend>
+              <div class="chips" id="calcSize"></div>
+            </fieldset>
+            <fieldset class="calc-group">
+              <legend>Extras</legend>
+              <div class="chips" id="calcExtras"></div>
+            </fieldset>
+          </form>
+
+          <div class="send" id="contacto" data-reveal>
+            <div class="summary" aria-live="polite">
+              <p class="summary-title">Your request</p>
+              <ul class="summary-list" id="calcSum"></ul>
+              <p class="summary-meta" id="calcMeta"></p>
+            </div>
+            <a class="btn btn--primary btn--block" id="calcWa" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20would%20like%20to%20ask%20for%20a%20quote." target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Ask for a quote on WhatsApp</a>
+            <p class="or">or leave your details and we’ll write to you</p>
+            <form class="form" id="contactForm" action="/api/contact" method="post">
+              <input type="hidden" id="cfType" name="tipo" value="Web">
+              <div class="field">
+                <label for="cfName">Name</label>
+                <input id="cfName" name="nombre" type="text" autocomplete="name" required maxlength="80" data-error="cfNameErr">
+                <p class="field-error" id="cfNameErr">Your name is missing.</p>
+              </div>
+              <div class="field">
+                <label for="cfEmail">Email</label>
+                <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" spellcheck="false" autocapitalize="none" autocorrect="off" data-error="cfEmailErr">
+                <p class="field-error" id="cfEmailErr">Check your email: write it like you@example.com.</p>
+              </div>
+              <div class="field field--wide">
+                <label for="cfMsg">Message</label>
+                <textarea id="cfMsg" name="mensaje" rows="5" required maxlength="3000" placeholder="What you need, by when, and any links that help…" data-error="cfMsgErr"></textarea>
+                <p class="field-error" id="cfMsgErr">Your message is missing: tell us what you need.</p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="cfWeb">Web</label><input id="cfWeb" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="field--wide form-legal">By sending, you authorise us to process your data under our <a href="/privacidad.html" hreflang="es">privacy policy</a> (in Spanish). We only use it to reply to you.</p>
+              <div class="field--wide form-actions">
+                <button class="btn btn--ghost" type="submit" id="cfSend">Send through the form</button>
+                <p class="form-status" id="cfStatus" role="status"></p>
+              </div>
+            </form>
+            <p class="direct">Rather write yourself? WhatsApp <a href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%20would%20like%20a%20quote%20for%20a%20project%3A%20" target="_blank" rel="noopener">+57 311 873 9670</a> · <a href="mailto:pietersd05@gmail.com?subject=Project%20for%20Lumen%20Studio">pietersd05@gmail.com</a></p>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <script>
-    // en modo oscuro Fendaria es lo principal: va justo después de la portada y como primer proyecto (antes de pintar)
-    (function () {
-      if (document.documentElement.getAttribute("data-theme") === "light") return;
-      var main = document.querySelector("main"), game = document.getElementById("fendaria"), card = document.querySelector(".project[data-game]");
-      if (game) main.insertBefore(game, main.firstElementChild);
-      if (card) card.parentNode.insertBefore(card, card.parentNode.firstElementChild);
-    })();
-  </script>
 
   <!-- ============ PIE ============ -->
   <footer class="footer">
-    <a class="wordmark" href="#inicio"><span class="farol farol--s" aria-hidden="true"></span><svg class="mark" aria-hidden="true" focusable="false"><use href="#lumen-mark"/></svg><span>Lumen <span class="wm-b">Studio</span></span></a>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="#proyectos">Projects</a>
-      <a href="#tpv">POS</a>
-      <a href="#fendaria">Fendaria</a>
-      <a href="#presupuesto">Get a quote</a>
-    </nav>
-    <nav class="foot-links foot-social" aria-label="Social media">
-      <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener" aria-label="Lumen Studio on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a>
-      <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener" aria-label="Lumen Studio on TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.3v6.1A5.9 5.9 0 1 1 10.7 9v3.3a2.7 2.7 0 1 0 2.6 2.7V3h3.3Z"/></svg>TikTok</a>
-    </nav>
-    <nav class="foot-links foot-legal" aria-label="Legal">
-      <a href="../aviso-legal.html" hreflang="es">Legal notice (ES)</a>
-      <a href="../privacidad.html" hreflang="es">Privacy (ES)</a>
-      <a href="../cookies.html" hreflang="es">Cookies (ES)</a>
-      <button class="champi-back" id="champiBack" type="button" hidden>Bring Champi back</button>
-      <a href="../" hreflang="es" lang="es">Español</a>
-      <button class="consent-open" type="button">Cookies: change preference</button>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#inicio"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
+        <p>We light up your ideas. From Bogotá.</p>
+        <p><a class="foot-fendaria" href="/en/fendaria/">Fendaria, our adventure app →</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <a href="#restaurantes">Restaurants</a>
+        <a href="#trabajos">Work</a>
+        <a href="#proceso">How we work</a>
+        <a href="#cotiza">Get a quote</a>
+      </nav>
+      <nav class="foot-col" aria-label="Social media">
+        <a href="https://www.instagram.com/lumenstudiobog/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lumenestudiotech" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://share.google/3aUXPCRehcFY1Jrfq" target="_blank" rel="noopener">Google reviews</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <a href="/aviso-legal.html" hreflang="es">Legal notice (ES)</a>
+        <a href="/privacidad.html" hreflang="es">Privacy (ES)</a>
+        <a href="/cookies.html" hreflang="es">Cookies (ES)</a>
+        <button class="consent-open" type="button">Cookies: change preference</button>
+      </nav>
+    </div>
+    <div class="wrap foot-end">
       <span>© 2026 Lumen Studio</span>
-    </nav>
+      <a href="/" hreflang="es" lang="es">Español</a>
+      <button class="champi-back" id="champiBack" type="button" hidden>Bring Champi back</button>
+    </div>
   </footer>
 
   <a class="wa-float" href="https://wa.me/573118739670?text=Hi%20Lumen%20Studio%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
   </a>
 
-  <!-- ============ CHAMPI, LA MASCOTA ============ -->
+  <!-- ============ CHAMPI: quieto abajo a la izquierda; un toque abre el chat ============ -->
   <div class="champi" id="champi" hidden>
-    <p class="champi-bubble" id="champiBubble" aria-hidden="true"></p>
-    <button class="champi-body" id="champiBody" type="button" aria-label="Champi, the Lumen Studio mascot: tap to ask a question or drag it around"><span class="champi-sprite" aria-hidden="true"></span></button>
+    <button class="champi-body" id="champiBody" type="button" aria-label="Ask Champi, the Lumen Studio mascot" aria-expanded="false" aria-controls="champiChat"><span class="champi-sprite" aria-hidden="true"></span></button>
     <button class="champi-close" id="champiClose" type="button" aria-label="Hide Champi">×</button>
     <div class="champi-chat" id="champiChat" role="dialog" aria-labelledby="champiChatTitle" hidden>
       <div class="champi-chat-head">
@@ -595,7 +400,7 @@
 
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script src="/_vercel/insights/script.js" defer></script>
-  <script src="../js/consent.js?v=20261118-4" defer></script>
-  <script src="../js/main.js?v=20261211-3" defer></script>
+  <script src="/js/consent.js?v=20261118-4" defer></script>
+  <script src="/js/main.js?v=20261211-vitrina" defer></script>
 </body>
 </html>
