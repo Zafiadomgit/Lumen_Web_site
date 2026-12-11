@@ -927,6 +927,5 @@ html[data-theme="light"] {
   [data-theme="light"] .hero-lede { font-size: 1.65rem; line-height: 1.2; }
   [data-theme="light"] .h-xl { font-size: 1.75rem; }
 }
-=======
 /* sin precios a la vista (dic 2026): el resultado de la calculadora invita a pedir cotización */
 .calc-price--text { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; line-height: 1.15; }
