@@ -929,3 +929,132 @@ html[data-theme="light"] {
 }
 /* sin precios a la vista (dic 2026): el resultado de la calculadora invita a pedir cotización */
 .calc-price--text { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; line-height: 1.15; }
+
+/* ================= DIRECCIÓN «FAROL VIVO» (dic 2026) =================
+   Sobre «Farol en papel»: el modo claro sigue siendo el principal (el más formal) y el oscuro, la opción.
+   Lo nuevo: el farol de la portada con sus brasas en 3D (js/brasas.js, WebGL), scroll suave y animaciones con
+   el scroll (js/vivo.js), títulos XXL en Manrope muy apretada y un acento de fuego (oro → brasa → coral) para lo
+   que importa. Cinzel queda para la marca. Sin JS o con «reducir movimiento» todo se ve igual, solo que quieto.
+   Las reglas van con :root:root para pesar más que las de los bloques anteriores, en los dos modos. */
+:root {
+  --fuego: linear-gradient(100deg, #b8791a 0%, #d9822b 32%, #e8590c 64%, #d6336c 100%);
+  --brasa: #e8590c;
+  --brasa-luz: rgba(232, 89, 12, .45);
+}
+:root:not([data-theme="light"]) {
+  --fuego: linear-gradient(100deg, #ffe08a 0%, #e8b64c 30%, #ff7a1a 66%, #ff4d6d 100%);
+  --brasa: #ff7a1a;
+  --brasa-luz: rgba(255, 122, 26, .7);
+}
+
+/* --- portada: título XXL a la izquierda, el farol y sus brasas a la derecha --- */
+.brasas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.8s ease; }
+.brasas.is-on { opacity: 1; }
+:root:root .hero {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); grid-template-rows: auto 1fr;
+  align-items: center; column-gap: clamp(24px, 4vw, 72px); padding-bottom: clamp(40px, 7svh, 96px);
+}
+:root:root .hero-top { grid-column: 1 / -1; }
+:root:root .hero-copy { grid-row: 2; grid-column: 1; text-align: left; margin: 0; padding: 0 0 0 var(--m); }
+:root:root .hero-stage { display: grid; grid-row: 2; grid-column: 2; padding-right: var(--m); }
+:root:root .hero-shot { display: none; }
+:root:root .hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(18px, 2.5vw, 32px);
+  font: 600 .95rem/1.3 var(--text); letter-spacing: .02em; color: var(--muted);
+}
+:root:root .hero-kicker::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--brasa); box-shadow: 0 0 14px 2px var(--brasa-luz); }
+:root:root .hero-lede {
+  font: 800 clamp(2.75rem, 1rem + 4.6vw, 6.5rem)/.98 var(--text); letter-spacing: -0.045em;
+  max-width: 13ch; margin: 0; color: var(--ink); text-wrap: balance;
+}
+:root:root .hero-lede .flame, :root:root .hero-lede .flame .wi {
+  background: var(--fuego); -webkit-background-clip: text; background-clip: text; color: transparent; /* taste-skill-ignore: el fuego del farol */
+}
+:root:root .hero-fact { max-width: 46ch; margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(1rem, .9rem + .3vw, 1.15rem); }
+:root:root .hero-actions { justify-content: flex-start; margin-top: 32px; }
+:root:root .hero-title { font-size: clamp(24px, 2.4vw, 36px); }
+:root:root .hero-slogan { font-size: clamp(16px, 1.4vw, 20px); }
+:root:root .farol--hero { --s: clamp(200px, 21vw, 300px); }
+[data-theme="light"] .hero-title { color: var(--ink); background: none; -webkit-text-fill-color: currentColor; }
+[data-theme="light"] .hero-slogan { color: var(--gold-text); }
+[data-theme="light"] .hero::before { display: block; background: radial-gradient(circle at 74% 52%, rgba(232, 160, 60, .22) 0, rgba(232, 160, 60, .07) 22vw, rgba(235, 234, 230, 0) 40vw); } /* taste-skill-ignore: la luz del farol */
+
+/* texto partido por js/vivo.js: cada palabra y cada letra sale de su propia máscara */
+.w { display: inline-block; white-space: nowrap; }
+.hero-lede .w, .xxl .ch { overflow: hidden; vertical-align: top; padding: .04em 0 .22em; margin: -.04em 0 -.22em; }
+.wi, .ci { display: inline-block; will-change: transform; }
+.flame .wi { padding-bottom: .2em; margin-bottom: -.2em; } /* el degradado pinta también los rabos de g, p y y */
+.ch { display: inline-block; }
+
+/* --- el botón principal lleva el fuego --- */
+:root:root .hero-actions .btn:not(.btn--ghost), :root:root .calc-actions .btn:not(.btn--ghost), :root:root .bar .btn {
+  background: linear-gradient(100deg, #f4c65c 0%, #ffa23a 55%, #ff7a1a 100%); color: #1a0d03; /* taste-skill-ignore: el fuego del farol */
+  box-shadow: 0 8px 28px -12px var(--brasa-luz);
+}
+:root:root .hero-actions .btn:not(.btn--ghost):hover, :root:root .calc-actions .btn:not(.btn--ghost):hover, :root:root .bar .btn:hover { box-shadow: 0 12px 34px -10px var(--brasa-luz); }
+
+/* --- cinta de servicios entre la portada y «Qué hacemos» --- */
+.cinta { position: relative; z-index: 2; overflow: hidden; padding: clamp(14px, 2vw, 26px) 0; border-block: 1px solid var(--line, rgba(232, 182, 76, .22)); }
+:root:not([data-theme="light"]) .cinta { border-color: rgba(232, 182, 76, .22); }
+.cinta-track { display: flex; width: max-content; will-change: transform; }
+.cinta-row { display: flex; align-items: center; }
+.cinta span {
+  padding: .06em .42em .2em; white-space: nowrap; font: 800 clamp(2.2rem, 1rem + 5vw, 6rem)/1 var(--text); letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(10, 9, 13, .32);
+}
+:root:not([data-theme="light"]) .cinta span { -webkit-text-stroke-color: rgba(242, 239, 233, .32); }
+.cinta span:nth-of-type(odd) { -webkit-text-stroke: 0; background: var(--fuego); -webkit-background-clip: text; background-clip: text; } /* taste-skill-ignore */
+.cinta i { flex: none; width: .5em; height: .5em; font-size: clamp(1.2rem, .6rem + 2vw, 2.6rem); transform: rotate(45deg); background: var(--brasa); box-shadow: 0 0 18px var(--brasa-luz); }
+
+/* --- títulos de sección XXL (la línea dorada de «Farol en papel» sobra con este tamaño) --- */
+:root:root main .h-xl, :root:root main .h-l {
+  font: 800 clamp(2.9rem, .9rem + 7vw, 8.75rem)/.92 var(--text); letter-spacing: -0.05em; text-wrap: balance;
+}
+:root:root main .h-l { font-size: clamp(2.4rem, .9rem + 5vw, 6.25rem); }
+:root:root section .h-xl::after, :root:root .h-l::after { display: none; }
+:root:root .head { align-items: flex-end; margin-bottom: clamp(36px, 5vw, 72px); }
+
+/* --- «Qué hacemos» como lista XXL --- */
+:root:root .svc { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 0; }
+:root:root .svc li, :root:root .svc li:hover {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34ch); gap: 8px 32px; align-items: center;
+  padding: clamp(18px, 2.4vw, 34px) 0; border: 0; border-radius: 0; background: none; transform: none;
+}
+:root:root .svc li::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line);
+  transform: scaleX(var(--line-x, 1)); transform-origin: left;
+}
+:root:not([data-theme="light"]) .svc li::after { background: rgba(232, 182, 76, .35); }
+:root:root .svc-word {
+  display: block; padding-bottom: .14em; margin-bottom: -.14em; font: 800 clamp(2rem, .8rem + 4.4vw, 5.4rem)/1 var(--text); letter-spacing: -0.04em;
+  color: var(--ink); transition: transform .6s var(--ease), color .3s ease;
+}
+:root:root .svc li:hover .svc-word {
+  transform: translateX(.18em); color: transparent; background: var(--fuego); -webkit-background-clip: text; background-clip: text; /* taste-skill-ignore */
+}
+:root:root .svc-fact { font-size: clamp(1rem, .9rem + .3vw, 1.15rem); }
+
+/* --- proceso: la mecha que baja con el scroll --- */
+.process { position: relative; }
+.mecha { position: absolute; top: 0; bottom: 0; left: calc(var(--m) * .5); width: 2px; background: linear-gradient(#e8b64c, var(--brasa) 60%, rgba(214, 51, 108, 0)); transform-origin: top; transform: scaleY(0); pointer-events: none; }
+
+/* --- barra de avance --- */
+.avance { position: fixed; z-index: 120; left: 0; right: 0; top: 0; height: 2px; transform: scaleX(0); transform-origin: left; pointer-events: none; background: linear-gradient(90deg, #e8b64c, var(--brasa), #d6336c); }
+
+/* --- la luz del puntero, un poco más viva de noche --- */
+html.vivo:not([data-theme="light"]) .glow { background: radial-gradient(560px circle at var(--mx) var(--my), rgba(255, 170, 70, .10), transparent 70%); } /* taste-skill-ignore: la luz del farol */
+html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
+
+@media (max-width: 1000px) {
+  :root:root .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  :root:root .hero-stage { grid-row: 2; grid-column: 1; padding: 24px var(--m) 8px; }
+  :root:root .hero-copy { grid-row: 3; padding: 8px var(--m) 0; }
+  :root:root .farol--hero { --s: clamp(150px, 38vw, 230px); }
+  :root:root .svc li, :root:root .svc li:hover { grid-template-columns: minmax(0, 1fr); }
+  [data-theme="light"] .hero::before { background: radial-gradient(circle at 50% 22%, rgba(232, 160, 60, .22) 0, rgba(235, 234, 230, 0) 60vw); }
+  .mecha { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinta-track { transform: none !important; }
+  .brasas { transition: none; }
+}
