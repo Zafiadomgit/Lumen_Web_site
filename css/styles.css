@@ -870,8 +870,7 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 [data-theme="light"] .voice blockquote p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
 [data-theme="light"] .voice figcaption { padding-top: 16px; border-top: 1px solid var(--line); }
 
-/* ================= DIRECCIÓN «FAROL EN PAPEL» (dic 2026) =================
-   El modo claro vuelve a la guía de marca (docs/redes/guia-de-marca.md): papel #ebeae6, tinta #0a090d,
+/* ================= DIRECCIÓN «FAROL EN PAPEL» (dic 2026) ==========   El modo claro vuelve a la guía de marca (docs/redes/guia-de-marca.md): papel #ebeae6, tinta #0a090d,
    dorado del farol #e8b64c como acento, títulos en Cinzel y texto en Manrope, y el farol pixelado como marca
    en lugar del círculo con degradado. */
 html[data-theme="light"] {
@@ -950,3 +949,6 @@ html:not([data-theme="light"]) .hero-lede { font-size: clamp(1.25rem, 1rem + 1vw
 @media (max-width: 520px) {
   html:not([data-theme="light"]) .svc li, html:not([data-theme="light"]) .svc li:hover { grid-template-columns: minmax(0, 1fr); }
 }
+=======
+/* sin precios a la vista (dic 2026): el resultado de la calculadora invita a pedir cotización */
+.calc-price--text { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; line-height: 1.15; }
