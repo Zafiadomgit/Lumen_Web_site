@@ -176,9 +176,9 @@
   var WA = 'https://wa.me/573118739670';
   var CALC = {
     tpv: { label: ['Sistema de pedidos', 'Ordering system'], form: 'TPV', sizeLabel: ['¿Cuántos locales?', 'How many locations?'], sizes: [
-      { id: 'one', n: ['1 local', '1 location'], w: 2 },
-      { id: 'two', n: ['2 locales', '2 locations'], w: 3 },
-      { id: 'more', n: ['3 o más', '3 or more'], w: 4 } ],
+      { id: 'one', n: ['1 local', '1 location'] },
+      { id: 'two', n: ['2 locales', '2 locations'] },
+      { id: 'more', n: ['3 o más', '3 or more'] } ],
       extras: [ { id: 'kiosk', n: ['Kiosco de autoservicio', 'Self-service kiosk'] }, { id: 'kds', n: ['Pantalla de cocina', 'Kitchen display'] },
         { id: 'print', n: ['Impresoras de tickets', 'Receipt printers'] }, { id: 'online', n: ['Pedidos para recoger', 'Pickup orders'] } ] },
     web: { label: ['Web', 'Website'], form: 'Web', sizeLabel: ['¿Qué tipo de web?', 'What kind of website?'], sizes: [
@@ -194,8 +194,8 @@
       extras: [ { id: 'login', n: ['Usuarios y login', 'Users and login'] }, { id: 'pay', n: ['Pagos dentro de la app', 'In-app payments'] },
         { id: 'push', n: ['Notificaciones', 'Push notifications'] }, { id: 'admin', n: ['Panel de administración', 'Admin panel'] } ] },
     custom: { label: ['A medida', 'Custom'], form: 'A medida', sizeLabel: ['¿Qué tamaño tiene?', 'How big is it?'], sizes: [
-      { id: 'tool', n: ['Herramienta interna', 'Internal tool'], w: 4 },
-      { id: 'saas', n: ['Plataforma o SaaS', 'Platform or SaaS'], w: 12 } ],
+      { id: 'tool', n: ['Herramienta interna', 'Internal tool'] },
+      { id: 'saas', n: ['Plataforma o SaaS', 'Platform or SaaS'] } ],
       extras: [ { id: 'inv', n: ['Facturación', 'Invoicing'] }, { id: 'dash', n: ['Panel con informes', 'Reporting dashboard'] },
         { id: 'api', n: ['Conexión con otras herramientas', 'Integrations with other tools'] } ] }
   };
@@ -214,8 +214,8 @@
       var zId = (calcEl.querySelector('input[name="tam"]:checked') || {}).value;
       var z = c.sizes.filter(function (x) { return x.id === zId; })[0] || c.sizes[0];
       var ex = Array.prototype.map.call(calcEl.querySelectorAll('input[name="extra"]:checked'), function (i) { return c.extras.filter(function (x) { return x.id === i.value; })[0]; });
-      var weeks = z.w + Math.ceil(ex.length / 2);
-      var meta = T('Plazo estimado: ', 'Estimated time: ') + weeks + (weeks === 1 ? T(' semana', ' week') : T(' semanas', ' weeks'));
+      var weeks = z.w ? z.w + Math.ceil(ex.length / 2) : 0;
+      var meta = weeks ? T('Plazo estimado: ', 'Estimated time: ') + weeks + (weeks === 1 ? T(' semana', ' week') : T(' semanas', ' weeks')) : T('Plazo: te lo damos por escrito en la cotización', 'Timeline: we put it in writing in the quote');
       $('calcMeta').textContent = meta;
       var lines = [L(c.label) + ': ' + L(z.n)].concat(ex.map(function (x) { return L(x.n); }));
       $('calcSum').innerHTML = lines.map(function (l) { return '<li>' + l + '</li>'; }).join('');

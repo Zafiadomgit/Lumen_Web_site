@@ -165,7 +165,6 @@ INDEX = [
      '<li><strong>Real-time kitchen.</strong> Orders arrive with a timer and are marked ready with one tap.</li>'),
     ('<li><strong>Caja y tickets.</strong> Turnos, cobro en efectivo o tarjeta, IVA desglosado e impresión automática.</li>',
      '<li><strong>Till and receipts.</strong> Shifts, cash or card payments, itemised tax and automatic printing.</li>'),
-    ('>Quiero esto para mi restaurante</a>', '>I want this for my restaurant</a>'),
     ('>Conoce el sistema de pedidos para restaurantes →</a>', '>See the ordering system for restaurants →</a>'),
     # trabajos
     ('<h2 id="work-title">Trabajos</h2>', '<h2 id="work-title">Work</h2>'),
@@ -344,7 +343,7 @@ FENDARIA = [
     ('alt="Subida de nivel en mitad de una Grieta"', 'alt="Levelling up in the middle of a Rift"'),
     ('<figcaption>Dentro de una Grieta</figcaption>', '<figcaption>Inside a Rift</figcaption>'),
     ('<h2 id="about-game">Cómo la hicimos</h2>', '<h2 id="about-game">How we made it</h2>'),
-    ('<dd>Una app para celular con el acabado de un estudio grande, hecha por un equipo pequeño.</dd>', '<dd>A mobile app with big-studio polish, made by a small team.</dd>'),
+    ('<dd>Una app para celular con el acabado de un estudio grande, hecha a medida, de principio a fin.</dd>', '<dd>A mobile app with big-studio polish, custom-made from start to finish.</dd>'),
     ('<dd>Siete héroes con su historia, ocho mundos, jefes, cinemáticas y una banda sonora compuesta por código.</dd>',
      '<dd>Seven heroes with their own stories, eight worlds, bosses, cutscenes and a soundtrack composed in code.</dd>'),
     ('<dd>En la recta final de pruebas; llegará pronto a Google Play.</dd>', '<dd>In its final round of testing; coming soon to Google Play.</dd>'),

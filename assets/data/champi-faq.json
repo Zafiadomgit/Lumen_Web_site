@@ -346,7 +346,7 @@
    "restaurant software"
   ],
   "es": "Nuestro sistema de pedidos para restaurantes tiene kiosco de autoservicio, pantalla de cocina, caja con tickets y varias sedes. Puedes probar la demo en «Para restaurantes».",
-  "en": "Our restaurant POS has a self-service kiosk, kitchen display, till with receipts and multi-location support, and it complies with Verifactu. You can try the real one in the “Try the POS” section."
+  "en": "Our restaurant POS has a self-service kiosk, kitchen display, till with receipts and multi-location support. The version California uses complies with Verifactu (Spain). Try it in the Restaurants section."
  },
  {
   "id": "medida",
@@ -669,7 +669,7 @@
    "ios",
    "application"
   ],
-  "es": "Una app la cotizamos según para qué móviles sea y qué lleve: usuarios, pagos, notificaciones. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "es": "Una app la cotizamos según para qué celulares sea y qué lleve: usuarios, pagos, notificaciones. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
   "en": "We quote an app based on which phones it’s for and what it includes: users, payments, notifications. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
@@ -863,8 +863,8 @@
    "restaurante",
    "pos"
   ],
-  "es": "El sistema de pedidos suele estar en 2 a 4 semanas según el número de locales y los extras.",
-  "en": "The POS usually takes 2 to 4 weeks depending on the number of locations and the extras.",
+  "es": "El plazo del sistema de pedidos depende del número de locales y de los extras, y te lo damos por escrito en la cotización.",
+  "en": "The POS timeline depends on the number of locations and the extras, and we put it in writing in the quote.",
   "intent": "time"
  },
  {
