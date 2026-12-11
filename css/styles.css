@@ -592,7 +592,7 @@ html[data-theme="light"] {
   --bg: #f6f4ef; --surface: #ffffff; --surface-2: #efebe3; --surface-3: #e5dfd3;
   --ink: #141218; --muted: #635b4f; --accent: #e8a33a; --accent-ink: #141218;
   --paper: #ece6da; --paper-ink: #141218; --paper-muted: #5a5144;
-  --display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Libre Franklin", system-ui, sans-serif; --text: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
   --line: #e6e0d4; --gold-text: #9a6a10;
   --focus: var(--gold-text); /* anillo de foco con contraste 3:1 o más sobre el fondo claro y las tarjetas */
   color-scheme: light;
@@ -869,3 +869,12 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 [data-theme="light"] .project-name { letter-spacing: -0.02em; }
 [data-theme="light"] .voice blockquote p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
 [data-theme="light"] .voice figcaption { padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ================= MODO CLARO · tipografía (opción B, «taller») =================
+   Bricolage Grotesque para títulos (grotesca con trazos irregulares, de cartel impreso) y Libre Franklin para el texto. */
+[data-theme="light"] .h-xl, [data-theme="light"] .h-l, [data-theme="light"] .project-name, [data-theme="light"] .svc-word,
+[data-theme="light"] .hero-name, [data-theme="light"] .hero-lede, [data-theme="light"] .legal-page h1, [data-theme="light"] .legal-page h2 {
+  font-weight: 700; letter-spacing: -0.02em; font-optical-sizing: auto;
+}
+[data-theme="light"] .hero-lede { line-height: 1.02; }
+[data-theme="light"] .voice blockquote p { font-weight: 500; letter-spacing: -0.01em; }
