@@ -182,7 +182,7 @@
       document.body.appendChild(cv);
       var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
       // todo nace del centro del farol (aunque esté fuera de la pantalla); si no hay farol, del botón
-      var src = $('lamp'), r = (src || btn).getBoundingClientRect();
+      var src = $('lamp'), r = (src && src.offsetWidth ? src : btn).getBoundingClientRect(); // en modo claro el farol no se ve: nace del botón
       var ox = r.left + r.width / 2, oy = r.top + r.height * 0.55;
       var done = function () { cv.remove(); switching = false; };
       (toLight ? blocks : shatter)(ctx, w, h, ox, oy, function () { apply(toLight); }, done);

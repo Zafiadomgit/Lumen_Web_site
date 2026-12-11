@@ -56,13 +56,19 @@ PAIRS = [
     ('aria-label="Cambiar a modo claro"', 'aria-label="Switch to light mode"'),
 
     # ---------- hero ----------
-    ('<p class="hero-badge"><span aria-hidden="true"></span>Estudio digital en Bogotá</p>', '<p class="hero-badge"><span aria-hidden="true"></span>Digital studio in Bogotá</p>'),
     ('aria-label="Golpea el farol"', 'aria-label="Hit the lantern"'),
     ('<p class="hero-slogan">Encendemos tus ideas.</p>', '<p class="hero-slogan">We light up your ideas.</p>'),
-    ('<p class="hero-lede">Diseñamos y programamos webs, apps y TPV para restaurantes.</p>',
-     '<p class="hero-lede">We design and build websites, apps and restaurant POS systems.</p>'),
-    ('<p class="hero-fact">Del primer boceto a la tienda de apps, con el mismo equipo.</p>',
-     '<p class="hero-fact">From the first sketch to the app store, with the same team.</p>'),
+    ('<p class="hero-kicker">Estudio de diseño y desarrollo · Bogotá, desde 2021</p>',
+     '<p class="hero-kicker">Design and development studio · Bogotá, since 2021</p>'),
+    ('<h1 class="hero-lede">Webs, apps y sistemas de pedidos para restaurantes y negocios.</h1>',
+     '<h1 class="hero-lede">Websites, apps and ordering systems for restaurants and local businesses.</h1>'),
+    ('<p class="hero-fact">Diseño y código propios, sin plantillas, del primer boceto a la tienda de apps.</p>',
+     '<p class="hero-fact">Our own design and code, no templates, from the first sketch to the app store.</p>'),
+    ('<!-- modo claro: trabajo real en la portada, no una ilustración -->', '<!-- light mode: real work on the front page, not an illustration -->'),
+    ('alt="Kiosco de California con la carta y el pedido al lado"', 'alt="California’s kiosk with the menu and the order alongside"'),
+    ('alt="Web de Vitrales Perafán en un celular"', 'alt="Vitrales Perafán’s website on a phone"'),
+    ('<figcaption>Dos trabajos nuestros: el kiosco de California y la web de Vitrales Perafán.</figcaption>',
+     '<figcaption>Two of our projects: California’s kiosk and Vitrales Perafán’s website.</figcaption>'),
     ('>Cuéntanos tu proyecto</a>', '>Tell us about your project</a>'),
     ('>Ver proyectos</a>', '>See projects</a>'),
 
@@ -129,7 +135,6 @@ PAIRS = [
      '<dd>Show the work of a stained-glass workshop founded in 1976 and receive commissions online.</dd>'),
     ('<dd>Web con galería de obras, proceso, exposiciones y solicitud de presupuesto.</dd>',
      '<dd>A website with a gallery of works, process, exhibitions and quote requests.</dd>'),
-    ('<dd>Galería, proceso, exposiciones y presupuesto en una sola web.</dd>', '<dd>Gallery, process, exhibitions and quotes on one website.</dd>'),
     ('Sección del taller', 'Workshop section'),
     # EasyClase
     ('Portada de la plataforma', 'Platform home page'),
@@ -141,7 +146,6 @@ PAIRS = [
     ('<dd>Conectar estudiantes con profesores y que el dinero llegue seguro a cada uno.</dd>', '<dd>Connect students with teachers and get the money safely to each side.</dd>'),
     ('<dd>Plataforma con búsqueda de profesores, reservas, pagos con Mercado Pago, retiro de ganancias, calificaciones, membresías premium y un panel para cada rol.</dd>',
      '<dd>A platform with teacher search, bookings, Mercado Pago payments, earnings payouts, ratings, premium memberships and a dashboard for each role.</dd>'),
-    ('<dd>Una sola plataforma para estudiantes y profesores, con comisiones y pagos automáticos.</dd>', '<dd>One platform for students and teachers, with automatic commissions and payments.</dd>'),
     # Amieva
     ('Galería de trabajos', 'Gallery of completed work'),
     ('Formulario de presupuesto', 'Quote request form'),
@@ -159,7 +163,6 @@ PAIRS = [
     ('<p class="project-lede">Un centro de masajes en Perth, en dos idiomas.</p>', '<p class="project-lede">A massage studio in Perth, in two languages.</p>'),
     ('<dd>Transmitir calma y lujo, y que reservar fuera fácil desde el móvil.</dd>', '<dd>Convey calm and luxury, and make booking easy on a phone.</dd>'),
     ('<dd>Web bilingüe con vídeo, tratamientos, preguntas frecuentes y reserva directa.</dd>', '<dd>A bilingual website with video, treatments, FAQs and direct booking.</dd>'),
-    ('<dd>Una web en inglés y en español, pensada primero para el móvil.</dd>', '<dd>A website in English and Spanish, designed mobile-first.</dd>'),
     ('Galería del centro', 'Studio gallery'),
     # comunes a varias webs
     ('Portada de la web', 'Website home page'),
