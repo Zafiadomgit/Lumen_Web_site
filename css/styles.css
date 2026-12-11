@@ -949,6 +949,5 @@ html:not([data-theme="light"]) .hero-lede { font-size: clamp(1.25rem, 1rem + 1vw
 @media (max-width: 520px) {
   html:not([data-theme="light"]) .svc li, html:not([data-theme="light"]) .svc li:hover { grid-template-columns: minmax(0, 1fr); }
 }
-=======
 /* sin precios a la vista (dic 2026): el resultado de la calculadora invita a pedir cotización */
 .calc-price--text { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; line-height: 1.15; }
