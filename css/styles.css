@@ -869,3 +869,55 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 [data-theme="light"] .project-name { letter-spacing: -0.02em; }
 [data-theme="light"] .voice blockquote p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
 [data-theme="light"] .voice figcaption { padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ================= DIRECCIÓN «FAROL EN PAPEL» (dic 2026) =================
+   El modo claro vuelve a la guía de marca (docs/redes/guia-de-marca.md): papel #ebeae6, tinta #0a090d,
+   dorado del farol #e8b64c como acento, títulos en Cinzel y texto en Manrope, y el farol pixelado como marca
+   en lugar del círculo con degradado. */
+html[data-theme="light"] {
+  --bg: #ebeae6; --surface: #f4f3ef; --surface-2: #e2e0da; --surface-3: #d8d5cd;
+  --ink: #0a090d; --muted: #4a463f; --line: #d3cfc6; --gold-text: #85600f;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* el farol pixelado es la marca también de día */
+[data-theme="light"] .farol { display: inline-block; }
+[data-theme="light"] .mark { display: none; }
+[data-theme="light"] .wordmark { font: 600 17px/1 var(--display); letter-spacing: .06em; text-transform: none; }
+[data-theme="light"] .wm-b { color: var(--ink); font-weight: 600; }
+
+/* títulos: Cinzel sobrio, nada de letra apretada */
+[data-theme="light"] .h-xl, [data-theme="light"] .h-l, [data-theme="light"] .project-name, [data-theme="light"] .svc-word,
+[data-theme="light"] .hero-name, [data-theme="light"] .legal-page h1, [data-theme="light"] .legal-page h2 {
+  font-family: var(--display); font-weight: 600; letter-spacing: .02em; line-height: 1.12;
+}
+[data-theme="light"] .h-xl { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); }
+[data-theme="light"] section .h-xl::after, [data-theme="light"] .h-l::after {
+  content: ""; display: block; width: 56px; height: 2px; margin-top: 18px; background: var(--accent);
+}
+[data-theme="light"] .hero-lede {
+  font: 600 clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem)/1.15 var(--display); letter-spacing: .01em; max-width: 22ch;
+}
+[data-theme="light"] .hero-kicker { font: 600 .95rem/1.4 var(--display); letter-spacing: .08em; color: var(--gold-text); }
+[data-theme="light"] .project-name { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+[data-theme="light"] .svc-word { font-size: 1.15rem; }
+[data-theme="light"] .project-kind, [data-theme="light"] .hero-role { color: var(--gold-text); letter-spacing: .02em; }
+[data-theme="light"] .voice blockquote p { font-family: var(--text); font-weight: 500; letter-spacing: 0; }
+
+/* botones: tinta sobre papel; el principal de la portada lleva el dorado del farol */
+[data-theme="light"] .btn { background: var(--ink); color: #f4f3ef; border-radius: 6px; }
+[data-theme="light"] .btn:hover { background: #26222b; }
+[data-theme="light"] .hero-actions .btn:not(.btn--ghost) { background: var(--accent); color: var(--ink); }
+[data-theme="light"] .hero-actions .btn:not(.btn--ghost):hover { background: #f0c463; }
+[data-theme="light"] .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+[data-theme="light"] .btn--ghost:hover { background: var(--surface-2); }
+
+/* superficies: papel más claro, bordes finos */
+[data-theme="light"] .bar { background: rgba(235, 234, 230, .97); }
+[data-theme="light"] .project, [data-theme="light"] .voice, [data-theme="light"] .calc-result,
+[data-theme="light"] .footer, [data-theme="light"] .svc li { background: var(--surface); }
+[data-theme="light"] .svc li, [data-theme="light"] .svc li:hover { background: none; }
+[data-theme="light"] .svc { border-top-color: var(--accent); border-top-width: 2px; }
+[data-theme="light"] .project, [data-theme="light"] .voice, [data-theme="light"] .calc-result, [data-theme="light"] .device { border-radius: 6px; }
+[data-theme="light"] .project-main, [data-theme="light"] .hero-shot-main { border-radius: 4px; }
+[data-theme="light"] .filters, [data-theme="light"] .filters button, [data-theme="light"] .lang, [data-theme="light"] .theme-btn, [data-theme="light"] .chip span { border-radius: 6px; }
