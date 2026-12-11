@@ -13,8 +13,8 @@
    "good morning",
    "que tal"
   ],
-  "es": "¡Hola! Soy Champi. Pregúntame por webs, apps, el TPV, precios o plazos.",
-  "en": "Hi! I’m Champi. Ask me about websites, apps, the POS, prices or timelines.",
+  "es": "¡Hola! Soy Champi. Pregúntame por webs, apps, el TPV, plazos o cómo cotizar.",
+  "en": "Hi! I’m Champi. Ask me about websites, apps, the POS, timelines or getting a quote.",
   "weak": true
  },
  {
@@ -246,8 +246,8 @@
    "sell online",
    "shop"
   ],
-  "es": "Sí, hacemos tiendas online a medida. Una tienda va de US$ 3.000 a 6.000 según lo que necesites, y suele estar en unas 6 semanas.",
-  "en": "Yes, we build custom online stores. A store runs US$ 3,000–6,000 depending on what you need, and usually takes about 6 weeks."
+  "es": "Sí, hacemos tiendas online a medida, y suelen estar en unas 6 semanas. Te la cotizamos según lo que necesites.",
+  "en": "Yes, we build custom online stores, and they usually take about 6 weeks. We quote yours based on what you need."
  },
  {
   "id": "corporativa",
@@ -260,8 +260,8 @@
    "company website",
    "corporate"
   ],
-  "es": "Una web corporativa tiene hasta 8 páginas para presentar tu empresa, servicios y contacto. Va de US$ 1.500 a 3.000 y suele estar en unas 4 semanas.",
-  "en": "A business site has up to 8 pages to present your company, services and contact. It runs US$ 1,500–3,000 and usually takes about 4 weeks."
+  "es": "Una web corporativa tiene hasta 8 páginas para presentar tu empresa, servicios y contacto, y suele estar en unas 4 semanas.",
+  "en": "A business site has up to 8 pages to present your company, services and contact, and usually takes about 4 weeks."
  },
  {
   "id": "rediseno",
@@ -312,8 +312,8 @@
    "android and iphone",
    "android and ios"
   ],
-  "es": "Sí, podemos hacer tu app para Android y para iPhone a la vez. Las dos juntas van de US$ 8.000 a 16.000 y suelen estar en unas 10 semanas.",
-  "en": "Yes, we can build your app for both Android and iPhone. Both together run US$ 8,000–16,000 and usually take about 10 weeks."
+  "es": "Sí, podemos hacer tu app para Android y para iPhone a la vez, y suele estar en unas 10 semanas.",
+  "en": "Yes, we can build your app for both Android and iPhone, and it usually takes about 10 weeks."
  },
  {
   "id": "publicar_tienda",
@@ -393,8 +393,8 @@
    "search engine",
    "rank on google"
   ],
-  "es": "Sí, podemos dejar tu web lista para Google con un SEO inicial (desde unos US$ 300). Para campañas continuas, cuéntaselo al equipo.",
-  "en": "Yes, we can get your site ready for Google with initial SEO (from about US$ 300). For ongoing campaigns, tell the team."
+  "es": "Sí, podemos dejar tu web lista para Google con un SEO inicial. Para campañas continuas, cuéntaselo al equipo.",
+  "en": "Yes, we can get your site ready for Google with initial SEO. For ongoing campaigns, tell the team."
  },
  {
   "id": "multidioma",
@@ -408,8 +408,8 @@
    "bilingual",
    "two languages"
   ],
-  "es": "Sí, hacemos webs y apps en varios idiomas; en la calculadora es un extra desde unos US$ 300. Althaya, por ejemplo, está en inglés y en español.",
-  "en": "Yes, we build multilingual sites and apps; in the calculator it’s an extra from about US$ 300. Althaya, for example, is in English and Spanish."
+  "es": "Sí, hacemos webs y apps en varios idiomas. Althaya, por ejemplo, está en inglés y en español.",
+  "en": "Yes, we build multilingual sites and apps. Althaya, for example, is in English and Spanish."
  },
  {
   "id": "reservas",
@@ -422,8 +422,8 @@
    "appointments",
    "schedule"
   ],
-  "es": "Sí, podemos añadir reservas o citas a tu web; en la calculadora es un extra desde unos US$ 500.",
-  "en": "Yes, we can add bookings or appointments to your site; in the calculator it’s an extra from about US$ 500."
+  "es": "Sí, podemos añadir reservas o citas a tu web.",
+  "en": "Yes, we can add bookings or appointments to your site."
  },
  {
   "id": "blog",
@@ -436,8 +436,8 @@
    "edit it myself",
    "content manager"
   ],
-  "es": "Sí, podemos añadir un blog o un gestor para que actualices tus contenidos; en la calculadora es un extra desde unos US$ 300.",
-  "en": "Yes, we can add a blog or a content manager so you can update your content; in the calculator it’s an extra from about US$ 300."
+  "es": "Sí, podemos añadir un blog o un gestor para que actualices tus contenidos.",
+  "en": "Yes, we can add a blog or a content manager so you can update your content."
  },
  {
   "id": "pagos",
@@ -451,8 +451,8 @@
    "payment gateway",
    "charge online"
   ],
-  "es": "Sí, podemos integrar pagos en tu tienda o en tu app; en la calculadora, los pagos dentro de una app son un extra desde unos US$ 1.200.",
-  "en": "Yes, we can integrate payments in your store or app; in the calculator, in-app payments are an extra from about US$ 1,200."
+  "es": "Sí, podemos integrar pagos en tu tienda o en tu app.",
+  "en": "Yes, we can integrate payments in your store or app."
  },
  {
   "id": "login",
@@ -466,8 +466,8 @@
    "sign up",
    "accounts"
   ],
-  "es": "Sí, tu app puede tener usuarios con registro e inicio de sesión; es un extra desde unos US$ 800.",
-  "en": "Yes, your app can have users with sign-up and login; it’s an extra from about US$ 800."
+  "es": "Sí, tu app puede tener usuarios con registro e inicio de sesión.",
+  "en": "Yes, your app can have users with sign-up and login."
  },
  {
   "id": "notificaciones",
@@ -478,8 +478,8 @@
    "notifications",
    "alerts"
   ],
-  "es": "Sí, podemos añadir notificaciones a tu app; es un extra desde unos US$ 500.",
-  "en": "Yes, we can add notifications to your app; it’s an extra from about US$ 500."
+  "es": "Sí, podemos añadir notificaciones a tu app.",
+  "en": "Yes, we can add notifications to your app."
  },
  {
   "id": "integraciones",
@@ -493,8 +493,8 @@
    "connect with",
    "other tools"
   ],
-  "es": "Sí, podemos conectar tu sistema con otras herramientas que ya uses; es un extra desde unos US$ 800. Cuéntale al equipo cuáles son.",
-  "en": "Yes, we can connect your system with other tools you already use; it’s an extra from about US$ 800. Tell the team which ones."
+  "es": "Sí, podemos conectar tu sistema con otras herramientas que ya uses. Cuéntale al equipo cuáles son.",
+  "en": "Yes, we can connect your system with other tools you already use. Tell the team which ones."
  },
  {
   "id": "mantenimiento",
@@ -509,8 +509,8 @@
    "after launch",
    "updates"
   ],
-  "es": "Después de publicar seguimos contigo: mantenimiento, mejoras y soporte. En el TPV el mantenimiento son US$ 39 al mes por local; para webs y apps lo acordamos contigo.",
-  "en": "After launch we stay with you: maintenance, improvements and support. For the POS it’s US$ 39 a month per location; for sites and apps we agree it with you."
+  "es": "Después de publicar seguimos contigo: mantenimiento, mejoras y soporte. Lo acordamos contigo en la propuesta.",
+  "en": "After launch we stay with you: maintenance, improvements and support. We agree it with you in the proposal."
  },
  {
   "id": "hosting",
@@ -597,8 +597,8 @@
    "quote",
    "rates"
   ],
-  "es": "Depende de lo que necesites: una landing va de US$ 600 a 1.200, una web corporativa de 1.500 a 3.000 y una app desde unos US$ 5.000. La calculadora de la página te da el rango al momento.",
-  "en": "It depends on what you need: a landing page is US$ 600–1,200, a business site 1,500–3,000 and an app from about US$ 5,000. The calculator on this page gives you the range instantly.",
+  "es": "Cada proyecto lo cotizamos a tu medida. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote every project to fit what you need. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "base": true,
   "intent": "price"
  },
@@ -611,8 +611,8 @@
    "website",
    "site"
   ],
-  "es": "Una landing va de US$ 600 a 1.200, una web corporativa de 1.500 a 3.000 y una tienda online de 3.000 a 6.000. Los extras se suman; la calculadora te da el total.",
-  "en": "A landing page is US$ 600–1,200, a business site 1,500–3,000 and an online store 3,000–6,000. Extras add on; the calculator gives you the total.",
+  "es": "Cada web la cotizamos a tu medida: una landing suele estar en 2 semanas, una corporativa en 4 y una tienda en 6. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote every site to fit what you need: a landing usually takes 2 weeks, a business site 4 and a store 6. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -622,8 +622,8 @@
    "una pagina",
    "one page"
   ],
-  "es": "Una landing de una página va de US$ 600 a 1.200, sin impuestos.",
-  "en": "A one-page landing runs US$ 600–1,200, before taxes.",
+  "es": "Una landing de una página suele estar en unas 2 semanas. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "A one-page landing usually takes about 2 weeks. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -637,8 +637,8 @@
    "store",
    "shop"
   ],
-  "es": "Una tienda online va de US$ 3.000 a 6.000 según los productos y extras que necesites.",
-  "en": "An online store runs US$ 3,000–6,000 depending on the products and extras you need.",
+  "es": "Una tienda online la cotizamos según los productos y extras que necesites. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote an online store based on the products and extras you need. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -649,8 +649,8 @@
    "business site",
    "corporate"
   ],
-  "es": "Una web corporativa de hasta 8 páginas va de US$ 1.500 a 3.000.",
-  "en": "A business site of up to 8 pages runs US$ 1,500–3,000.",
+  "es": "Una web corporativa de hasta 8 páginas suele estar en unas 4 semanas. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "A business site of up to 8 pages usually takes about 4 weeks. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -666,8 +666,8 @@
    "ios",
    "application"
   ],
-  "es": "Una app para Android o para iPhone va de US$ 5.000 a 10.000, y para los dos de 8.000 a 16.000. Usuarios, pagos o notificaciones se suman como extras.",
-  "en": "An app for Android or iPhone runs US$ 5,000–10,000, and for both 8,000–16,000. Users, payments or notifications add on as extras.",
+  "es": "Una app la cotizamos según para qué móviles sea y qué lleve: usuarios, pagos, notificaciones. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote an app based on which phones it’s for and what it includes: users, payments, notifications. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -682,8 +682,8 @@
    "sede",
    "sedes"
   ],
-  "es": "El TPV va de US$ 500 a 900 para 1 local, de 800 a 1.400 para 2 y de 1.200 a 2.200 para 3 o más, más US$ 39 al mes por local. Kiosco, pantalla de cocina o impresoras se suman como extras.",
-  "en": "The POS runs US$ 500–900 for 1 location, 800–1,400 for 2 and 1,200–2,200 for 3 or more, plus US$ 39 a month per location. Kiosk, kitchen display or printers add on as extras.",
+  "es": "El TPV lo cotizamos según cuántos locales tengas y si quieres kiosco, pantalla de cocina o impresoras. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote the POS based on how many locations you have and whether you want a kiosk, kitchen display or printers. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -698,8 +698,8 @@
    "platform",
    "tool"
   ],
-  "es": "Una herramienta interna a medida va de US$ 2.000 a 5.000 y una plataforma o SaaS de 8.000 a 25.000, según lo que lleve.",
-  "en": "A custom internal tool runs US$ 2,000–5,000 and a platform or SaaS 8,000–25,000, depending on the features.",
+  "es": "Una herramienta o plataforma a medida la cotizamos según lo que lleve. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "We quote a custom tool or platform based on its features. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
   "intent": "price"
  },
  {
@@ -715,8 +715,9 @@
    "subscription",
    "fee"
   ],
-  "es": "El TPV tiene una cuota de US$ 39 al mes por local. Para webs y apps no hay cuota obligatoria: el mantenimiento lo acordamos contigo.",
-  "en": "The POS has a fee of US$ 39 a month per location. Sites and apps have no mandatory fee: we agree maintenance with you."
+  "es": "Si hay cuota de mantenimiento, te la explicamos en la propuesta por escrito, antes de empezar. Escríbenos por WhatsApp al +57 311 873 9670 o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.",
+  "en": "If there’s a maintenance fee, we explain it in the written proposal before we start. Message us on WhatsApp at +57 311 873 9670 or use the form and we’ll send you a written proposal, no commitment.",
+  "intent": "price"
  },
  {
   "id": "impuestos",
@@ -729,8 +730,8 @@
    "tax",
    "vat"
   ],
-  "es": "Los precios de la web son orientativos, en dólares y sin impuestos. El precio final, con todo incluido, te lo damos por escrito antes de empezar.",
-  "en": "The prices on the site are estimates, in US dollars and before taxes. We give you the final price, all included, in writing before we start."
+  "es": "En la propuesta por escrito te damos el precio final, con todo incluido, antes de empezar.",
+  "en": "In the written proposal we give you the final price, all included, before we start."
  },
  {
   "id": "moneda",
@@ -744,8 +745,8 @@
    "currency",
    "dollars"
   ],
-  "es": "Los precios están en dólares estadounidenses (USD). Si prefieres otra moneda, coméntalo con el equipo al pedir la propuesta.",
-  "en": "Prices are in US dollars (USD). If you prefer another currency, mention it to the team when you ask for a proposal."
+  "es": "Te cotizamos en la moneda que prefieras; coméntalo con el equipo al pedir la propuesta.",
+  "en": "We can quote you in the currency you prefer; mention it to the team when you ask for a proposal."
  },
  {
   "id": "pago_forma",
@@ -810,8 +811,8 @@
    "calculator",
    "estimate"
   ],
-  "es": "En la sección «Calcula tu proyecto» eliges qué quieres construir, el tamaño y los extras, y ves al momento un precio orientativo y el plazo. Luego puedes enviarlo por WhatsApp o por el formulario.",
-  "en": "In “Price your project” you choose what to build, the size and the extras, and you instantly see an estimated price and timeline. Then you can send it on WhatsApp or through the form."
+  "es": "En la sección «Cuéntanos qué necesitas» eliges qué quieres construir, el tamaño y los extras, y ves el plazo estimado. Luego lo envías por WhatsApp o por el formulario y te cotizamos sin compromiso.",
+  "en": "In “Tell us what you need” you choose what to build, the size and the extras, and see the estimated timeline. Then you send it on WhatsApp or through the form and we quote it with no commitment."
  },
  {
   "id": "plazo_general",
@@ -1118,8 +1119,8 @@
    "pickup",
    "takeaway"
   ],
-  "es": "Sí, podemos añadir pedidos para recoger a tu TPV; en la calculadora es un extra desde unos US$ 600.",
-  "en": "Yes, we can add pickup orders to your POS; in the calculator it’s an extra from about US$ 600."
+  "es": "Sí, podemos añadir pedidos para recoger a tu TPV.",
+  "en": "Yes, we can add pickup orders to your POS."
  },
  {
   "id": "tpv_otros",

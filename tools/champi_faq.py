@@ -16,7 +16,7 @@ def a(id, k, es, en, intent=None, en_k=None):
 
 # ---------- saludos y cortesía ----------
 a('hola',['hola','buenas','buenos dias','buenas tardes','buenas noches','hey','hi','hello','good morning','que tal'],
-  '¡Hola! Soy Champi. Pregúntame por webs, apps, el TPV, precios o plazos.','Hi! I’m Champi. Ask me about websites, apps, the POS, prices or timelines.')
+  '¡Hola! Soy Champi. Pregúntame por webs, apps, el TPV, plazos o cómo cotizar.','Hi! I’m Champi. Ask me about websites, apps, the POS, timelines or getting a quote.')
 a('gracias',['gracias','muchas gracias','genial','perfecto','thanks','thank you','great','awesome'],
   '¡A ti! Si quieres seguir, escríbenos por WhatsApp al '+WA+' y lo vemos con calma.','You’re welcome! If you want to go further, message us on WhatsApp at '+WA+' and we’ll take it from there.')
 a('adios',['adios','chao','hasta luego','nos vemos','bye','goodbye','see you'],
@@ -48,15 +48,15 @@ a('web',['web','pagina web','sitio web','pagina','website','site','webpage'],
 a('landing',['landing','una sola pagina','pagina de aterrizaje','one page','landing page','single page'],
   'Una landing es una web de una sola página para presentar tu negocio y que te contacten, como la de Amieva Cleaning Service. Suele estar en unas 2 semanas.','A landing page is a one-page site to present your business and get people to contact you, like Amieva Cleaning Service’s. It usually takes about 2 weeks.')
 a('tienda',['tienda online','tienda virtual','ecommerce','e-commerce','vender por internet','vender online','carrito','online store','sell online','shop'],
-  'Sí, hacemos tiendas online a medida. Una tienda va de US$ 3.000 a 6.000 según lo que necesites, y suele estar en unas 6 semanas.','Yes, we build custom online stores. A store runs US$ 3,000–6,000 depending on what you need, and usually takes about 6 weeks.')
+  'Sí, hacemos tiendas online a medida, y suelen estar en unas 6 semanas. Te la cotizamos según lo que necesites.','Yes, we build custom online stores, and they usually take about 6 weeks. We quote yours based on what you need.')
 a('corporativa',['corporativa','web de empresa','web corporativa','varias paginas','business site','company website','corporate'],
-  'Una web corporativa tiene hasta 8 páginas para presentar tu empresa, servicios y contacto. Va de US$ 1.500 a 3.000 y suele estar en unas 4 semanas.','A business site has up to 8 pages to present your company, services and contact. It runs US$ 1,500–3,000 and usually takes about 4 weeks.')
+  'Una web corporativa tiene hasta 8 páginas para presentar tu empresa, servicios y contacto, y suele estar en unas 4 semanas.','A business site has up to 8 pages to present your company, services and contact, and usually takes about 4 weeks.')
 a('rediseno',['redisenar','rediseno','renovar mi web','rehacer mi web','mejorar mi web','ya tengo web','web vieja','actualizar mi web','redesign','redo my website','improve my website','old website','already have a website'],
   'Sí, también rehacemos webs que ya existen: empezamos viendo qué quieres conseguir y qué no funciona hoy. Escríbenos por WhatsApp con el enlace de tu web.','Yes, we also rebuild existing websites: we start by looking at what you want to achieve and what isn’t working today. Message us on WhatsApp with your site’s link.')
 a('app',['app','app para celular','aplicacion para celular','celular','aplicacion','aplicacion movil','app movil','apps','application','mobile app'],
   'Hacemos apps para Android e iPhone, de negocio o de entretenimiento, con su ficha en las tiendas. Mira Archivum y Fendaria en Proyectos.','We build Android and iPhone apps, for business or entertainment, including their store listings. Check out Archivum and Fendaria in Projects.')
 a('android_ios',['android y iphone','android e iphone','las dos plataformas','ambas','ios y android','both platforms','android and iphone','android and ios'],
-  'Sí, podemos hacer tu app para Android y para iPhone a la vez. Las dos juntas van de US$ 8.000 a 16.000 y suelen estar en unas 10 semanas.','Yes, we can build your app for both Android and iPhone. Both together run US$ 8,000–16,000 and usually take about 10 weeks.')
+  'Sí, podemos hacer tu app para Android y para iPhone a la vez, y suele estar en unas 10 semanas.','Yes, we can build your app for both Android and iPhone, and it usually takes about 10 weeks.')
 a('publicar_tienda',['google play','app store','publicar la app','subir la app','tiendas de apps','publish the app','play store','store listing'],
   'Nos encargamos de publicar tu app en Google Play y, si la quieres en iPhone, en la App Store, con su ficha preparada.','We take care of publishing your app on Google Play and, if you want it on iPhone, the App Store, with its listing ready.')
 a('tpv',['tpv','punto de venta','sistema para restaurante','software para restaurante','kiosco','pos','point of sale','restaurant software'],
@@ -66,23 +66,23 @@ a('medida',['a medida','software a medida','sistema a medida','herramienta inter
 a('diseno',['diseno','logo','marca','branding','identidad','prototipo','ui','ux','design','brand','prototype'],
   'Hacemos diseño de marca, pantallas y prototipos antes de programar, para que veas tu producto y lo cambies cuando todavía es barato.','We do brand, screen and prototype design before coding, so you can see your product and change it while it’s still cheap.')
 a('seo',['seo','google','posicionamiento','salir en google','aparecer en google','buscadores','search engine','rank on google'],
-  'Sí, podemos dejar tu web lista para Google con un SEO inicial (desde unos US$ 300). Para campañas continuas, cuéntaselo al equipo.','Yes, we can get your site ready for Google with initial SEO (from about US$ 300). For ongoing campaigns, tell the team.')
+  'Sí, podemos dejar tu web lista para Google con un SEO inicial. Para campañas continuas, cuéntaselo al equipo.','Yes, we can get your site ready for Google with initial SEO. For ongoing campaigns, tell the team.')
 a('multidioma',['varios idiomas','multidioma','bilingue','dos idiomas','traducir mi web','multilingual','bilingual','two languages'],
-  'Sí, hacemos webs y apps en varios idiomas; en la calculadora es un extra desde unos US$ 300. Althaya, por ejemplo, está en inglés y en español.','Yes, we build multilingual sites and apps; in the calculator it’s an extra from about US$ 300. Althaya, for example, is in English and Spanish.')
+  'Sí, hacemos webs y apps en varios idiomas. Althaya, por ejemplo, está en inglés y en español.','Yes, we build multilingual sites and apps. Althaya, for example, is in English and Spanish.')
 a('reservas',['reservas','citas','agenda','reservar','booking','appointments','schedule'],
-  'Sí, podemos añadir reservas o citas a tu web; en la calculadora es un extra desde unos US$ 500.','Yes, we can add bookings or appointments to your site; in the calculator it’s an extra from about US$ 500.')
+  'Sí, podemos añadir reservas o citas a tu web.','Yes, we can add bookings or appointments to your site.')
 a('blog',['blog','gestor de contenidos','cms','editar yo mismo','actualizar yo mismo','edit it myself','content manager'],
-  'Sí, podemos añadir un blog o un gestor para que actualices tus contenidos; en la calculadora es un extra desde unos US$ 300.','Yes, we can add a blog or a content manager so you can update your content; in the calculator it’s an extra from about US$ 300.')
+  'Sí, podemos añadir un blog o un gestor para que actualices tus contenidos.','Yes, we can add a blog or a content manager so you can update your content.')
 a('pagos',['pagos','pasarela','cobrar online','pagar con tarjeta en la web','pagos en la app','payments','payment gateway','charge online'],
-  'Sí, podemos integrar pagos en tu tienda o en tu app; en la calculadora, los pagos dentro de una app son un extra desde unos US$ 1.200.','Yes, we can integrate payments in your store or app; in the calculator, in-app payments are an extra from about US$ 1,200.')
+  'Sí, podemos integrar pagos en tu tienda o en tu app.','Yes, we can integrate payments in your store or app.')
 a('login',['login','usuarios','registro','iniciar sesion','cuentas de usuario','users','sign up','accounts'],
-  'Sí, tu app puede tener usuarios con registro e inicio de sesión; es un extra desde unos US$ 800.','Yes, your app can have users with sign-up and login; it’s an extra from about US$ 800.')
+  'Sí, tu app puede tener usuarios con registro e inicio de sesión.','Yes, your app can have users with sign-up and login.')
 a('notificaciones',['notificaciones','push','avisos','notifications','alerts'],
-  'Sí, podemos añadir notificaciones a tu app; es un extra desde unos US$ 500.','Yes, we can add notifications to your app; it’s an extra from about US$ 500.')
+  'Sí, podemos añadir notificaciones a tu app.','Yes, we can add notifications to your app.')
 a('integraciones',['integrar','integracion','conectar con','api','otras herramientas','integration','connect with','other tools'],
-  'Sí, podemos conectar tu sistema con otras herramientas que ya uses; es un extra desde unos US$ 800. Cuéntale al equipo cuáles son.','Yes, we can connect your system with other tools you already use; it’s an extra from about US$ 800. Tell the team which ones.')
+  'Sí, podemos conectar tu sistema con otras herramientas que ya uses. Cuéntale al equipo cuáles son.','Yes, we can connect your system with other tools you already use. Tell the team which ones.')
 a('mantenimiento',['mantenimiento','soporte','despues de publicar','actualizaciones','arreglos','maintenance','support','after launch','updates'],
-  'Después de publicar seguimos contigo: mantenimiento, mejoras y soporte. En el TPV el mantenimiento son US$ 39 al mes por local; para webs y apps lo acordamos contigo.','After launch we stay with you: maintenance, improvements and support. For the POS it’s US$ 39 a month per location; for sites and apps we agree it with you.')
+  'Después de publicar seguimos contigo: mantenimiento, mejoras y soporte. Lo acordamos contigo en la propuesta.','After launch we stay with you: maintenance, improvements and support. We agree it with you in the proposal.')
 a('hosting',['hosting','alojamiento','dominio','servidor','donde se aloja','domain','server','host'],
   'Nosotros publicamos la web en tu dominio. Para los costes de dominio y alojamiento en tu caso, pregúntale al equipo por WhatsApp.','We publish the site on your domain. For domain and hosting costs in your case, ask the team on WhatsApp.')
 a('redes_lumen',['redes','redes sociales','instagram','tiktok','insta','tienen redes','seguirlos','los sigo','social media','follow you','your instagram','your tiktok'],
@@ -95,27 +95,27 @@ a('juegos',['videojuego','videojuegos','juego para mi','hacer un juego','video g
 # ---------- precios ----------
 P='price'
 a('precio_general',['precio','precios','cuanto cuesta','cuanto vale','cuanto cobran','costo','tarifa','presupuesto','cotizacion','cotizar','price','prices','cost','how much','quote','rates'],
-  'Depende de lo que necesites: una landing va de US$ 600 a 1.200, una web corporativa de 1.500 a 3.000 y una app desde unos US$ 5.000. La calculadora de la página te da el rango al momento.','It depends on what you need: a landing page is US$ 600–1,200, a business site 1,500–3,000 and an app from about US$ 5,000. The calculator on this page gives you the range instantly.',P)
+  'Cada proyecto lo cotizamos a tu medida. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote every project to fit what you need. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_web',['web','pagina','sitio','website','site'],
-  'Una landing va de US$ 600 a 1.200, una web corporativa de 1.500 a 3.000 y una tienda online de 3.000 a 6.000. Los extras se suman; la calculadora te da el total.','A landing page is US$ 600–1,200, a business site 1,500–3,000 and an online store 3,000–6,000. Extras add on; the calculator gives you the total.',P)
+  'Cada web la cotizamos a tu medida: una landing suele estar en 2 semanas, una corporativa en 4 y una tienda en 6. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote every site to fit what you need: a landing usually takes 2 weeks, a business site 4 and a store 6. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_landing',['landing','una pagina','one page'],
-  'Una landing de una página va de US$ 600 a 1.200, sin impuestos.','A one-page landing runs US$ 600–1,200, before taxes.',P)
+  'Una landing de una página suele estar en unas 2 semanas. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','A one-page landing usually takes about 2 weeks. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_tienda',['tienda','tienda online','tienda virtual','online store','ecommerce','store','shop'],
-  'Una tienda online va de US$ 3.000 a 6.000 según los productos y extras que necesites.','An online store runs US$ 3,000–6,000 depending on the products and extras you need.',P)
+  'Una tienda online la cotizamos según los productos y extras que necesites. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote an online store based on the products and extras you need. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_corporativa',['corporativa','empresa','business site','corporate'],
-  'Una web corporativa de hasta 8 páginas va de US$ 1.500 a 3.000.','A business site of up to 8 pages runs US$ 1,500–3,000.',P)
+  'Una web corporativa de hasta 8 páginas suele estar en unas 4 semanas. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','A business site of up to 8 pages usually takes about 4 weeks. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_app',['app','app movil','aplicacion movil','mobile app','aplicacion','android','iphone','ios','application'],
-  'Una app para Android o para iPhone va de US$ 5.000 a 10.000, y para los dos de 8.000 a 16.000. Usuarios, pagos o notificaciones se suman como extras.','An app for Android or iPhone runs US$ 5,000–10,000, and for both 8,000–16,000. Users, payments or notifications add on as extras.',P)
+  'Una app la cotizamos según para qué móviles sea y qué lleve: usuarios, pagos, notificaciones. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote an app based on which phones it’s for and what it includes: users, payments, notifications. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_tpv',['tpv','kiosco','restaurante','pos','local','locales','sede','sedes'],
-  'El TPV va de US$ 500 a 900 para 1 local, de 800 a 1.400 para 2 y de 1.200 a 2.200 para 3 o más, más US$ 39 al mes por local. Kiosco, pantalla de cocina o impresoras se suman como extras.','The POS runs US$ 500–900 for 1 location, 800–1,400 for 2 and 1,200–2,200 for 3 or more, plus US$ 39 a month per location. Kiosk, kitchen display or printers add on as extras.',P)
+  'El TPV lo cotizamos según cuántos locales tengas y si quieres kiosco, pantalla de cocina o impresoras. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote the POS based on how many locations you have and whether you want a kiosk, kitchen display or printers. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_medida',['medida','saas','plataforma','herramienta','sistema','software','platform','tool'],
-  'Una herramienta interna a medida va de US$ 2.000 a 5.000 y una plataforma o SaaS de 8.000 a 25.000, según lo que lleve.','A custom internal tool runs US$ 2,000–5,000 and a platform or SaaS 8,000–25,000, depending on the features.',P)
+  'Una herramienta o plataforma a medida la cotizamos según lo que lleve. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','We quote a custom tool or platform based on its features. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('precio_mensual',['mensual','al mes','mensualidad','cuota','suscripcion','monthly','per month','subscription','fee'],
-  'El TPV tiene una cuota de US$ 39 al mes por local. Para webs y apps no hay cuota obligatoria: el mantenimiento lo acordamos contigo.','The POS has a fee of US$ 39 a month per location. Sites and apps have no mandatory fee: we agree maintenance with you.')
+  'Si hay cuota de mantenimiento, te la explicamos en la propuesta por escrito, antes de empezar. Escríbenos por WhatsApp al '+WA+' o usa el formulario y te enviamos la propuesta por escrito, sin compromiso.','If there’s a maintenance fee, we explain it in the written proposal before we start. Message us on WhatsApp at '+WA+' or use the form and we’ll send you a written proposal, no commitment.',P)
 a('impuestos',['impuestos','iva','incluye iva','con impuestos','taxes','tax','vat'],
-  'Los precios de la web son orientativos, en dólares y sin impuestos. El precio final, con todo incluido, te lo damos por escrito antes de empezar.','The prices on the site are estimates, in US dollars and before taxes. We give you the final price, all included, in writing before we start.')
+  'En la propuesta por escrito te damos el precio final, con todo incluido, antes de empezar.','In the written proposal we give you the final price, all included, before we start.')
 a('moneda',['dolares','pesos','euros','moneda','usd','cop','currency','dollars'],
-  'Los precios están en dólares estadounidenses (USD). Si prefieres otra moneda, coméntalo con el equipo al pedir la propuesta.','Prices are in US dollars (USD). If you prefer another currency, mention it to the team when you ask for a proposal.')
+  'Te cotizamos en la moneda que prefieras; coméntalo con el equipo al pedir la propuesta.','We can quote you in the currency you prefer; mention it to the team when you ask for a proposal.')
 a('pago_forma',['forma de pago','como se paga','metodos de pago','anticipo','pago por adelantado','cuotas','plazos de pago','formas de pago','medios de pago','como pagar','como pago','pagar','financiacion','payment methods','how do i pay','deposit','installments'],
   'La forma de pago la acordamos contigo en la propuesta por escrito. Escríbenos por WhatsApp al '+WA+' y te lo explicamos.','We agree how payment works with you in the written proposal. Message us on WhatsApp at '+WA+' and we’ll explain.')
 a('descuento',['descuento','oferta','promocion','mas barato','rebaja','discount','offer','cheaper','deal'],
@@ -123,7 +123,7 @@ a('descuento',['descuento','oferta','promocion','mas barato','rebaja','discount'
 a('presupuesto_gratis',['presupuesto gratis','sin compromiso','cobran por el presupuesto','cotizacion gratis','free quote','no commitment'],
   'Sí: la propuesta es sin compromiso. Nos cuentas tu idea y te enviamos por escrito qué haremos, cuánto cuesta y cuándo estará.','Yes: the proposal comes with no commitment. You tell us your idea and we send you in writing what we’ll do, what it costs and when it’ll be ready.')
 a('calculadora',['calculadora','calcular','como calculo','simulador','calculator','estimate'],
-  'En la sección «Calcula tu proyecto» eliges qué quieres construir, el tamaño y los extras, y ves al momento un precio orientativo y el plazo. Luego puedes enviarlo por WhatsApp o por el formulario.','In “Price your project” you choose what to build, the size and the extras, and you instantly see an estimated price and timeline. Then you can send it on WhatsApp or through the form.')
+  'En la sección «Cuéntanos qué necesitas» eliges qué quieres construir, el tamaño y los extras, y ves el plazo estimado. Luego lo envías por WhatsApp o por el formulario y te cotizamos sin compromiso.','In “Tell us what you need” you choose what to build, the size and the extras, and see the estimated timeline. Then you send it on WhatsApp or through the form and we quote it with no commitment.')
 
 # ---------- plazos ----------
 Tm='time'
@@ -170,7 +170,7 @@ a('tpv_verifactu',['verifactu','compliant','comply','cumple','cumplen','hacienda
 a('tpv_dispositivo',['tablet','ipad','que equipo necesito','hardware','ordenador','dispositivo','device','computer','what equipment'],
   'Para saber qué equipo necesitas en tu local (pantallas, tablets o impresoras), cuéntale al equipo cómo es por WhatsApp al '+WA+'.','To find out what equipment your place needs (screens, tablets or printers), tell the team about it on WhatsApp at '+WA+'.')
 a('tpv_domicilio',['domicilio','delivery','para llevar','recoger','pickup','takeaway'],
-  'Sí, podemos añadir pedidos para recoger a tu TPV; en la calculadora es un extra desde unos US$ 600.','Yes, we can add pickup orders to your POS; in the calculator it’s an extra from about US$ 600.')
+  'Sí, podemos añadir pedidos para recoger a tu TPV.','Yes, we can add pickup orders to your POS.')
 a('tpv_otros',['bar','cafeteria','panaderia','pizzeria','tienda fisica','otro negocio','cafe','bakery','shop'],
   'El TPV nació para un restaurante, pero lo adaptamos a otros negocios. Cuéntale al equipo el tuyo por WhatsApp.','The POS was born for a restaurant, but we adapt it to other businesses. Tell the team about yours on WhatsApp.')
 
