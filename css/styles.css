@@ -869,3 +869,25 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 [data-theme="light"] .project-name { letter-spacing: -0.02em; }
 [data-theme="light"] .voice blockquote p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
 [data-theme="light"] .voice figcaption { padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ================= DIRECCIÓN «NOCHE DEL FAROL» (dic 2026) =================
+   La web abre de noche, con el farol (lo propio del estudio), y el negocio va primero: servicios y proyectos
+   antes que Fendaria. Servicios como lista con filetes dorados y tarjetas planas, como en el modo claro. */
+html:not([data-theme="light"]) .svc { gap: 0 clamp(24px, 4vw, 64px); grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(232, 182, 76, .55); }
+html:not([data-theme="light"]) .svc li,
+html:not([data-theme="light"]) .svc li:hover {
+  grid-template-columns: minmax(0, 13ch) minmax(0, 1fr); gap: 4px 24px; align-items: baseline;
+  padding: 22px 0; border-radius: 0; background: none; transform: none; border-bottom: 1px solid rgba(242, 239, 233, .1);
+}
+html:not([data-theme="light"]) .svc-word { font-size: 1.15rem; letter-spacing: .03em; }
+html:not([data-theme="light"]) .project, html:not([data-theme="light"]) .voice { border-radius: 8px; box-shadow: 0 0 0 1px rgba(242, 239, 233, .07); }
+html:not([data-theme="light"]) .project-main { border-radius: 4px; }
+html:not([data-theme="light"]) .btn { border-radius: 6px; }
+html:not([data-theme="light"]) .btn:hover { transform: none; }
+html:not([data-theme="light"]) .hero-lede { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); max-width: 30ch; }
+@media (max-width: 900px) {
+  html:not([data-theme="light"]) .svc { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  html:not([data-theme="light"]) .svc li, html:not([data-theme="light"]) .svc li:hover { grid-template-columns: minmax(0, 1fr); }
+}
