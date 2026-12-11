@@ -810,7 +810,7 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 }
 [data-theme="light"] .hero-kicker { display: block; margin-bottom: 20px; font-size: 15px; font-weight: 600; color: var(--muted); }
 [data-theme="light"] .hero-lede {
-  max-width: 17ch; margin: 0; font: 700 clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem)/1.04 var(--display); letter-spacing: -0.03em;
+  max-width: 20ch; margin: 0; font: 700 clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem)/1.06 var(--display); letter-spacing: -0.03em;
 }
 [data-theme="light"] .hero-fact { max-width: 44ch; margin-top: 20px; font-size: 1.125rem; }
 [data-theme="light"] .hero-actions { justify-content: flex-start; margin-top: 32px; }

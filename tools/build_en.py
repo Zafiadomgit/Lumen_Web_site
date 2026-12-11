@@ -65,7 +65,7 @@ PAIRS = [
     ('<p class="hero-fact">Diseño y código propios, sin plantillas, del primer boceto a la tienda de apps.</p>',
      '<p class="hero-fact">Our own design and code, no templates, from the first sketch to the app store.</p>'),
     ('<!-- modo claro: trabajo real en la portada, no una ilustración -->', '<!-- light mode: real work on the front page, not an illustration -->'),
-    ('alt="Kiosco de California con la carta y el pedido al lado"', 'alt="California’s kiosk with the menu and the order alongside"'),
+    ('alt="Pantalla de inicio del kiosco de California"', 'alt="Start screen of California’s kiosk"'),
     ('alt="Web de Vitrales Perafán en un celular"', 'alt="Vitrales Perafán’s website on a phone"'),
     ('<figcaption>Dos trabajos nuestros: el kiosco de California y la web de Vitrales Perafán.</figcaption>',
      '<figcaption>Two of our projects: California’s kiosk and Vitrales Perafán’s website.</figcaption>'),
