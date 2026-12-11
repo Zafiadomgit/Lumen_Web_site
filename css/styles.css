@@ -828,7 +828,7 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
   [data-theme="light"] .hero { grid-template-columns: minmax(0, 1fr); }
   [data-theme="light"] .hero-copy { padding-right: var(--m); margin-top: 48px; }
   [data-theme="light"] .hero-shot { grid-row: 3; grid-column: 1; margin: 48px var(--m) 0; }
-  [data-theme="light"] .hero-shot-phone { left: auto; right: -2%; bottom: -6%; width: 24%; }
+  [data-theme="light"] .hero-shot-phone { left: auto; right: 3%; bottom: -6%; width: 24%; }
   [data-theme="light"] .hero-shot figcaption { padding-left: 0; max-width: 70%; }
 }
 @media (max-width: 680px) {
