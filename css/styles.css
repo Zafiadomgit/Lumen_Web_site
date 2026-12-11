@@ -869,3 +869,6 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
 [data-theme="light"] .project-name { letter-spacing: -0.02em; }
 [data-theme="light"] .voice blockquote p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; }
 [data-theme="light"] .voice figcaption { padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* sin precios a la vista (dic 2026): el resultado de la calculadora invita a pedir cotización */
+.calc-price--text { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.01em; line-height: 1.15; }
