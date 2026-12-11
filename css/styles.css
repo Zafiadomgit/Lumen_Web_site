@@ -499,6 +499,11 @@ main, .footer, .hero { position: relative; z-index: 2; }
 .legal-page ul { padding-left: 20px; list-style: disc; }
 .legal-page strong { color: var(--ink); }
 .legal-page .fill { color: var(--accent); }
+/* página de «solicitud enviada» (solicitud-enviada/, en/request-sent/): a ella llega el formulario cuando se envía bien */
+.sent-page .sent-lead { font-size: 19px; color: var(--ink); }
+.sent-page .sent-steps { padding-left: 22px; list-style: decimal; }
+.sent-page .sent-steps li { color: var(--muted); margin-bottom: 10px; }
+.sent-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .legal-top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--m); background: rgba(10, 9, 13, .94); }
 
 /* ================= ENTRADAS ================= */

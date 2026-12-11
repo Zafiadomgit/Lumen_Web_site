@@ -660,7 +660,18 @@
       fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { track('formulario'); ga('generate_lead', { tipo: d.tipo }); status.className = 'form-status is-ok'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.'); form.reset(); }
+          if (res.ok) {
+            track('formulario');
+            status.className = 'form-status is-ok'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.'); form.reset();
+            // solo cuando el envío salió bien se pasa a la página de confirmación (Google la usa para medir solicitudes).
+            // Con cookies aceptadas se espera a que GA4 confirme el evento, como mucho 1 s; sin ellas se va al momento.
+            var sentUrl = LANG === 'en' ? '/en/request-sent/' : '/solicitud-enviada/', gone = false;
+            var goSent = function () { if (gone) return; gone = true; location.assign(sentUrl); };
+            if (window.lumenConsent && window.lumenConsent.granted()) {
+              ga('generate_lead', { tipo: d.tipo, event_callback: goSent, event_timeout: 1000 });
+              setTimeout(goSent, 1200);
+            } else goSent();
+          }
           else { status.className = 'form-status is-err'; status.textContent = T('No se pudo enviar desde la web: abrimos tu correo con el mensaje listo.', 'It could not be sent from the site: we are opening your email app with the message ready.'); mailFallback(d); }
         })
         .catch(function () { status.className = 'form-status is-err'; status.textContent = T('Sin conexión con el servidor: abrimos tu correo con el mensaje listo.', 'No connection to the server: we are opening your email app with the message ready.'); mailFallback(d); })
