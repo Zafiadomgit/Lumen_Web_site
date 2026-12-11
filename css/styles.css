@@ -876,7 +876,7 @@ h1, h2, h3, .hero-lede, .project-lede, .voice blockquote p { text-wrap: balance;
    en lugar del círculo con degradado. */
 html[data-theme="light"] {
   --bg: #ebeae6; --surface: #f4f3ef; --surface-2: #e2e0da; --surface-3: #d8d5cd;
-  --ink: #0a090d; --muted: #4a463f; --line: #d3cfc6; --gold-text: #85600f;
+  --ink: #0a090d; --muted: #4a463f; --line: #d3cfc6; --gold-text: #85600f; --accent: #e8b64c;
   --display: "Cinzel", "Trajan Pro", Georgia, serif;
   --text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -921,3 +921,10 @@ html[data-theme="light"] {
 [data-theme="light"] .project, [data-theme="light"] .voice, [data-theme="light"] .calc-result, [data-theme="light"] .device { border-radius: 6px; }
 [data-theme="light"] .project-main, [data-theme="light"] .hero-shot-main { border-radius: 4px; }
 [data-theme="light"] .filters, [data-theme="light"] .filters button, [data-theme="light"] .lang, [data-theme="light"] .theme-btn, [data-theme="light"] .chip span { border-radius: 6px; }
+[data-theme="light"] .btn--wa { background: #1f8f4e; color: #fff; } /* verde de WhatsApp, solo en su botón (guía de marca) */
+[data-theme="light"] .btn--wa:hover { background: #18783f; }
+[data-theme="light"] .hero-kicker { text-wrap: balance; }
+@media (max-width: 600px) {
+  [data-theme="light"] .hero-lede { font-size: 1.65rem; line-height: 1.2; }
+  [data-theme="light"] .h-xl { font-size: 1.75rem; }
+}
