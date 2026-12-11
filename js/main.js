@@ -224,10 +224,10 @@
       var summary;
       if (LANG === 'en') {
         var whatEn = { web: 'a website: ', app: 'an app for ', tpv: 'an ordering system for ', custom: 'a custom build: ' }[state.type] + L(z.n);
-        summary = 'Hi Lumen Studio, I would like a quote for ' + whatEn + (ex.length ? ', with ' + ex.map(function (x) { return L(x.n).toLowerCase(); }).join(', ') : '') + '.\n' + meta + ' according to your site.';
+        summary = 'Hi Lumen Studio, I would like a quote for ' + whatEn + (ex.length ? ', with ' + ex.map(function (x) { return L(x.n).toLowerCase(); }).join(', ') : '') + '.' + (weeks ? '\n' + meta + ' according to your site.' : '');
       } else {
         var what = { web: 'una web: ', app: 'una app para ', tpv: 'un sistema de pedidos para ', custom: 'un desarrollo a medida: ' }[state.type] + lc(L(z.n));
-        summary = 'Hola Lumen Studio, me gustaría cotizar ' + what + (ex.length ? ', con ' + ex.map(function (x) { return lc(L(x.n)); }).join(', ') : '') + '.\n' + meta + ', según la web.';
+        summary = 'Hola Lumen Studio, me gustaría cotizar ' + what + (ex.length ? ', con ' + ex.map(function (x) { return lc(L(x.n)); }).join(', ') : '') + '.' + (weeks ? '\n' + meta + ', según la web.' : '');
       }
       $('calcWa').href = WA + '?text=' + encodeURIComponent(summary);
       if ($('cfType')) $('cfType').value = c.form;
