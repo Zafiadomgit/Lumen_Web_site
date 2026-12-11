@@ -1002,10 +1002,10 @@ html[data-theme="light"] {
 .cinta-row { display: flex; align-items: center; }
 .cinta span {
   padding: .06em .42em .2em; white-space: nowrap; font: 800 clamp(2.2rem, 1rem + 5vw, 6rem)/1 var(--text); letter-spacing: -0.04em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(10, 9, 13, .32);
+  color: rgba(10, 9, 13, .13); /* sin contorno: con letra variable el trazo dibuja las uniones por dentro */
 }
-:root:not([data-theme="light"]) .cinta span { -webkit-text-stroke-color: rgba(242, 239, 233, .32); }
-.cinta span:nth-of-type(odd) { -webkit-text-stroke: 0; background: var(--fuego); -webkit-background-clip: text; background-clip: text; } /* taste-skill-ignore */
+:root:not([data-theme="light"]) .cinta span { color: rgba(242, 239, 233, .16); }
+.cinta span:nth-of-type(odd) { color: transparent; background: var(--fuego); -webkit-background-clip: text; background-clip: text; } /* taste-skill-ignore */
 .cinta i { flex: none; width: .5em; height: .5em; font-size: clamp(1.2rem, .6rem + 2vw, 2.6rem); transform: rotate(45deg); background: var(--brasa); box-shadow: 0 0 18px var(--brasa-luz); }
 
 /* --- títulos de sección XXL (la línea dorada de «Farol en papel» sobra con este tamaño) --- */
