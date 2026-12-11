@@ -1,17 +1,19 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/travels",
-      "destination": "https://lumentravels.vercel.app/travels"
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/travels/:path*",
-      "destination": "https://lumentravels.vercel.app/travels/:path*"
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
     {
-      "source": "/((?!travels(?:/|$)).*)",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

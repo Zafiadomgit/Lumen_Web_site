@@ -188,7 +188,6 @@ main, .footer, .hero { position: relative; z-index: 2; }
 .project-body { display: grid; gap: 12px; padding: 8px 16px 8px 0; }
 .project-kind { color: var(--accent); font-weight: 700; font-size: 15px; }
 .project-tag { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; vertical-align: 1px; }
-.project--travels .project-main img { object-position: center; }
 .project-name { font: 600 var(--t-l)/1.15 var(--display); }
 .project-lede { font-size: 19px; font-weight: 600; }
 .case-facts { display: grid; gap: 10px; margin: 4px 0 0; }
