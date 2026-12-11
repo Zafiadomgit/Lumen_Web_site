@@ -14,6 +14,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   doc.classList.add('vivo');
+  // los paneles con scroll propio (el chat de Champi) se mueven con la rueda sin que el scroll suave los tape
+  Array.prototype.forEach.call(document.querySelectorAll('#champiLog, .champi-chat'), function (el) { el.setAttribute('data-lenis-prevent', ''); });
 
   /* ---------- texto partido: palabras o letras envueltas para animarlas (el texto se lee igual) ---------- */
   var split = function (el, mode) {
@@ -60,12 +62,14 @@
   prog.className = 'avance'; prog.setAttribute('aria-hidden', 'true');
   document.body.appendChild(prog);
 
-  /* ---------- brasas en 3D (WebGL), solo de noche, cuando el navegador queda libre ---------- */
+  /* ---------- brasas en 3D (WebGL), de día y de noche, cuando el navegador queda libre ---------- */
   var brasas = null, canvas = null, lamp = document.getElementById('lamp');
   var heroP = 0;
   var lampCenter = function () {
-    if (!lamp || !canvas) return [0, 0];
-    var c = canvas.getBoundingClientRect(), l = lamp.getBoundingClientRect();
+    if (!canvas) return [0, 0];
+    var target = lamp && lamp.offsetWidth ? lamp : document.querySelector('.hero-shot');
+    if (!target) return [0, 0];
+    var c = canvas.getBoundingClientRect(), l = target.getBoundingClientRect();
     var x = l.left + l.width / 2 - c.left, y = l.top + l.height * 0.55 - c.top;
     return [x / c.width * 2 - 1, -(y / c.height * 2 - 1)];
   };
@@ -130,11 +134,7 @@
   gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
   /* ---------- portada: el título entra palabra a palabra y se va con el scroll ---------- */
-  var ledeWords = split(lede, 'words');
-  if (ledeWords.length) {
-    gsap.from(ledeWords, { yPercent: 115, rotate: 4, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06, delay: 0.15 });
-  }
-  gsap.from('.hero-fact, .hero-actions, .hero-slogan, .hero-title', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.55 });
+  // el título de la portada no entra animado: ya está pintado cuando llegan los scripts y desaparecería un momento
   if (hero) {
     ST.create({
       trigger: hero, start: 'top top', end: 'bottom top', scrub: true,

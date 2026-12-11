@@ -937,8 +937,8 @@ html[data-theme="light"] {
    que importa. Cinzel queda para la marca. Sin JS o con «reducir movimiento» todo se ve igual, solo que quieto.
    Las reglas van con :root:root para pesar más que las de los bloques anteriores, en los dos modos. */
 :root {
-  --fuego: linear-gradient(100deg, #b8791a 0%, #d9822b 32%, #e8590c 64%, #d6336c 100%);
-  --brasa: #e8590c;
+  --fuego: linear-gradient(100deg, #8a5a0c 0%, #a3520c 50%, #b4470c 100%); /* sobre papel, legible (≥ 4,5:1) */
+  --brasa: #c2500c;
   --brasa-luz: rgba(232, 89, 12, .45);
 }
 :root:not([data-theme="light"]) {
@@ -956,10 +956,13 @@ html[data-theme="light"] {
 }
 :root:root .hero-top { grid-column: 1 / -1; }
 :root:root .hero-copy { grid-row: 2; grid-column: 1; text-align: left; margin: 0; padding: 0 0 0 var(--m); }
-:root:root .hero-stage { display: grid; grid-row: 2; grid-column: 2; padding-right: var(--m); }
-:root:root .hero-shot { display: none; }
+:root:not([data-theme="light"]) .hero-stage { display: grid; grid-row: 2; grid-column: 2; padding-right: var(--m); }
+:root:not([data-theme="light"]) .hero-shot { display: none; }
+/* de día manda el trabajo real: el kiosco de California y la web de Vitrales Perafán; las brasas pasan por detrás */
+[data-theme="light"] .hero-stage { display: none; }
+:root:root[data-theme="light"] .hero-shot { display: block; grid-row: 2; grid-column: 2; margin: 0 var(--m) 0 0; position: relative; z-index: 1; }
 :root:root .hero-kicker {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(18px, 2.5vw, 32px);
+  display: inline-flex; align-items: center; gap: 10px; margin: clamp(20px, 3vw, 40px) 0 clamp(18px, 2.5vw, 32px);
   font: 600 .95rem/1.3 var(--text); letter-spacing: .02em; color: var(--muted);
 }
 :root:root .hero-kicker::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--brasa); box-shadow: 0 0 14px 2px var(--brasa-luz); }
@@ -1031,8 +1034,9 @@ html[data-theme="light"] {
   display: block; padding-bottom: .14em; margin-bottom: -.14em; font: 800 clamp(2rem, .8rem + 4.4vw, 5.4rem)/1 var(--text); letter-spacing: -0.04em;
   color: var(--ink); transition: transform .6s var(--ease), color .3s ease;
 }
-:root:root .svc li:hover .svc-word {
-  transform: translateX(.18em); color: transparent; background: var(--fuego); -webkit-background-clip: text; background-clip: text; /* taste-skill-ignore */
+:root:root .svc li:hover .svc-word { transform: translateX(.18em); color: var(--gold-text, #85600f); }
+:root:root:not([data-theme="light"]) .svc li:hover .svc-word {
+  color: transparent; background: var(--fuego); -webkit-background-clip: text; background-clip: text; /* taste-skill-ignore */
 }
 :root:root .svc-fact { font-size: clamp(1rem, .9rem + .3vw, 1.15rem); }
 
@@ -1041,16 +1045,24 @@ html[data-theme="light"] {
 .mecha { position: absolute; top: 0; bottom: 0; left: calc(var(--m) * .5); width: 2px; background: linear-gradient(#e8b64c, var(--brasa) 60%, rgba(214, 51, 108, 0)); transform-origin: top; transform: scaleY(0); pointer-events: none; }
 
 /* --- barra de avance --- */
+[data-theme="light"] .avance { display: none; } /* de día, sobrio */
 .avance { position: fixed; z-index: 120; left: 0; right: 0; top: 0; height: 2px; transform: scaleX(0); transform-origin: left; pointer-events: none; background: linear-gradient(90deg, #e8b64c, var(--brasa), #d6336c); }
 
 /* --- la luz del puntero, un poco más viva de noche --- */
 html.vivo:not([data-theme="light"]) .glow { background: radial-gradient(560px circle at var(--mx) var(--my), rgba(255, 170, 70, .10), transparent 70%); } /* taste-skill-ignore: la luz del farol */
 html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
 
+/* de día, jerarquía más sobria: el título de sección manda y los servicios no compiten con él */
+:root:root[data-theme="light"] main .h-xl { font-size: clamp(2.6rem, .9rem + 5vw, 6rem); }
+:root:root[data-theme="light"] .svc-word { font-size: clamp(1.8rem, .9rem + 2.4vw, 3.25rem); }
+:root:root[data-theme="light"] .cinta span:nth-of-type(odd) { color: var(--ink); background: none; }
+
 @media (max-width: 1000px) {
   :root:root .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
   :root:root .hero-stage { grid-row: 2; grid-column: 1; padding: 24px var(--m) 8px; }
   :root:root .hero-copy { grid-row: 3; padding: 8px var(--m) 0; }
+  :root:root[data-theme="light"] .hero-copy { grid-row: 2; }
+  :root:root[data-theme="light"] .hero-shot { grid-row: 3; grid-column: 1; margin: 48px var(--m) 0; }
   :root:root .farol--hero { --s: clamp(150px, 38vw, 230px); }
   :root:root .svc li, :root:root .svc li:hover { grid-template-columns: minmax(0, 1fr); }
   [data-theme="light"] .hero::before { background: radial-gradient(circle at 50% 22%, rgba(232, 160, 60, .22) 0, rgba(235, 234, 230, 0) 60vw); }
