@@ -964,14 +964,16 @@ html[data-theme="light"] {
 }
 :root:root .hero-kicker::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--brasa); box-shadow: 0 0 14px 2px var(--brasa-luz); }
 :root:root .hero-lede {
-  font: 800 clamp(2.75rem, 1rem + 4.6vw, 6.5rem)/.98 var(--text); letter-spacing: -0.045em;
+  font: 800 clamp(2.6rem, 1rem + 4vw, 5.75rem)/.98 var(--text); letter-spacing: -0.045em;
   max-width: 13ch; margin: 0; color: var(--ink); text-wrap: balance;
 }
 :root:root .hero-lede .flame, :root:root .hero-lede .flame .wi {
   background: var(--fuego); -webkit-background-clip: text; background-clip: text; color: transparent; /* taste-skill-ignore: el fuego del farol */
 }
 :root:root .hero-fact { max-width: 46ch; margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(1rem, .9rem + .3vw, 1.15rem); }
-:root:root .hero-actions { justify-content: flex-start; margin-top: 32px; }
+:root:root .hero-actions { justify-content: flex-start; margin-top: 26px; }
+/* que Champi, que pasea por abajo, no tape los botones de la portada */
+@media (min-width: 1001px) { :root:root .hero { padding-bottom: clamp(150px, 24svh, 230px); } }
 :root:root .hero-title { font-size: clamp(24px, 2.4vw, 36px); }
 :root:root .hero-slogan { font-size: clamp(16px, 1.4vw, 20px); }
 :root:root .farol--hero { --s: clamp(200px, 21vw, 300px); }
