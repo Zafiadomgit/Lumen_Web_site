@@ -48,8 +48,9 @@
     'void main() {',
     '  vec2 c = gl_PointCoord - 0.5;',
     '  float d = length(c) * 2.0;',
-    '  float core = smoothstep(1.0, mix(0.15, 0.85, vBlur), d);',
+    '  float core = 1.0 - smoothstep(mix(0.15, 0.85, vBlur), 1.0, d);',
     '  float halo = (1.0 - smoothstep(0.0, 1.0, d)) * 0.35;',
+    '  if (d > 1.0) discard;',
     '  vec3 hot = vec3(1.0, 0.93, 0.70);',      // casi blanco
     '  vec3 gold = vec3(0.91, 0.71, 0.30);',    // #e8b64c, el oro del farol
     '  vec3 ember = vec3(1.0, 0.42, 0.16);',    // brasa

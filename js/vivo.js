@@ -78,15 +78,18 @@
       hero.insertBefore(canvas, hero.firstChild);
       try {
         brasas = window.LumenBrasas.start(canvas, { count: small ? 380 : 900, maxDpr: small ? 1 : 1.5, size: small ? 3.6 : 3.2, still: reduce, center: lampCenter });
-      } catch (e) { brasas = null; }
-      if (!brasas) { canvas.remove(); canvas = null; return; }
+      } catch (e) { brasas = null; note('error ' + (e && e.message || e).toString().slice(0, 80)); }
+      if (!brasas) { note('sin webgl'); canvas.remove(); canvas = null; return; }
+      note('on ' + canvas.width + 'x' + canvas.height);
       requestAnimationFrame(function () { canvas.classList.add('is-on'); });
     };
     if (window.LumenBrasas) { go(); return; }
     var s = document.createElement('script');
-    s.src = BASE + 'js/brasas.js?v=20261211-v1'; s.async = true; s.onload = go;
+    s.src = BASE + 'js/brasas.js?v=20261211-v2'; s.async = true; s.onload = go; s.onerror = function () { note('no carga'); };
     document.head.appendChild(s);
   };
+  var debug = /[?&]brasas=debug/.test(location.search);
+  var note = function (m) { if (debug) document.title = '[brasas: ' + m + '] ' + document.title.replace(/^\[brasas:[^\]]*\] /, ''); };
   var stopBrasas = function () { if (brasas) { brasas.stop(); brasas = null; } if (canvas) { canvas.remove(); canvas = null; } };
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 600); };
   var later = function () { idle(startBrasas, { timeout: 2500 }); };
