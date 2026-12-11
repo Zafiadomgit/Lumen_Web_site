@@ -108,7 +108,7 @@ El botón ☀️/🌙 de la barra cambia entre el estilo oscuro (el farol pixela
 
 ## Pendiente
 
-- Precios de la calculadora: en dólares (USD), en `js/main.js` (objeto `CALC`).
+- La calculadora no muestra precios (dic 2026): el cliente marca qué necesita, ve el plazo y pide cotización. Opciones y semanas en `js/main.js` (objeto `CALC`).
 
 - Páginas legales: añadir el NIT (y la matrícula de la Cámara de Comercio) cuando Lumen esté constituida.
 - Opiniones de clientes: borradores para aprobar en `docs/testimonios-borrador.md`.
