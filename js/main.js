@@ -882,7 +882,7 @@
     var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
     var esc = function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
     var FAQ = null;
-    var faqReady = fetch(BASE + 'assets/data/champi-faq.json?v=20261211-n3').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+    var faqReady = fetch(BASE + 'assets/data/champi-faq.json?v=20261211-v1').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
       .then(function (list) {
         FAQ = list.map(function (e) {
           e.re = e.k.map(function (k) { k = norm(k); return { re: new RegExp('\\b' + esc(k) + '(s|es)?\\b'), w: k.split(' ').length }; });
