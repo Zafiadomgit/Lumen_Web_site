@@ -24,7 +24,7 @@ a('adios',['adios','chao','hasta luego','nos vemos','bye','goodbye','see you'],
 
 # ---------- el estudio ----------
 a('quienes',['quienes sois','quienes son','que es lumen','que hace lumen','que hacen','a que se dedican','sobre ustedes','who are you guys','what is lumen','what do you do','about you','lumen studio'],
-  'Lumen Studio es un estudio de Bogotá que diseña y programa webs, apps y sistemas de pedidos para restaurantes y negocios. Nuestro lema: «Encendemos tus ideas».','Lumen Studio is a Bogotá studio that designs and builds websites, apps and ordering systems for restaurants and local businesses. Our motto: “We light up your ideas.”')
+  'Lumen Studio es un estudio de Bogotá que diseña y programa webs, landings, apps y software a medida para todo tipo de negocio. Y para restaurantes, un sistema de pedidos con kiosco, cocina y caja. Nuestro lema: «Encendemos tus ideas».','Lumen Studio is a Bogotá studio that designs and builds websites, landing pages, apps and custom software for any kind of business. And for restaurants, an ordering system with a kiosk, kitchen display and till. Our motto: “We light up your ideas.”')
 a('donde',['donde estan','donde estais','ubicados','ubicacion','bogota','colombia','de donde son','pais','where are you','located','based','location','city'],
   'Estamos en Bogotá, Colombia, y trabajamos en remoto con clientes de cualquier país.','We are in Bogotá, Colombia, and work remotely with clients in any country.')
 a('remoto',['remoto','a distancia','otro pais','fuera de colombia','espana','mexico','internacional','remote','another country','abroad','international','usa','australia'],
@@ -42,7 +42,7 @@ a('tecnologia',['tecnologia','tecnologias','lenguaje','react','next','javascript
 
 # ---------- servicios ----------
 a('servicios',['servicios','que ofrecen','que hacen ustedes','que pueden hacer','en que me ayudan','services','what can you do','what do you offer'],
-  'Hacemos webs, apps para Android e iPhone, sistemas de pedidos para restaurantes, software a medida y diseño de marca y pantallas, y seguimos contigo después de publicar.','We build websites, Android and iPhone apps, restaurant POS systems, custom software and brand and screen design, and we stay with you after launch.')
+  'Hacemos webs y landings, apps para Android e iPhone, software y plataformas a medida, sistemas de pedidos para restaurantes y diseño de marca y pantallas, y seguimos contigo después de publicar.','We build websites and landing pages, Android and iPhone apps, custom software and platforms, ordering systems for restaurants and brand and screen design, and we stay with you after launch.')
 a('web',['web','pagina web','sitio web','pagina','website','site','webpage'],
   'Hacemos landings, webs corporativas y tiendas online, rápidas y a medida. Mira Vitrales Perafán o Althaya en Trabajos.','We build landing pages, business sites and online stores, fast and tailor-made. Check out Vitrales Perafán or Althaya in Work.')
 a('landing',['landing','una sola pagina','pagina de aterrizaje','one page','landing page','single page'],

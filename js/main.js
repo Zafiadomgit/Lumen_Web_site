@@ -1,6 +1,8 @@
-/* Lumen Studio — interacción («Vitrina con luz», dic 2026). Movimiento mínimo.
-   1) estadísticas y origen de la visita   2) modo claro/oscuro (cambio instantáneo)   3) barra y menú
-   4) entradas suaves por sección          5) demo del sistema de pedidos (demos/tpv, se carga al tocar)
+/* Lumen Studio — interacción («Vitrina de cristal», dic 2026). Movimiento mínimo: solo al cambiar de sección.
+   1) estadísticas y origen de la visita   2) modo claro/oscuro (cambio instantáneo)
+   3) barra con el nombre de la sección actual, menú de abajo y WhatsApp flotante
+   4) entradas suaves por sección, fotos que toman color y filtros de trabajos
+   5) demo del sistema de pedidos (demos/tpv, se carga al tocar)
    6) héroes de Fendaria (/fendaria/)      7) cotiza: calculadora que rellena WhatsApp y el formulario
    8) formulario (api/contact.js, con correo de respaldo)
    9) Champi: quieto abajo a la izquierda; un toque abre el chat (preguntas guardadas, y si no, api/champi.mjs) */
@@ -73,19 +75,34 @@
   addEventListener('storage', function (e) { if (e.key === 'lumen-theme') setTheme(e.newValue === 'dark', false); });
   paintTheme();
 
-  /* ---------- 3. barra: menú en celular y WhatsApp flotante al bajar ---------- */
-  var bar = $('bar'), menuBtn = $('menuBtn'), waFloat = document.querySelector('.wa-float');
-  var setMenu = function (open) {
-    if (!bar || !menuBtn) return;
-    bar.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* ---------- 3. barra: nombre de la sección actual, menú de abajo y WhatsApp flotante ---------- */
+  // Cada sección con data-bar-title cambia el nombre del centro de la barra cuando cruza la mitad de la pantalla
+  // (transición corta; con movimiento reducido, cambio instantáneo). Si la sección lleva data-nav, se marca en el menú.
+  var barTitle = $('barTitle'), titleSpan = barTitle && barTitle.firstElementChild, titleTimer = 0;
+  if (titleSpan) titleSpan.setAttribute('data-t', titleSpan.textContent);
+  var setTitle = function (t) {
+    if (!titleSpan || !t || titleSpan.getAttribute('data-t') === t) return;
+    titleSpan.setAttribute('data-t', t);
+    clearTimeout(titleTimer);
+    if (reduce()) { titleSpan.textContent = t; titleSpan.classList.remove('is-out'); return; }
+    titleSpan.classList.add('is-out');
+    titleTimer = setTimeout(function () { titleSpan.textContent = t; titleSpan.classList.remove('is-out'); }, 160);
   };
-  if (bar && menuBtn) {
-    menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('is-open')); });
-    bar.querySelectorAll('.bar-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+  var dock = $('dock');
+  // en las páginas donde el menú ya marca la página (aria-current="page"), no se cambia la marca al bajar
+  var dockLinks = dock && !dock.querySelector('[aria-current="page"]') ? Array.prototype.slice.call(dock.querySelectorAll('[data-nav]')) : [];
+  var setNav = function (key) {
+    dockLinks.forEach(function (a) { if (a.dataset.nav === key) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-bar-title]'));
+  if (secs.length && 'IntersectionObserver' in window) {
+    var onSec = function (sec) { setTitle(sec.getAttribute('data-bar-title')); setNav(sec.getAttribute('data-nav') || ''); };
+    var secIo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) onSec(en.target); });
+    }, { rootMargin: '-45% 0px -54% 0px' }); // una franja fina en mitad de la pantalla
+    secs.forEach(function (sec) { secIo.observe(sec); });
   }
+  var waFloat = document.querySelector('.wa-float');
   if (waFloat) {
     var onScroll = function () { waFloat.classList.toggle('is-on', scrollY > innerHeight * 0.6); };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -99,6 +116,34 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add('is-in'); });
+
+  // fotos en gris: con mouse toman color al pasar por encima o al enfocar (CSS); sin mouse, cuando la tarjeta está en pantalla
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    var toneIo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.classList.toggle('is-color', en.intersectionRatio >= 0.5); });
+    }, { threshold: [0, 0.5] });
+    document.querySelectorAll('.proj, .stack-card').forEach(function (el) { toneIo.observe(el); });
+  }
+
+  // filtros de trabajos (botones con aria-pressed; sin JavaScript se ven todos)
+  var filters = $('workFilters'), workList = $('workList');
+  if (filters && workList) {
+    var fBtns = Array.prototype.slice.call(filters.querySelectorAll('button[data-filter]'));
+    var cards = Array.prototype.slice.call(workList.querySelectorAll('[data-cat]'));
+    var count = $('workCount');
+    fBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.filter, n = 0;
+        fBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          var show = f === 'all' || c.dataset.cat.split(' ').indexOf(f) >= 0;
+          c.hidden = !show; if (show) { n++; c.classList.add('is-in'); }
+        });
+        if (count) count.textContent = n === 1 ? T('Se muestra 1 trabajo', 'Showing 1 project') : T('Se muestran ' + n + ' trabajos', 'Showing ' + n + ' projects');
+        track('filtro_trabajos', { filtro: f });
+      });
+    });
+  }
 
   /* ---------- 5. demo del sistema de pedidos: el iframe solo se carga al tocar ---------- */
   var screen = $('tpvScreen'), frame = $('tpvFrame'), on = $('tpvOn');
@@ -340,7 +385,7 @@
     var FAQ = null, faqReady = null;
     var loadFaq = function () {
       if (faqReady) return faqReady;
-      faqReady = fetch('/assets/data/champi-faq.json?v=20261211-vitrina').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal1').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
         .then(function (list) {
           FAQ = list.map(function (e) {
             e.re = e.k.map(function (k) { k = norm(k); return { re: new RegExp('\\b' + esc(k) + '(s|es)?\\b'), w: k.split(' ').length }; });

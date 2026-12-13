@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina3">
+  <link rel="stylesheet" href="/css/styles.css?v=20261213-cristal1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,22 +62,24 @@
   <header class="bar" id="bar">
     <div class="bar-in">
       <a class="logo" href="/en/" aria-label="Lumen Studio, home"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
-      <nav class="bar-nav" id="barNav" aria-label="Main">
-        <a href="/en/restaurants/" aria-current="page">Restaurants</a>
-        <a href="/en/#trabajos">Work</a>
-        <a href="/en/#proceso">How we work</a>
-        <span class="bar-tools">
-          <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <a class="lang" href="/restaurantes/" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
-        </span>
-      </nav>
-      <a class="btn btn--primary btn--s bar-cta" href="#cotiza">Get a quote</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <p class="bar-title" id="barTitle" aria-hidden="true"><span>Ordering system</span></p>
+      <div class="bar-tools">
+        <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <a class="lang" href="/restaurantes/" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
+        <a class="btn btn--primary btn--s bar-cta" href="#cotiza">Get a quote</a>
+      </div>
     </div>
   </header>
 
+  <nav class="dock" id="dock" aria-label="Sections">
+    <a class="dock-link" href="/en/" data-nav="inicio">Home</a>
+    <a class="dock-link" href="/en/#trabajos" data-nav="trabajos">Work</a>
+    <a class="dock-link" href="/en/restaurants/" data-nav="restaurantes" aria-current="page">Restaurants</a>
+    <a class="dock-link" href="#cotiza" data-nav="cotiza">Get a quote</a>
+  </nav>
+
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-bar-title="Ordering system" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Ordering system for restaurants in Bogotá</h1>
@@ -87,14 +89,14 @@
             <a class="btn btn--ghost" href="#demo">Try the demo</a>
           </div>
         </div>
-        <figure class="hero-media">
+        <figure class="hero-media glass">
           <img class="shot" src="/assets/img/tpv-categorias-720.webp" srcset="/assets/img/tpv-categorias-720.webp 720w, /assets/img/tpv-categorias.webp 1366w" sizes="(min-width: 960px) 560px, calc(100vw - 48px)" width="1366" height="1024" alt="California’s kiosk: the customer picks a category (kebab, dürüm, lahmacun, combo plates or a meal)" fetchpriority="high" decoding="async">
           <figcaption>The kiosk at California, one of our clients.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section section--alt" id="que-es" aria-labelledby="what-title">
+    <section class="section" id="que-es" data-bar-title="What it is" aria-labelledby="what-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="what-title">What it is</h2>
@@ -108,7 +110,7 @@
       </div>
     </section>
 
-    <section class="section" id="como-funciona" aria-labelledby="how-title">
+    <section class="section" id="como-funciona" data-bar-title="How it works" aria-labelledby="how-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="how-title">How it works in your restaurant</h2>
@@ -130,7 +132,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="california" aria-labelledby="case-title">
+    <section class="section" id="california" data-bar-title="The California case" aria-labelledby="case-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="case-title">The California case</h2>
@@ -155,7 +157,7 @@
       </div>
     </section>
 
-    <section class="section" id="demo" aria-labelledby="demo-title">
+    <section class="section" id="demo" data-bar-title="Try it" aria-labelledby="demo-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="demo-title">Try it</h2>
@@ -182,7 +184,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="preguntas" aria-labelledby="faq-title">
+    <section class="section" id="preguntas" data-bar-title="FAQ" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="faq-title">Frequently asked questions</h2>
@@ -216,7 +218,7 @@
       </div>
     </section>
 
-    <section class="section" id="cotiza" aria-labelledby="quote-title">
+    <section class="section" id="cotiza" data-bar-title="Get a quote" aria-labelledby="quote-title">
       <div class="wrap">
         <div class="head" data-reveal>
           <h2 id="quote-title">Get a quote</h2>
@@ -285,8 +287,8 @@
         <p><a class="foot-fendaria" href="/en/fendaria/">Fendaria, our adventure app →</a></p>
       </div>
       <nav class="foot-col" aria-label="Footer">
-        <a href="/en/restaurants/">Restaurants</a>
         <a href="/en/#trabajos">Work</a>
+        <a href="/en/restaurants/">Restaurants</a>
         <a href="/en/#proceso">How we work</a>
         <a href="#cotiza">Get a quote</a>
       </nav>
@@ -333,6 +335,6 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script src="/_vercel/insights/script.js" defer></script>
   <script src="/js/consent.js?v=20261118-4" defer></script>
-  <script src="/js/main.js?v=20261211-vitrina3" defer></script>
+  <script src="/js/main.js?v=20261213-cristal1" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Lumen Studio — web
 
-Web del estudio: webs, apps y sistemas de pedidos (POS) para restaurantes y negocios, pensada para restaurantes del norte de Bogotá que miran desde el celular. Publicada en Vercel (proyecto `lumen`):
+Web del estudio: webs, landings, apps y software a medida para todo tipo de negocio, con los restaurantes (sistema de pedidos o POS) como una especialidad. Pensada para verse bien desde el celular. Publicada en Vercel (proyecto `lumen`):
 cada push a `main` sale a producción y cada rama tiene su vista previa.
 
 Sitio estático sin paso de compilación, más una función serverless:
@@ -71,6 +71,7 @@ Una vez activado, cuenta visitas sin cookies y estos eventos, que envía `js/mai
 | `visita_proyecto` | clic a archivum.es, vitralesperafan.com o althaya.com.au | `web` |
 | `calculadora` | primer uso de la calculadora | — |
 | `tpv_demo` | se enciende la demo del TPV | — |
+| `filtro_trabajos` | se toca un filtro de Trabajos | `filtro` (all, web, app, rest) |
 | `formulario` | formulario enviado | — |
 | `champi_chat` | se abre el chat de Champi | — |
 | `champi_pregunta` | pregunta a Champi | `respuesta`: guardada, ia o sin_ia |
@@ -95,19 +96,33 @@ y, si se retira el permiso, se borran `_ga` y `_ga_*`. `js/main.js` manda los ev
 `contact_whatsapp`, `calculator_use` (`tipo`), `generate_lead`, `champi_open` y `tpv_open`.
 Los dominios de Google que permite la CSP están en `tools/seguridad.py`. Los eventos personalizados pueden necesitar el plan Pro de Vercel; las visitas funcionan en el plan gratuito.
 
-### Estilo «Vitrina con luz» (dic 2026)
+### Estilo «Vitrina de cristal» (dic 2026)
 
 Papel claro como base (`css/styles.css`, variables en `:root`); el modo oscuro solo cambia esas variables bajo `html[data-theme="dark"]`.
 El botón 🌙/☀️ de la barra cambia el modo al instante y la elección se recuerda en el navegador (`localStorage['lumen-theme']`).
-- Colores: papel `#ebeae6`, tinta `#0a090d`, secundario `#4a463f`. El dorado `#e8b64c` solo rellena el botón principal y marcadores
-  pequeños (nunca es texto); el verde, solo WhatsApp. Sin degradados.
+- Fondo de vidrio esmerilado: unas manchas grises muy suaves y fijas (`body::before`, solo grises, nunca se mueven).
+- Tarjetas de cristal (radio 22px, superficie clara semitransparente, borde fino claro y sombra suave). El desenfoque (`backdrop-filter`)
+  solo está en la barra de arriba y en el menú de abajo; si el navegador no lo soporta (`@supports`), usan un fondo sólido.
+- Barra flotante: el farol a la izquierda, en el centro el nombre de la sección en la que estás (cada `<section>` lo lleva en
+  `data-bar-title`; cambia con una transición corta, instantánea con movimiento reducido) y a la derecha modo, idioma y «Pedir cotización».
+- Menú en píldora abajo al centro (`.dock`): Inicio, Trabajos, Restaurantes y Pedir cotización. La sección en pantalla se marca en
+  dorado con `aria-current` (si la sección lleva `data-nav`). En celular ocupa el ancho de abajo, Champi y WhatsApp suben encima y
+  el `body` deja sitio abajo para que no tape nada. El aviso de cookies los sube a todos (`--consent-h`).
+- Fotos de proyectos en blanco y negro (`.tone`): toman color al pasar el mouse o al enfocar; en celular, cuando la tarjeta está en pantalla.
+- Trabajos: directorio de tarjetas (`.proj`) con inicial, nombre, tipo, 2–3 datos que ya estaban en la web y la opinión del cliente
+  palabra por palabra. Los filtros (Todos, Webs y landings, Apps y plataformas, Restaurantes) solo aparecen con JavaScript.
+- Colores: papel `#ebeae6`, tinta `#0a090d`, secundario `#4a463f`. El dorado `#e8b64c` solo rellena el botón principal, la sección
+  activa del menú y marcadores pequeños (nunca es texto sobre claro); el verde, solo WhatsApp.
 - Letras servidas desde la web (`assets/fonts/`, licencia OFL): Manrope variable (pesos 400–700, latín) con `preload` y `font-display: optional`
   más un respaldo con sus medidas, para que el título no salte; Cinzel solo en el logotipo, recortada a las letras de «Lumen Studio».
-- Movimiento mínimo: solo la llama del farol del logo, la entrada suave de cada sección y el hover/foco. `prefers-reduced-motion` lo apaga todo.
+- Movimiento mínimo: solo la llama del farol del logo, el cambio de título de la barra, la entrada suave de cada sección y el hover/foco.
+  Nada se mueve solo en el fondo. `prefers-reduced-motion` lo apaga todo.
 - Las preguntas de Champi (`champi-faq.json`) se descargan solo al abrir el chat.
-- La portada usa una sola imagen (la del kiosco). Para poner una foto de California, cambia `src`, `srcset` y `alt` en `.hero-media`
-  de `index.html`: el marco la recorta a 4:3.
+- Portada: tres capturas reales en tarjetas superpuestas (`.stack`: la web de Vitrales Perafán, el kiosco de California y Archivum en el celular).
+  Para cambiar una, cambia `src`, `srcset` y `alt` de su `.stack-card` en `index.html`; cada marco recorta la imagen a su proporción.
+- Orden de la portada: Portada → Trabajos → Qué hacemos → Para restaurantes (versión corta con la demo) → Cómo trabajamos → Quiénes somos → Pedir cotización.
 - Anclas antiguas que usan los enlaces de redes: `#tpv` (la demo), `#proyectos` (trabajos), `#presupuesto` y `#contacto` (cotiza) siguen funcionando.
+- Al cambiar `css/styles.css` o `js/main.js`, sube su `?v=` en los HTML para que los navegadores no usen la copia vieja.
 
 ### Seguridad
 
