@@ -91,9 +91,47 @@
   var dock = $('dock');
   // en las páginas donde el menú ya marca la página (aria-current="page"), no se cambia la marca al bajar
   var dockLinks = dock && !dock.querySelector('[aria-current="page"]') ? Array.prototype.slice.call(dock.querySelectorAll('[data-nav]')) : [];
-  var setNav = function (key) {
-    dockLinks.forEach(function (a) { if (a.dataset.nav === key) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  // marca dorada que se desliza (CSS .dock-ind): al cambiar de sección se estira entre la vieja y la nueva y después se encoge
+  var ind = null, indTimer = 0, navLock = 0;
+  var placeInd = function (stretch) {
+    if (!ind) return;
+    var cur = dock.querySelector('.dock-link[aria-current]');
+    if (!cur || !cur.offsetWidth) { dock.classList.remove('has-ind'); return; }
+    var x = cur.offsetLeft, w = cur.offsetWidth, px = parseFloat(ind.dataset.x), pw = parseFloat(ind.dataset.w);
+    ind.dataset.x = x; ind.dataset.w = w; clearTimeout(indTimer);
+    var go = function () { ind.style.transform = 'translateX(' + x + 'px)'; ind.style.width = w + 'px'; };
+    if (!dock.classList.contains('has-ind') || isNaN(px)) { // la primera vez, sin animación
+      ind.style.transition = 'none'; go(); dock.classList.add('has-ind'); void ind.offsetWidth; ind.style.transition = ''; return;
+    }
+    if (stretch && !reduce() && px !== x) {
+      var l = Math.min(px, x), r = Math.max(px + pw, x + w);
+      ind.style.transform = 'translateX(' + l + 'px)'; ind.style.width = (r - l) + 'px';
+      indTimer = setTimeout(go, 170);
+    } else go();
   };
+  if (dock) {
+    ind = document.createElement('span'); ind.className = 'dock-ind'; ind.setAttribute('aria-hidden', 'true');
+    dock.insertBefore(ind, dock.firstChild);
+    placeInd(false);
+    addEventListener('resize', function () { placeInd(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(false); });
+  }
+  var setNav = function (key, fromTap) {
+    if (!fromTap && Date.now() < navLock) return; // mientras baja tras un toque, no salta por las secciones intermedias
+    var changed = false;
+    dockLinks.forEach(function (a) {
+      var on = a.dataset.nav === key;
+      if (on !== a.hasAttribute('aria-current')) changed = true;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (changed) placeInd(true);
+  };
+  dockLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.getAttribute('href').charAt(0) !== '#') return;
+      navLock = Date.now() + 1000; setNav(a.dataset.nav, true);
+    });
+  });
   var secs = Array.prototype.slice.call(document.querySelectorAll('[data-bar-title]'));
   if (secs.length && 'IntersectionObserver' in window) {
     var onSec = function (sec) { setTitle(sec.getAttribute('data-bar-title')); setNav(sec.getAttribute('data-nav') || ''); };
@@ -340,18 +378,23 @@
         return;
       }
       var d = { nombre: form.nombre.value.trim(), email: form.email.value.trim(), tipo: form.tipo.value, mensaje: form.mensaje.value.trim(), web: form.web.value };
-      send.disabled = true; send.textContent = T('Enviando…', 'Sending…');
+      var sentOk = false;
+      send.classList.remove('is-sent'); send.disabled = true; send.textContent = T('Enviando…', 'Sending…');
       var payload = Object.assign({ origen: origen }, d); // el origen va solo al correo del estudio, no al correo de respaldo
       fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (res.ok) {
-            track('formulario');
-            status.className = 'form-status is-ok'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.');
+            track('formulario'); sentOk = true;
+            send.classList.add('is-sent'); send.textContent = T('¡Enviado!', 'Sent!');
+            var check = document.createElement('span'); check.className = 'sent-check'; check.setAttribute('aria-hidden', 'true'); send.insertBefore(check, send.firstChild);
+            status.className = 'form-status is-ok has-champi'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.');
+            var face = document.createElement('img'); face.src = '/assets/img/champi/champi-quieto.webp'; face.width = 40; face.height = 40; face.alt = ''; status.insertBefore(face, status.firstChild);
             // solo cuando el envío salió bien se pasa a la página de confirmación (Google la usa para medir solicitudes).
             // Con cookies aceptadas se espera a que GA4 confirme el evento, como mucho 1 s; sin ellas se va al momento.
-            var sentUrl = LANG === 'en' ? '/en/request-sent/' : '/solicitud-enviada/', gone = false;
-            var goSent = function () { if (gone) return; gone = true; location.assign(sentUrl); };
+            var sentUrl = LANG === 'en' ? '/en/request-sent/' : '/solicitud-enviada/', gone = false, shownUntil = Date.now() + 1100;
+            // se deja ver la confirmación un momento antes de pasar a la página de solicitud enviada
+            var goSent = function () { if (gone) return; var wait = shownUntil - Date.now(); if (wait > 0) { setTimeout(goSent, wait); return; } gone = true; location.assign(sentUrl); };
             if (window.lumenConsent && window.lumenConsent.granted()) {
               ga('generate_lead', { tipo: d.tipo, event_callback: goSent, event_timeout: 1000 });
               setTimeout(goSent, 1200);
@@ -360,7 +403,7 @@
           else { status.className = 'form-status is-err'; status.textContent = T('No se pudo enviar desde la web: abrimos tu correo con el mensaje listo.', 'It could not be sent from the site: we are opening your email app with the message ready.'); mailFallback(d); }
         })
         .catch(function () { status.className = 'form-status is-err'; status.textContent = T('Sin conexión con el servidor: abrimos tu correo con el mensaje listo.', 'No connection to the server: we are opening your email app with the message ready.'); mailFallback(d); })
-        .then(function () { send.disabled = false; send.textContent = sendLabel; });
+        .then(function () { if (sentOk) return; send.disabled = false; send.textContent = sendLabel; });
     });
   }
 
@@ -378,7 +421,7 @@
     var FAQ = null, faqReady = null;
     var loadFaq = function () {
       if (faqReady) return faqReady;
-      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal1').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal3').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
         .then(function (list) {
           FAQ = list.map(function (e) {
             e.re = e.k.map(function (k) { k = norm(k); return { re: new RegExp('\\b' + esc(k) + '(s|es)?\\b'), w: k.split(' ').length }; });

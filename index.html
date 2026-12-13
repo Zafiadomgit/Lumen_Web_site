@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=20261213-cristal2">
+  <link rel="stylesheet" href="/css/styles.css?v=20261213-cristal3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -232,11 +232,7 @@
           <!-- la demo: se carga solo al tocarla (demos/tpv) -->
           <div class="device" id="tpv" data-reveal>
             <div class="device-bar">
-              <div class="seg" role="tablist" aria-label="Pantallas del sistema">
-                <button role="tab" aria-selected="true" data-route="#/" type="button">Kiosco</button>
-                <button role="tab" aria-selected="false" data-route="#/cocina" type="button">Cocina</button>
-                <button role="tab" aria-selected="false" data-route="#/caja" type="button">Caja</button>
-              </div>
+              <p class="device-title"><span class="dot" aria-hidden="true"></span>Sistema de pedidos · Demo</p>
               <a class="device-full" href="/demos/tpv/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
             </div>
             <div class="screen" id="tpvScreen">
@@ -245,6 +241,11 @@
                 <img src="/assets/img/tpv-salvapantallas-960.webp" srcset="/assets/img/tpv-salvapantallas-960.webp 960w, /assets/img/tpv-salvapantallas.webp 1366w" sizes="(min-width: 1024px) 680px, calc(100vw - 64px)" width="1366" height="1024" alt="" loading="lazy" decoding="async">
                 <span class="play">Probar la demo</span>
               </button>
+            </div>
+            <div class="seg panel-tabs" role="tablist" aria-label="Pantallas del sistema">
+              <button role="tab" aria-selected="true" data-route="#/" type="button"><strong>Kiosco</strong><span>El cliente pide y paga solo</span></button>
+              <button role="tab" aria-selected="false" data-route="#/cocina" type="button"><strong>Cocina</strong><span>La comanda llega sin papel</span></button>
+              <button role="tab" aria-selected="false" data-route="#/caja" type="button"><strong>Caja</strong><span>Turnos e impresión de tickets</span></button>
             </div>
             <p class="device-note">Cocina y caja piden un PIN: en la demo vale cualquiera de 4 cifras.</p>
           </div>
@@ -424,6 +425,6 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script src="/_vercel/insights/script.js" defer></script>
   <script src="/js/consent.js?v=20261118-4" defer></script>
-  <script src="/js/main.js?v=20261213-cristal2" defer></script>
+  <script src="/js/main.js?v=20261213-cristal3" defer></script>
 </body>
 </html>

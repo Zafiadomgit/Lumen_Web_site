@@ -52,9 +52,10 @@ SHARED = [
     ('data-bar-title="Pedir cotización"', 'data-bar-title="Get a quote"'),
     # demo del sistema de pedidos
     ('aria-label="Pantallas del sistema"', 'aria-label="System screens"'),
-    ('type="button">Kiosco</button>', 'type="button">Kiosk</button>'),
-    ('type="button">Cocina</button>', 'type="button">Kitchen</button>'),
-    ('type="button">Caja</button>', 'type="button">Till</button>'),
+    ('type="button"><strong>Kiosco</strong><span>El cliente pide y paga solo</span></button>', 'type="button"><strong>Kiosk</strong><span>Customers order and pay on their own</span></button>'),
+    ('type="button"><strong>Cocina</strong><span>La comanda llega sin papel</span></button>', 'type="button"><strong>Kitchen</strong><span>Orders arrive with no paper</span></button>'),
+    ('type="button"><strong>Caja</strong><span>Turnos e impresión de tickets</span></button>', 'type="button"><strong>Till</strong><span>Shifts and printed tickets</span></button>'),
+    ('<span class="dot" aria-hidden="true"></span>Sistema de pedidos · Demo</p>', '<span class="dot" aria-hidden="true"></span>Ordering system · Demo</p>'),
     ('>Abrir en pantalla completa ↗</a>', '>Open full screen ↗</a>'),
     ('title="Demo del sistema de pedidos"', 'title="Ordering system demo"'),
     ('aria-label="Encender la demo del sistema de pedidos"', 'aria-label="Turn on the ordering system demo"'),

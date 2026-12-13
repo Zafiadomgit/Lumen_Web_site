@@ -199,6 +199,14 @@ html[data-theme="dark"] .theme-btn .i-sun { display: block; }
 }
 .dock-link:hover { color: var(--dock-ink); background: rgba(127, 127, 127, .18); }
 .dock-link[aria-current] { background: var(--gold); color: var(--on-gold); }
+/* marca dorada que se desliza a la sección que tocas: al moverse se estira entre las dos y luego se encoge (solo con un toque o al bajar) */
+.dock-link { position: relative; z-index: 1; }
+.dock-ind {
+  position: absolute; top: 6px; left: 0; height: calc(100% - 12px); width: 0; border-radius: 999px; background: var(--gold); pointer-events: none; opacity: 0;
+  transition: transform .34s cubic-bezier(.3, 1.35, .5, 1), width .34s cubic-bezier(.3, 1.35, .5, 1), opacity .2s ease;
+}
+.dock.has-ind .dock-ind { opacity: 1; }
+.dock.has-ind .dock-link[aria-current] { background: transparent; }
 .dock-link:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; } /* se ve sobre la píldora y sobre el dorado, en los dos modos */
 /* en celular: la píldora ocupa el ancho de abajo y Champi y WhatsApp suben encima; el contenido no queda tapado */
 @media (max-width: 719px) {
@@ -272,7 +280,23 @@ figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
 .seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; cursor: pointer; font-weight: 700; font-size: var(--t-s); color: var(--ink-2); }
 .seg button:hover { color: var(--ink); }
-.seg button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.seg button[aria-selected="true"] { background: var(--gold); color: var(--on-gold); }
+.device-title { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; font-weight: 700; font-size: var(--t-s); }
+.device-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+/* pestañas del sistema como un panel: tres tarjetas debajo de la pantalla */
+.panel-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; padding: 0; border-radius: 0; box-shadow: none; }
+.panel-tabs button {
+  display: grid; gap: 4px; align-content: start; min-height: 76px; padding: 14px 16px; border-radius: 16px; text-align: left;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); font-weight: 500; font-size: 14px; line-height: 1.35;
+}
+.panel-tabs button strong { color: var(--ink); font-size: 16px; }
+.panel-tabs button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.panel-tabs button[aria-selected="true"] { background: var(--gold); color: var(--on-gold); box-shadow: none; }
+.panel-tabs button[aria-selected="true"] strong { color: var(--on-gold); }
+@media (max-width: 559px) {
+  .panel-tabs button { min-height: 48px; padding: 10px; justify-items: center; text-align: center; }
+  .panel-tabs button span { display: none; }
+}
 .device-full { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .device-full:hover { color: var(--ink); }
 .screen { position: relative; aspect-ratio: 1366 / 900; border-radius: 16px; overflow: hidden; background: #111; }
@@ -306,7 +330,7 @@ figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }
   background: var(--glass); box-shadow: inset 0 0 0 1px var(--line-2); font: 700 15px/1 var(--font); color: var(--ink-2);
 }
 .filters button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.filters button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); box-shadow: none; }
 .dir { display: grid; gap: 24px; }
 @media (min-width: 720px) { .dir { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .dir { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -318,7 +342,7 @@ figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }
 .proj-head { display: flex; align-items: center; gap: 12px; }
 .proj-mark {
   display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px;
-  background: var(--ink); color: var(--bg); font: 700 18px/1 var(--font);
+  background: var(--gold); color: var(--on-gold); font: 700 18px/1 var(--font);
 }
 .proj-head h3 { font-size: 21px; }
 .proj-head .kind { font-size: 13px; }
@@ -368,7 +392,7 @@ figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }
   background: var(--glass); color: var(--ink); font-weight: 600; font-size: 16px; box-shadow: inset 0 0 0 1px var(--line-2);
 }
 .chip span:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-.chip input:checked + span { background: var(--ink); color: var(--bg); box-shadow: none; }
+.chip input:checked + span { background: var(--gold); color: var(--on-gold); box-shadow: none; }
 .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
 .send { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--glass-line); border-radius: var(--r-card); background: var(--glass); box-shadow: var(--shadow-soft); }
 .summary-title { font-weight: 700; }
@@ -398,6 +422,14 @@ html[data-theme="dark"] .field input:user-invalid, html[data-theme="dark"] .fiel
 .form-status.is-ok { color: #1f7a43; }
 html[data-theme="dark"] .form-status.is-ok { color: #6fd49a; }
 .form-status.is-err { color: #b3261e; }
+/* confirmación al enviar: el botón pasa a dorado con un visto y Champi aparece al lado del mensaje */
+.btn.is-sent, .btn.is-sent:hover { background: var(--gold); color: var(--on-gold); box-shadow: none; animation: sent-pop .45s cubic-bezier(.3, 1.5, .5, 1); }
+.sent-check { display: inline-block; width: 16px; height: 9px; border-left: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: translateY(-2px) rotate(-45deg); animation: check-in .3s .12s both ease-out; }
+.form-status.has-champi { display: inline-flex; align-items: center; gap: 8px; }
+.form-status.has-champi img { width: 40px; height: 40px; image-rendering: pixelated; }
+@keyframes sent-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.04); } 100% { transform: none; } }
+@keyframes check-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .btn.is-sent, .sent-check { animation: none; } .dock-ind { transition: none; } }
 .direct { font-size: 14px; color: var(--ink-2); }
 .direct a { font-weight: 700; color: var(--ink); }
 @media (max-width: 559px) { .form { grid-template-columns: 1fr; } .send { padding: 16px; } }
