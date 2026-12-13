@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/cinzel-logo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=20261211-vitrina3">
+  <link rel="stylesheet" href="/css/styles.css?v=20261213-cristal4">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,22 +38,24 @@
   <header class="bar" id="bar">
     <div class="bar-in">
       <a class="logo" href="/" aria-label="Lumen Studio, inicio"><span class="farol" aria-hidden="true"></span><span class="logo-text">Lumen Studio</span></a>
-      <nav class="bar-nav" id="barNav" aria-label="Principal">
-        <a href="/restaurantes/">Restaurantes</a>
-        <a href="/#trabajos">Trabajos</a>
-        <a href="/#proceso">Cómo trabajamos</a>
-        <span class="bar-tools">
-          <button class="theme-btn" type="button" aria-label="Cambiar a modo oscuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <a class="lang" href="/en/fendaria/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
-        </span>
-      </nav>
-      <a class="btn btn--primary btn--s bar-cta" href="/#cotiza">Pedir cotización</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="barNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <p class="bar-title" id="barTitle" aria-hidden="true"><span>Fendaria</span></p>
+      <div class="bar-tools">
+        <button class="theme-btn" type="button" aria-label="Cambiar a modo oscuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <a class="lang" href="/en/fendaria/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+        <a class="btn btn--primary btn--s bar-cta" href="/#cotiza">Pedir cotización</a>
+      </div>
     </div>
   </header>
 
+  <nav class="dock" id="dock" aria-label="Secciones">
+    <a class="dock-link" href="/" data-nav="inicio">Inicio</a>
+    <a class="dock-link" href="/#trabajos" data-nav="trabajos">Trabajos</a>
+    <a class="dock-link" href="/restaurantes/" data-nav="restaurantes">Restaurantes</a>
+    <a class="dock-link" href="/#cotiza" data-nav="cotiza">Pedir cotización</a>
+  </nav>
+
   <main id="contenido">
-    <section class="section" id="fendaria" aria-labelledby="game-title">
+    <section class="section" id="fendaria" data-bar-title="Fendaria" aria-labelledby="game-title">
       <div class="wrap">
         <div class="head">
           <p class="kind">App propia · Android y navegador</p>
@@ -97,7 +99,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="about-game">
+    <section class="section" data-bar-title="Cómo la hicimos" aria-labelledby="about-game">
       <div class="wrap rest-grid">
         <article class="case">
           <h2 id="about-game">Cómo la hicimos</h2>
@@ -114,7 +116,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="fend-cta">
+    <section class="section" data-bar-title="Pedir cotización" aria-labelledby="fend-cta">
       <div class="wrap">
         <div class="cta-box">
           <h2 id="fend-cta">¿Tienes una idea para una app?</h2>
@@ -136,8 +138,8 @@
         <p><a class="foot-fendaria" href="/fendaria/" aria-current="page">Fendaria, nuestra app de aventuras →</a></p>
       </div>
       <nav class="foot-col" aria-label="Pie de página">
-        <a href="/restaurantes/">Restaurantes</a>
         <a href="/#trabajos">Trabajos</a>
+        <a href="/restaurantes/">Restaurantes</a>
         <a href="/#proceso">Cómo trabajamos</a>
         <a href="/#cotiza">Pedir cotización</a>
       </nav>
@@ -180,6 +182,6 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script src="/_vercel/insights/script.js" defer></script>
   <script src="/js/consent.js?v=20261118-4" defer></script>
-  <script src="/js/main.js?v=20261211-vitrina3" defer></script>
+  <script src="/js/main.js?v=20261213-cristal4" defer></script>
 </body>
 </html>

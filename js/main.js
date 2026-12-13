@@ -1,6 +1,8 @@
-/* Lumen Studio — interacción («Vitrina con luz», dic 2026). Movimiento mínimo.
-   1) estadísticas y origen de la visita   2) modo claro/oscuro (cambio instantáneo)   3) barra y menú
-   4) entradas suaves por sección          5) demo del sistema de pedidos (demos/tpv, se carga al tocar)
+/* Lumen Studio — interacción («Vitrina de cristal», dic 2026). Movimiento mínimo: solo al cambiar de sección.
+   1) estadísticas y origen de la visita   2) modo claro/oscuro (cambio instantáneo)
+   3) barra con el nombre de la sección actual, menú de abajo y WhatsApp flotante
+   4) entradas suaves por sección, fotos que toman color y filtros de trabajos
+   5) demo del sistema de pedidos (demos/tpv, se carga al tocar)
    6) héroes de Fendaria (/fendaria/)      7) cotiza: calculadora que rellena WhatsApp y el formulario
    8) formulario (api/contact.js, con correo de respaldo)
    9) Champi: quieto abajo a la izquierda; un toque abre el chat (preguntas guardadas, y si no, api/champi.mjs) */
@@ -73,19 +75,72 @@
   addEventListener('storage', function (e) { if (e.key === 'lumen-theme') setTheme(e.newValue === 'dark', false); });
   paintTheme();
 
-  /* ---------- 3. barra: menú en celular y WhatsApp flotante al bajar ---------- */
-  var bar = $('bar'), menuBtn = $('menuBtn'), waFloat = document.querySelector('.wa-float');
-  var setMenu = function (open) {
-    if (!bar || !menuBtn) return;
-    bar.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* ---------- 3. barra: nombre de la sección actual, menú de abajo y WhatsApp flotante ---------- */
+  // Cada sección con data-bar-title cambia el nombre del centro de la barra cuando cruza la mitad de la pantalla
+  // (transición corta; con movimiento reducido, cambio instantáneo). Si la sección lleva data-nav, se marca en el menú.
+  var barTitle = $('barTitle'), titleSpan = barTitle && barTitle.firstElementChild, titleTimer = 0;
+  if (titleSpan) titleSpan.setAttribute('data-t', titleSpan.textContent);
+  var setTitle = function (t) {
+    if (!titleSpan || !t || titleSpan.getAttribute('data-t') === t) return;
+    titleSpan.setAttribute('data-t', t);
+    clearTimeout(titleTimer);
+    if (reduce()) { titleSpan.textContent = t; titleSpan.classList.remove('is-out'); return; }
+    titleSpan.classList.add('is-out');
+    titleTimer = setTimeout(function () { titleSpan.textContent = t; titleSpan.classList.remove('is-out'); }, 160);
   };
-  if (bar && menuBtn) {
-    menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('is-open')); });
-    bar.querySelectorAll('.bar-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+  var dock = $('dock');
+  // en las páginas donde el menú ya marca la página (aria-current="page"), no se cambia la marca al bajar
+  var dockLinks = dock && !dock.querySelector('[aria-current="page"]') ? Array.prototype.slice.call(dock.querySelectorAll('[data-nav]')) : [];
+  // marca dorada que se desliza (CSS .dock-ind): al cambiar de sección se estira entre la vieja y la nueva y después se encoge
+  var ind = null, indTimer = 0, navLock = 0;
+  var placeInd = function (stretch) {
+    if (!ind) return;
+    var cur = dock.querySelector('.dock-link[aria-current]');
+    if (!cur || !cur.offsetWidth) { dock.classList.remove('has-ind'); return; }
+    var x = cur.offsetLeft, w = cur.offsetWidth, px = parseFloat(ind.dataset.x), pw = parseFloat(ind.dataset.w);
+    ind.dataset.x = x; ind.dataset.w = w; clearTimeout(indTimer);
+    var go = function () { ind.style.transform = 'translateX(' + x + 'px)'; ind.style.width = w + 'px'; };
+    if (!stretch || !dock.classList.contains('has-ind') || isNaN(px)) { // la primera vez y al cambiar el tamaño, sin animación
+      ind.style.transition = 'none'; go(); dock.classList.add('has-ind'); void ind.offsetWidth; ind.style.transition = ''; return;
+    }
+    if (!reduce() && px !== x) {
+      var l = Math.min(px, x), r = Math.max(px + pw, x + w);
+      ind.style.transform = 'translateX(' + l + 'px)'; ind.style.width = (r - l) + 'px';
+      indTimer = setTimeout(go, 170);
+    } else go();
+  };
+  if (dock) {
+    ind = document.createElement('span'); ind.className = 'dock-ind'; ind.setAttribute('aria-hidden', 'true');
+    dock.insertBefore(ind, dock.firstChild);
+    placeInd(false);
+    addEventListener('resize', function () { placeInd(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(false); });
   }
+  var setNav = function (key, fromTap) {
+    if (!fromTap && Date.now() < navLock) return; // mientras baja tras un toque, no salta por las secciones intermedias
+    var changed = false;
+    dockLinks.forEach(function (a) {
+      var on = a.dataset.nav === key;
+      if (on !== a.hasAttribute('aria-current')) changed = true;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (changed) placeInd(true);
+  };
+  dockLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.getAttribute('href').charAt(0) !== '#') return;
+      navLock = Date.now() + 1000; setNav(a.dataset.nav, true);
+    });
+  });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-bar-title]'));
+  if (secs.length && 'IntersectionObserver' in window) {
+    var onSec = function (sec) { setTitle(sec.getAttribute('data-bar-title')); setNav(sec.getAttribute('data-nav') || ''); };
+    var secIo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) onSec(en.target); });
+    }, { rootMargin: '-45% 0px -54% 0px' }); // una franja fina en mitad de la pantalla
+    secs.forEach(function (sec) { secIo.observe(sec); });
+  }
+  var waFloat = document.querySelector('.wa-float');
   if (waFloat) {
     var onScroll = function () { waFloat.classList.toggle('is-on', scrollY > innerHeight * 0.6); };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -99,6 +154,27 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add('is-in'); });
+
+
+  // filtros de trabajos (botones con aria-pressed; sin JavaScript se ven todos)
+  var filters = $('workFilters'), workList = $('workList');
+  if (filters && workList) {
+    var fBtns = Array.prototype.slice.call(filters.querySelectorAll('button[data-filter]'));
+    var cards = Array.prototype.slice.call(workList.querySelectorAll('[data-cat]'));
+    var count = $('workCount');
+    fBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.filter, n = 0;
+        fBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          var show = f === 'all' || c.dataset.cat.split(' ').indexOf(f) >= 0;
+          c.hidden = !show; if (show) { n++; c.classList.add('is-in'); }
+        });
+        if (count) count.textContent = n === 1 ? T('Se muestra 1 trabajo', 'Showing 1 project') : T('Se muestran ' + n + ' trabajos', 'Showing ' + n + ' projects');
+        track('filtro_trabajos', { filtro: f });
+      });
+    });
+  }
 
   /* ---------- 5. demo del sistema de pedidos: el iframe solo se carga al tocar ---------- */
   var screen = $('tpvScreen'), frame = $('tpvFrame'), on = $('tpvOn');
@@ -302,18 +378,23 @@
         return;
       }
       var d = { nombre: form.nombre.value.trim(), email: form.email.value.trim(), tipo: form.tipo.value, mensaje: form.mensaje.value.trim(), web: form.web.value };
-      send.disabled = true; send.textContent = T('Enviando…', 'Sending…');
+      var sentOk = false;
+      send.classList.remove('is-sent'); send.disabled = true; send.textContent = T('Enviando…', 'Sending…');
       var payload = Object.assign({ origen: origen }, d); // el origen va solo al correo del estudio, no al correo de respaldo
       fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (res.ok) {
-            track('formulario');
-            status.className = 'form-status is-ok'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.');
+            track('formulario'); sentOk = true;
+            send.classList.add('is-sent'); send.textContent = T('¡Enviado!', 'Sent!');
+            var check = document.createElement('span'); check.className = 'sent-check'; check.setAttribute('aria-hidden', 'true'); send.insertBefore(check, send.firstChild);
+            status.className = 'form-status is-ok has-champi'; status.textContent = T('¡Recibido! Te respondemos lo antes posible.', 'Got it! We will get back to you soon.');
+            var face = document.createElement('img'); face.src = '/assets/img/champi/champi-quieto.webp'; face.width = 40; face.height = 40; face.alt = ''; status.insertBefore(face, status.firstChild);
             // solo cuando el envío salió bien se pasa a la página de confirmación (Google la usa para medir solicitudes).
             // Con cookies aceptadas se espera a que GA4 confirme el evento, como mucho 1 s; sin ellas se va al momento.
-            var sentUrl = LANG === 'en' ? '/en/request-sent/' : '/solicitud-enviada/', gone = false;
-            var goSent = function () { if (gone) return; gone = true; location.assign(sentUrl); };
+            var sentUrl = LANG === 'en' ? '/en/request-sent/' : '/solicitud-enviada/', gone = false, shownUntil = Date.now() + 1100;
+            // se deja ver la confirmación un momento antes de pasar a la página de solicitud enviada
+            var goSent = function () { if (gone) return; var wait = shownUntil - Date.now(); if (wait > 0) { setTimeout(goSent, wait); return; } gone = true; location.assign(sentUrl); };
             if (window.lumenConsent && window.lumenConsent.granted()) {
               ga('generate_lead', { tipo: d.tipo, event_callback: goSent, event_timeout: 1000 });
               setTimeout(goSent, 1200);
@@ -322,7 +403,7 @@
           else { status.className = 'form-status is-err'; status.textContent = T('No se pudo enviar desde la web: abrimos tu correo con el mensaje listo.', 'It could not be sent from the site: we are opening your email app with the message ready.'); mailFallback(d); }
         })
         .catch(function () { status.className = 'form-status is-err'; status.textContent = T('Sin conexión con el servidor: abrimos tu correo con el mensaje listo.', 'No connection to the server: we are opening your email app with the message ready.'); mailFallback(d); })
-        .then(function () { send.disabled = false; send.textContent = sendLabel; });
+        .then(function () { if (sentOk) return; send.disabled = false; send.textContent = sendLabel; });
     });
   }
 
@@ -340,7 +421,7 @@
     var FAQ = null, faqReady = null;
     var loadFaq = function () {
       if (faqReady) return faqReady;
-      faqReady = fetch('/assets/data/champi-faq.json?v=20261211-vitrina').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal4').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
         .then(function (list) {
           FAQ = list.map(function (e) {
             e.re = e.k.map(function (k) { k = norm(k); return { re: new RegExp('\\b' + esc(k) + '(s|es)?\\b'), w: k.split(' ').length }; });
