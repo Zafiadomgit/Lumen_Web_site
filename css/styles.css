@@ -364,7 +364,7 @@ figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }
 .steps li { counter-increment: paso; }
 .steps li::before {
   content: counter(paso); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 8px; border-radius: 50%;
-  background: var(--ink); color: var(--bg); font-weight: 700; font-size: 15px;
+  background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 15px;
 }
 
 /* ---------- quiénes somos ---------- */
@@ -491,7 +491,7 @@ html[data-theme="dark"] .form-status.is-ok { color: #6fd49a; }
 .champi-form { display: flex; gap: 8px; }
 .champi-form input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
 .champi-form input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
-.champi-form button { width: 44px; height: 44px; border: 0; border-radius: 8px; cursor: pointer; background: var(--ink); color: var(--bg); font: 700 18px/1 var(--font); }
+.champi-form button { width: 44px; height: 44px; border: 0; border-radius: 8px; cursor: pointer; background: var(--gold); color: var(--on-gold); font: 700 18px/1 var(--font); }
 @media (max-width: 719px) { /* encima de la píldora del menú */
   .champi { left: 8px; bottom: calc(16px + var(--dock-h) + var(--consent-h, 0px)); }
   .champi-body, .champi-sprite { width: 48px; height: 48px; }

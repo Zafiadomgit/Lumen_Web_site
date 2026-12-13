@@ -100,10 +100,10 @@
     var x = cur.offsetLeft, w = cur.offsetWidth, px = parseFloat(ind.dataset.x), pw = parseFloat(ind.dataset.w);
     ind.dataset.x = x; ind.dataset.w = w; clearTimeout(indTimer);
     var go = function () { ind.style.transform = 'translateX(' + x + 'px)'; ind.style.width = w + 'px'; };
-    if (!dock.classList.contains('has-ind') || isNaN(px)) { // la primera vez, sin animación
+    if (!stretch || !dock.classList.contains('has-ind') || isNaN(px)) { // la primera vez y al cambiar el tamaño, sin animación
       ind.style.transition = 'none'; go(); dock.classList.add('has-ind'); void ind.offsetWidth; ind.style.transition = ''; return;
     }
-    if (stretch && !reduce() && px !== x) {
+    if (!reduce() && px !== x) {
       var l = Math.min(px, x), r = Math.max(px + pw, x + w);
       ind.style.transform = 'translateX(' + l + 'px)'; ind.style.width = (r - l) + 'px';
       indTimer = setTimeout(go, 170);
@@ -421,7 +421,7 @@
     var FAQ = null, faqReady = null;
     var loadFaq = function () {
       if (faqReady) return faqReady;
-      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal3').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+      faqReady = fetch('/assets/data/champi-faq.json?v=20261213-cristal4').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
         .then(function (list) {
           FAQ = list.map(function (e) {
             e.re = e.k.map(function (k) { k = norm(k); return { re: new RegExp('\\b' + esc(k) + '(s|es)?\\b'), w: k.split(' ').length }; });
