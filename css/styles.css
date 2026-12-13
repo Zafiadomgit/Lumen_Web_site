@@ -213,10 +213,8 @@ html[data-theme="dark"] .theme-btn .i-sun { display: block; }
 .shot { width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 /* tarjeta de cristal: superficie clara semitransparente, borde fino claro y sombra suave */
 .glass { border: 1px solid var(--glass-line); border-radius: var(--r-card); background: var(--glass); box-shadow: var(--shadow-soft); }
-/* fotos en blanco y negro que toman color al pasar el mouse, al enfocar o (sin mouse) cuando están en pantalla */
-.tone img { filter: grayscale(1); transition: filter .45s ease; }
-.tone:hover img, .tone:focus-within img, .tone.is-color img,
-.proj:hover .tone img, .proj:focus-within .tone img, .proj.is-color .tone img { filter: none; }
+/* fotos de proyectos siempre a color */
+.tone img { filter: none; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 600; color: var(--ink-2); }
 figcaption { margin-top: 8px; font-size: var(--t-s); color: var(--ink-2); }

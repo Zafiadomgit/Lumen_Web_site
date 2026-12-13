@@ -117,13 +117,6 @@
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add('is-in'); });
 
-  // fotos en gris: con mouse toman color al pasar por encima o al enfocar (CSS); sin mouse, cuando la tarjeta está en pantalla
-  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    var toneIo = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { en.target.classList.toggle('is-color', en.intersectionRatio >= 0.5); });
-    }, { threshold: [0, 0.5] });
-    document.querySelectorAll('.proj, .stack-card').forEach(function (el) { toneIo.observe(el); });
-  }
 
   // filtros de trabajos (botones con aria-pressed; sin JavaScript se ven todos)
   var filters = $('workFilters'), workList = $('workList');

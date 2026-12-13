@@ -108,7 +108,7 @@ El botón 🌙/☀️ de la barra cambia el modo al instante y la elección se r
 - Menú en píldora abajo al centro (`.dock`): Inicio, Trabajos, Restaurantes y Pedir cotización. La sección en pantalla se marca en
   dorado con `aria-current` (si la sección lleva `data-nav`). En celular ocupa el ancho de abajo, Champi y WhatsApp suben encima y
   el `body` deja sitio abajo para que no tape nada. El aviso de cookies los sube a todos (`--consent-h`).
-- Fotos de proyectos en blanco y negro (`.tone`): toman color al pasar el mouse o al enfocar; en celular, cuando la tarjeta está en pantalla.
+- Fotos de proyectos siempre a color (pedido del dueño: nada en blanco y negro).
 - Trabajos: directorio de tarjetas (`.proj`) con inicial, nombre, tipo, 2–3 datos que ya estaban en la web y la opinión del cliente
   palabra por palabra. Los filtros (Todos, Webs y landings, Apps y plataformas, Restaurantes) solo aparecen con JavaScript.
 - Colores: papel `#ebeae6`, tinta `#0a090d`, secundario `#4a463f`. El dorado `#e8b64c` solo rellena el botón principal, la sección
