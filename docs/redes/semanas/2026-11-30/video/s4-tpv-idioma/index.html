@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/lumen.js"></script>
+    <link rel="stylesheet" href="assets/css/lumen.css" />
+    <style>
+      .kicker { top: 220px; }
+      .head { top: 284px; font-size: 78px; line-height: 1.05; left: 50px; right: 50px; }
+      .head .es, .head .en { display: block; }
+      .head .en { margin-top: 14px; font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; color: var(--muted); }
+      #device { position: absolute; left: 60px; top: 662px; width: 960px; height: 646px; }
+      #tab { left: 0; top: 0; width: 960px; height: 646px; }
+      #tab .screen { width: 920px; height: 606px; }
+      .cam { position: absolute; left: 0; top: 0; width: 920px; height: 606px; transform-origin: 0 0; }
+      .sc { background: none; }
+      .sc > div { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% auto; background-position: 0 0; }
+      .hl { position: absolute; left: 0; top: 0; border: 4px solid var(--gold); border-radius: 16px; opacity: 0; box-shadow: 0 0 34px rgba(232,182,76,.65), inset 0 0 20px rgba(232,182,76,.25); }
+      #split { position: absolute; left: 0; top: 650px; width: 1080px; height: 665px; }
+      .pn { position: absolute; top: 0; width: 500px; height: 665px; border-radius: 30px; overflow: hidden; background: #f1f2f4; opacity: 0;
+        box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 3px rgba(232,182,76,.4); }
+      #pl { left: 30px; } #pr { left: 550px; }
+      .pn .img { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; }
+      .ring { position: absolute; border: 4px solid var(--gold); border-radius: 12px; opacity: 0; box-shadow: 0 0 26px rgba(232,182,76,.7); }
+      .spot { position: absolute; border: 4px solid var(--gold); border-radius: 20px; opacity: 0; box-shadow: 0 0 0 1400px rgba(10,9,13,.62), 0 0 30px rgba(232,182,76,.7); }
+      #floor { position: absolute; left: 0; right: 0; top: 1700px; height: 2px; background: linear-gradient(90deg, transparent, rgba(232,182,76,.35), transparent); }
+      #stage .ch { left: 150px; top: 1493px; }
+      .sign { top: 1270px; }
+      .en-slogan { position: absolute; left: 60px; right: 60px; top: 1160px; text-align: center; font-weight: 700; font-size: 50px; color: var(--muted); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="llama-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#e8862c" /></linearGradient>
+        <symbol id="lumen-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="currentColor" /><path d="M32 14c8 9 12 15 12 21.5a12 12 0 0 1-24 0C20 29 24 23 32 14z" fill="url(#llama-g)" /><path d="M32 30c3 3.5 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8.5z" fill="#fff4dc" /></symbol>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="15" data-track-index="0" data-layout-ignore style="position:absolute;inset:0;z-index:1">
+        <div id="glow"></div><div id="glow2"></div><div id="embers"></div>
+      </div>
+
+      <div id="kicker" class="kicker clip" data-start="0" data-duration="12.3" data-track-index="1" style="z-index:3"><i></i><span>Kiosco del TPV · ES / EN</span><i></i></div>
+
+      <h1 id="h1" class="head clip" data-start="0" data-duration="1.1" data-track-index="2" style="z-index:4"><span class="es"><span class="w"><em>Toca</em></span> <span class="w"><em>para</em></span> <span class="w"><em>pedir</em></span></span><span class="en"><span class="w">Tap</span> <span class="w">to</span> <span class="w">order</span></span></h1>
+      <h1 id="h2" class="head clip" data-start="1.1" data-duration="1.9" data-track-index="2" style="z-index:4"><span class="es"><span class="w">Un</span> <span class="w">toque:</span> <span class="w"><em>ESPAÑOL</em></span> <span class="w">o</span> <span class="w"><em>ENGLISH</em></span></span><span class="en"><span class="w">One</span> <span class="w">tap:</span> <span class="w">ESPAÑOL</span> <span class="w">or</span> <span class="w">ENGLISH</span></span></h1>
+      <h1 id="h3" class="head clip" data-start="3.0" data-duration="1.9" data-track-index="2" style="z-index:4"><span class="es"><span class="w">El</span> <span class="w">kiosco</span> <span class="w">pasa</span> <span class="w">a</span> <span class="w"><em>inglés</em></span></span><span class="en"><span class="w">The</span> <span class="w">kiosk</span> <span class="w">switches</span> <span class="w">to</span> <span class="w">English</span></span></h1>
+      <h1 id="h4" class="head clip" data-start="4.9" data-duration="2.2" data-track-index="2" style="z-index:4"><span class="es"><span class="w">Pides</span> <span class="w">en</span> <span class="w">el</span> <span class="w">idioma</span> <span class="w">que</span> <span class="w"><em>elijas</em></span></span><span class="en"><span class="w">You</span> <span class="w">order</span> <span class="w">in</span> <span class="w">the</span> <span class="w">language</span> <span class="w">you</span> <span class="w">pick</span></span></h1>
+      <h1 id="h5" class="head clip" data-start="7.1" data-duration="2.45" data-track-index="2" style="z-index:4"><span class="es"><span class="w">Misma</span> <span class="w">comanda,</span> <span class="w"><em>#A-118,</em></span> <span class="w">dos</span> <span class="w">idiomas</span></span><span class="en"><span class="w">Same</span> <span class="w">order,</span> <span class="w">#A-118,</span> <span class="w">two</span> <span class="w">languages</span></span></h1>
+      <h1 id="h6" class="head clip" data-start="9.55" data-duration="1.6" data-track-index="2" style="z-index:4"><span class="es"><span class="w">Hasta</span> <span class="w">el</span> <span class="w">aviso</span> <span class="w">de</span> <span class="w"><em>WhatsApp</em></span> <span class="w">cambia</span></span><span class="en"><span class="w">Even</span> <span class="w">the</span> <span class="w">WhatsApp</span> <span class="w">alert</span> <span class="w">switches</span></span></h1>
+      <h1 id="h7" class="head clip" data-start="11.15" data-duration="1.25" data-track-index="2" style="z-index:4"><span class="es"><span class="w">Pruébalo</span> <span class="w">en</span> <span class="w">nuestra</span> <span class="w"><em>web</em></span></span><span class="en"><span class="w">Try</span> <span class="w">it</span> <span class="w">on</span> <span class="w">our</span> <span class="w">site</span></span></h1>
+
+      <div id="device" class="clip" data-start="0" data-duration="12.4" data-track-index="3" data-layout-allow-overlap style="z-index:2">
+        <div id="tab" class="tab">
+          <div class="screen">
+            <div class="cam" id="cam">
+              <div class="sc" id="sc-salva"><div style="background-image:url(assets/img/tpv-salva.webp)"></div></div>
+              <div class="sc" id="sc-idioma"><div style="background-image:url(assets/img/tpv-idioma.webp)"></div></div>
+              <div class="sc" id="sc-donde"><div style="background-image:url(assets/img/tpv-donde-en.webp)"></div></div>
+              <div class="sc" id="sc-cats"><div style="background-image:url(assets/img/tpv-cats-en.webp)"></div></div>
+              <div class="sc" id="sc-carta"><div style="background-image:url(assets/img/tpv-carta-en.webp)"></div></div>
+              <div class="sc" id="sc-modal"><div style="background-image:url(assets/img/tpv-modal-en.webp)"></div></div>
+              <div class="sc" id="sc-pedido"><div style="background-image:url(assets/img/tpv-pedido-en.webp)"></div></div>
+            </div>
+            <div class="hl" id="hl"></div>
+            <div class="finger" id="finger"></div>
+            <div class="gloss"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="split" class="clip" data-start="0" data-duration="12.4" data-track-index="4" data-layout-allow-overlap style="z-index:2">
+        <div class="pn" id="pl"><div class="img" style="background-image:url(assets/img/tpv-comanda-es.webp)"></div>
+          <div class="ring" id="rl" style="left:30px;top:162px;width:82px;height:42px"></div>
+          <div class="spot" id="sl" style="left:17px;top:391px;width:441px;height:100px"></div></div>
+        <div class="pn" id="pr"><div class="img" style="background-image:url(assets/img/tpv-comanda-en.webp)"></div>
+          <div class="ring" id="rr" style="left:30px;top:162px;width:82px;height:42px"></div>
+          <div class="spot" id="sr" style="left:17px;top:391px;width:441px;height:100px"></div></div>
+      </div>
+
+      <div id="stage" class="clip" data-start="0" data-duration="12.4" data-track-index="5" data-layout-allow-overlap style="z-index:2">
+        <div id="floor"></div>
+        <div class="ch" id="ch"><div class="spr idle"></div></div>
+      </div>
+
+      <div id="outro" class="clip" data-start="12.4" data-duration="2.6" data-track-index="6" style="z-index:5">
+        <div class="farol"></div>
+        <div class="champi"></div>
+        <p class="slogan" id="slogan"><span class="w">Encendemos</span><br /><span class="w">tus</span> <span class="w"><em>ideas.</em></span></p>
+        <p class="en-slogan" id="enslogan">We light up your ideas.</p>
+        <p class="sign" id="sign"><svg aria-hidden="true"><use href="#lumen-mark" /></svg><b>Lumen Studio</b><span>· lumenestudio.tech</span></p>
+      </div>
+    </div>
+    <script>
+      const END = 15;
+      const tl = gsap.timeline({ paused: true });
+      const L = Lumen(tl, END);
+
+      // ---------- cámara del kiosco (capturas de 1366×900 vistas a 920×606) ----------
+      const W = 920, H = 606, k = W / 1366;
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const cam = (s, px, py) => ({ scale: s, x: clamp(W / 2 - s * px * k, W - s * W, 0), y: clamp(H / 2 - s * py * k, H - s * H, 0) });
+      let C = cam(1, 0, 0);
+      gsap.set("#cam", C);
+      const camTo = (t, s, px, py, d) => { C = cam(s, px, py); tl.to("#cam", { ...C, duration: d, ease: "power2.inOut" }, t); };
+      const onScreen = (px, py) => ({ x: C.x + C.scale * px * k, y: C.y + C.scale * py * k });
+      const box = (x0, y0, x1, y1) => { const a = onScreen(x0, y0), b = onScreen(x1, y1); return { left: a.x, top: a.y, width: b.x - a.x, height: b.y - a.y }; };
+
+      // dedo: llega, toca y se queda hasta que se le manda irse
+      let inside = false, lastT = -1;
+      const tap = (t, px, py) => {
+        const p = onScreen(px, py);
+        if (!inside) { tl.fromTo("#finger", { x: p.x + 150, y: p.y + 210, opacity: 0, scale: 1 }, { x: p.x, y: p.y, opacity: 1, duration: 0.5, ease: "power3.out" }, t - 0.55); inside = true; }
+        else { const d = Math.min(0.45, t - lastT - 0.06); tl.to("#finger", { x: p.x, y: p.y, opacity: 1, duration: d, ease: "power2.inOut" }, t - d); }
+        tl.to("#finger", { scale: 0.78, duration: 0.09, ease: "power2.in" }, t).to("#finger", { scale: 1, duration: 0.22, ease: "power3.out" }, t + 0.09);
+        lastT = t;
+      };
+      const fingerOut = (t) => { tl.to("#finger", { opacity: 0, duration: 0.18, ease: "power1.in" }, t); inside = false; };
+
+      let cur = "salva";
+      const cut = (t, next) => {
+        tl.set("#sc-" + cur, { opacity: 0 }, t).set("#sc-" + next, { opacity: 1 }, t);
+        C = cam(1, 0, 0); tl.set("#cam", C, t);
+        tl.fromTo("#sc-" + next, { scale: 1.035 }, { scale: 1, duration: 0.42, ease: "expo.out" }, t);
+        cur = next;
+      };
+      tl.set("#sc-salva", { opacity: 1 }, 0);
+
+      // 0–1 s: salvapantallas → un toque → idioma → toca ENGLISH (golpe a 1,0 s)
+      tap(0.6, 683, 812); cut(0.72, "idioma");
+      tap(1.0, 320, 637);
+      gsap.set("#hl", box(103, 590, 537, 685));
+      tl.fromTo("#hl", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out" }, 0.95);
+      tl.set("#hl", { opacity: 0 }, 1.18);
+      cut(1.18, "donde"); fingerOut(1.25);
+      // 1,5–3 s: el interruptor ES/EN ya en EN
+      camTo(1.5, 1.7, 1290, 200, 0.55);
+      gsap.set("#hl", box(1262, 26, 1328, 72));
+      tl.fromTo("#hl", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 2.1);
+      tl.to("#hl", { opacity: 0, duration: 0.2 }, 2.95);
+      camTo(3.0, 1, 0, 0, 0.5);
+      // 3,9–7 s: pide un lahmacum en inglés
+      tap(3.9, 441, 520); cut(4.1, "cats");
+      tap(4.8, 846, 300); cut(5.0, "carta");
+      tap(5.6, 490, 330); cut(5.85, "modal");
+      tap(6.5, 766, 691); cut(6.7, "pedido");
+      tap(7.0, 1150, 826);
+      fingerOut(7.15);
+
+      // tableta fuera, pantalla partida dentro (golpe a 7,2 s)
+      tl.to("#device", { scale: 0.9, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 7.0);
+      tl.fromTo("#pl", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 7.2);
+      tl.fromTo("#pr", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 7.2);
+      for (const id of ["#rl", "#rr"]) {
+        tl.fromTo(id, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 8.1);
+        tl.to(id, { opacity: 0, duration: 0.2 }, 9.2);
+      }
+      for (const id of ["#sl", "#sr"]) {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.6);
+        tl.to(id, { opacity: 0, duration: 0.2 }, 11.0);
+      }
+      tl.to(["#pl", "#pr"], { opacity: 0, y: 20, duration: 0.25, ease: "power2.in" }, 11.05);
+
+      // 11,7–12,9 s: el kiosco vuelve a su salvapantallas
+      tl.set("#sc-pedido", { opacity: 0 }, 11.05).set("#sc-salva", { opacity: 1 }, 11.05);
+      tl.fromTo("#device", { scale: 0.92, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out", immediateRender: false }, 11.15);
+      C = cam(1, 0, 0); tl.set("#cam", C, 11.05);
+      tap(11.8, 683, 812);
+      tl.to("#device", { scale: 0.88, opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power3.in" }, 12.3);
+
+      // ---------- Champi mira desde abajo y salta con los golpes de música ----------
+      const CH = 207;
+      tl.set("#ch .idle", { opacity: 1 }, 0);
+      L.cycle("#ch .idle", 8, CH, 0, 12.4, 8);
+      gsap.set("#ch", { transformOrigin: "50% 100%" });
+      for (const t of [1.0, 7.2]) {
+        tl.to("#ch", { y: -70, duration: 0.18, ease: "power2.out" }, t).to("#ch", { y: 0, duration: 0.22, ease: "power2.in" }, t + 0.18);
+      }
+      tl.to("#stage", { opacity: 0, duration: 0.2 }, 12.3);
+
+      // ---------- titulares ----------
+      L.wordsOut("#h1", 0.92);
+      L.wordsIn("#h2", 1.15); L.wordsOut("#h2", 2.8);
+      L.wordsIn("#h3", 3.05); L.wordsOut("#h3", 4.75);
+      L.wordsIn("#h4", 4.95); L.wordsOut("#h4", 6.95);
+      L.wordsIn("#h5", 7.2); L.wordsOut("#h5", 9.4);
+      L.wordsIn("#h6", 9.6); L.wordsOut("#h6", 11.05);
+      L.wordsIn("#h7", 11.2); L.wordsOut("#h7", 12.3);
+      L.out("#kicker", 12.15);
+
+      // ---------- cierre ----------
+      L.outro(12.4);
+      tl.fromTo("#enslogan", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 12.75);
+
+      L.embers(41);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
